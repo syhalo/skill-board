@@ -1,12 +1,9 @@
 # 스킬 주간 다이제스트 · 2026-W51 (2026-12-17)
 
-첫 수집(기준선) 주간입니다. 다음 주부터 변경분이 표시됩니다.
+## 🎬 3줄 요약 (숏츠/릴스 스크립트)
 
-| 소스 | 종류 | 스킬 수 |
-|---|---|---:|
-| [anthropics/skills](https://github.com/anthropics/skills) | official | 19 |
-| [openai/skills](https://github.com/openai/skills) | official | 43 |
-| [google/skills](https://github.com/google/skills) | official | 241 |
-| [google-gemini/gemini-skills](https://github.com/google-gemini/gemini-skills) | official | 5 |
-| [ComposioHQ/awesome-claude-skills](https://github.com/ComposioHQ/awesome-claude-skills) | community | 32 |
-| [sickn33/agentic-awesome-skills](https://github.com/sickn33/agentic-awesome-skills) | community | 3829 |
+1. 이번 주 새 에이전트 스킬 0개, 그중 공식 스킬 0개.
+2. 공식 저장소는 조용한 한 주였어요.
+3. 내 스택에는 변화 없음. 지금 쓰는 그대로 OK.
+
+이번 주는 눈에 띄는 변경이 없었습니다.
