@@ -28,6 +28,7 @@
     stackFilter: "all",
     catLimit: 90,
     catSel: "",
+    weekOpen: new Set(),
   };
 
   // ---------- fetch helpers ----------
@@ -264,14 +265,114 @@
     const c = catInfo(id);
     return `<span class="cat-badge" style="--c:${esc(c.color)}">${esc(c.emoji)} ${esc(c.label)}</span>`;
   }
+  // 검색 동의어: 한글 ↔ 영어, 도구 이름. 단어 하나가 이 중 무엇이든 맞으면 일치로 본다.
+  const SYN_GROUPS = [
+    ["다이어그램", "도식", "도표", "diagram", "diagramming", "mermaid", "머메이드", "excalidraw", "drawio", "draw.io", "plantuml", "flowchart", "uml", "graphviz", "whiteboard", "schematic", "infographic"],
+    ["아키텍처", "구조도", "설계도", "architecture", "c4", "system design", "blueprint", "infrastructure"],
+    ["그림", "그리기", "그려", "draw", "drawing", "diagram", "illustration", "image", "svg", "sketch", "isometric"],
+    ["순서도", "플로우차트", "흐름도", "flowchart", "flow chart", "flow diagram", "swimlane"],
+    ["시각화", "차트", "그래프", "visualization", "visualize", "chart", "graph", "plot", "dashboard", "infographic"],
+    ["인포그래픽", "infographic", "card", "poster"],
+    ["화이트보드", "whiteboard", "excalidraw", "tldraw", "canvas"],
+    ["이미지", "사진", "image", "photo", "picture", "png"],
+    ["영상", "동영상", "비디오", "video", "remotion", "animation", "movie"],
+    ["애니메이션", "animation", "animate", "motion", "gsap", "lottie"],
+    ["디자인", "design", "ui", "ux", "figma", "피그마"],
+    ["문서", "document", "doc", "docs", "docx", "word", "markdown", "readme"],
+    ["엑셀", "스프레드시트", "excel", "xlsx", "spreadsheet", "sheet", "csv"],
+    ["슬라이드", "발표", "ppt", "피피티", "pptx", "slide", "presentation", "deck", "keynote"],
+    ["pdf", "피디에프"],
+    ["데이터", "data", "dataset", "etl", "pipeline"],
+    ["데이터베이스", "디비", "db", "database", "sql", "postgres", "mysql", "sqlite"],
+    ["분석", "analysis", "analytics", "analyze", "insight", "statistics", "통계"],
+    ["프론트", "프론트엔드", "frontend", "react", "vue", "next", "css", "html", "ui"],
+    ["백엔드", "서버", "backend", "server", "api", "fastapi", "node", "django"],
+    ["배포", "deploy", "deployment", "release", "vercel", "docker", "kubernetes", "ci/cd", "ci"],
+    ["테스트", "test", "testing", "qa", "e2e", "playwright", "jest", "pytest"],
+    ["보안", "security", "vulnerability", "audit", "pentest", "secure"],
+    ["리뷰", "코드리뷰", "review", "code review", "pr"],
+    ["리팩터", "리팩토링", "refactor", "refactoring", "clean code"],
+    ["디버그", "디버깅", "버그", "debug", "debugging", "bug", "fix"],
+    ["검색", "search", "research", "리서치", "조사"],
+    ["크롤링", "스크래핑", "crawl", "scrape", "scraping", "crawler"],
+    ["번역", "translate", "translation", "i18n", "localization"],
+    ["요약", "summary", "summarize", "summarise"],
+    ["글쓰기", "작성", "writing", "write", "copywriting", "blog", "블로그"],
+    ["마케팅", "marketing", "seo", "광고", "ads", "campaign"],
+    ["이메일", "메일", "email", "gmail", "mail"],
+    ["노션", "notion"], ["슬랙", "slack"], ["깃허브", "깃헙", "github", "git"], ["구글", "google"],
+    ["일정", "캘린더", "calendar", "schedule"],
+    ["회의", "미팅", "meeting", "회의록", "minutes"],
+    ["재무", "금융", "회계", "finance", "financial", "accounting", "invoice"],
+    ["법률", "계약", "legal", "contract", "law"],
+    ["의료", "헬스", "건강", "health", "healthcare", "medical", "clinical"],
+    ["게임", "game", "unity", "godot", "3d", "three.js"],
+    ["모바일", "앱", "mobile", "ios", "android", "flutter", "react native", "swift"],
+    ["자동화", "automation", "automate", "workflow", "n8n"],
+    ["에이전트", "agent", "subagent", "multi-agent"],
+    ["프롬프트", "prompt", "prompting"],
+    ["클라우드", "cloud", "aws", "azure", "gcp"],
+    ["음성", "오디오", "음악", "audio", "voice", "speech", "tts", "music"],
+    ["한국", "한국어", "korea", "korean", "kakao", "카카오", "naver", "네이버"],
+  ];
+  const SYN = new Map();
+  for (const g of SYN_GROUPS) for (const w of g) SYN.set(w, [...new Set([...(SYN.get(w) || []), ...g])]);
+  function expand(t) {
+    const out = new Set([t]);
+    for (const [k, v] of SYN) if (k === t || (t.length >= 2 && /[가-힣]/.test(t) && (k.startsWith(t) || t.startsWith(k) && k.length >= 2))) v.forEach((x) => out.add(x));
+    return [...out];
+  }
+  const hayCache = new WeakMap();
+  function hay(s) {
+    let h = hayCache.get(s);
+    if (!h) {
+      h = {
+        name: s.name.toLowerCase().replace(/[-_]/g, " "),
+        ko: (s.ko || "").toLowerCase() + " " + catInfo(s.cat).label,
+        desc: (s.description || "").toLowerCase(),
+      };
+      hayCache.set(s, h);
+    }
+    return h;
+  }
+  // 영어 단어는 단어 단위로만 매치 (excel ≠ excellence, pr ≠ project). 복수형·-ing 등은 허용
+  const reCache = new Map();
+  function has(text, a) {
+    if (!/^[a-z0-9.+#/ -]+$/.test(a)) return text.includes(a);
+    let re = reCache.get(a);
+    if (!re) { re = new RegExp(`(^|[^a-z0-9])${a.replace(/[.+#/]/g, "\\$&")}(s|es|d|ed|ing)?([^a-z0-9]|$)`); reCache.set(a, re); }
+    return re.test(text);
+  }
+  function termScore(h, alts) {
+    let best = 0;
+    for (const a of alts) {
+      if (has(h.name, a)) best = Math.max(best, a === alts[0] ? 8 : 6);
+      else if (has(h.ko, a)) best = Math.max(best, 3);
+      else if (has(h.desc, a)) best = Math.max(best, 2);
+    }
+    return best;
+  }
   function catalogFiltered(ignoreCat = false) {
     const q = $("#cat-q").value.trim().toLowerCase();
     const src = $("#cat-source").value, kind = $("#cat-kind").value;
-    const terms = q.split(/\s+/).filter(Boolean);
-    return state.catalog.skills.filter((s) =>
+    const terms = q.replace(/[-_]/g, " ").split(/\s+/).filter(Boolean).map(expand);
+    const base = state.catalog.skills.filter((s) =>
       (!src || s.source === src) && (!kind || srcKind(s.source) === kind) &&
-      (ignoreCat || !state.catSel || s.cat === state.catSel) &&
-      terms.every((t) => (s.name + " " + s.description + " " + (s.ko || "")).toLowerCase().includes(t)));
+      (ignoreCat || !state.catSel || s.cat === state.catSel));
+    state.partial = false;
+    if (!terms.length) { base.forEach((s) => (s._score = 0)); return base; }
+    const scored = [];
+    for (const s of base) {
+      const h = hay(s);
+      const sc = terms.map((alts) => termScore(h, alts));
+      s._score = sc.reduce((a, b) => a + b, 0);
+      s._all = sc.every((x) => x > 0);
+      if (s._score > 0) scored.push(s);
+    }
+    const all = scored.filter((s) => s._all);
+    if (all.length || terms.length === 1) return all;
+    state.partial = true; // 모든 단어를 만족하는 게 없으면 일부만 맞는 것이라도 보여준다
+    return scored;
   }
   function sortList(list) {
     const sort = $("#cat-sort").value;
@@ -282,20 +383,21 @@
       pick: (a, b) => (srcKind(a.source) === "official" ? 0 : 1) - (srcKind(b.source) === "official" ? 0 : 1) ||
         (a.ko ? 0 : 1) - (b.ko ? 0 : 1) || a.name.localeCompare(b.name),
     }[sort];
-    return list.sort(cmp);
+    const q = $("#cat-q").value.trim();
+    return list.sort(q ? (a, b) => (b._score || 0) - (a._score || 0) || cmp(a, b) : cmp);
   }
   function skCard(s, inStack, base) {
     const c = catInfo(s.cat);
     const isNew = base && s.first_seen > base;
     const changed = !isNew && base && s.last_changed > base;
     const mine = inStack.get(s.id);
-    return `<article class="sk" style="--c:${esc(c.color)}">
+    return `<article class="sk" data-open="${esc(s.id)}" tabindex="0" title="눌러서 자세히 보기" style="--c:${esc(c.color)}">
       <div class="top">${catBadge(s.cat)}${isNew ? '<span class="badge b-new">NEW</span>' : changed ? '<span class="badge b-changed">변경</span>' : ""}
         <span class="badge b-${esc(srcKind(s.source))}">${srcKind(s.source) === "official" ? "공식" : "커뮤니티"}</span>${instBadge(s)}</div>
-      <a class="nm" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>
-      ${s.ko ? `<p class="ko">${esc(s.ko)}</p><p class="en" title="${esc(s.description)}">${esc(s.description)}</p>`
-             : `<p class="ko en" title="${esc(s.description)}" style="-webkit-line-clamp:3">${esc(s.description)}</p>`}
-      <div class="foot2"><span class="src">${esc(srcLabel(s.source))}</span>
+      <span class="nm">${esc(s.name)}</span>
+      ${s.ko ? `<p class="ko">${esc(s.ko)}</p><p class="en">${esc(s.description)}</p>`
+             : `<p class="ko en" style="-webkit-line-clamp:3">${esc(s.description)}</p>`}
+      <div class="foot2"><span class="src">${esc(srcLabel(s.source))} · <u>자세히</u></span>
         ${mine ? `<button data-edit="${esc(s.id)}" class="instack">✓ ${STATUS[mine.status]}</button>` : `<button data-add="${esc(s.id)}">+ 내 스택</button>`}</div>
     </article>`;
   }
@@ -318,7 +420,8 @@
     const list = sortList(catalogFiltered());
     const q = $("#cat-q").value.trim();
     $("#cat-count").textContent = `${list.length.toLocaleString()}개 스킬` + (state.catalog.date ? ` · ${state.catalog.date} 수집` : "") +
-      (state.catSel ? ` · ${catInfo(state.catSel).label}` : "");
+      (state.catSel ? ` · ${catInfo(state.catSel).label}` : "") +
+      (q ? " · 검색어와 관련 높은 순" : "") + (state.partial ? " · 모든 단어가 맞는 스킬이 없어 일부만 맞는 결과를 보여줘요" : "");
     const box = $("#cat-list");
     if (!list.length) { box.innerHTML = `<div class="empty">검색 결과가 없어요.</div>`; return; }
     if (!state.catSel && !q) {
@@ -326,12 +429,7 @@
       const groups = new Map();
       for (const s of list) { if (!groups.has(s.cat)) groups.set(s.cat, []); groups.get(s.cat).push(s); }
       const order = (state.catalog.categories || []).map((c) => c.id);
-      const pinnedSrc = new Set(state.catalog.sources.filter((x) => x.pinned).map((x) => x.id));
-      const pinned = list.filter((s) => pinnedSrc.has(s.source));
-      const pinnedHtml = pinned.length ? `<section class="group pinned"><div class="group-h" style="--c:#e05d2b"><h2>📌 직접 찾아 추가한 스킬</h2>
-          <span class="n">${pinned.length}개 · <code>config/sources.yaml</code> 에서 pinned: true</span></div>
-          <div class="skill-grid">${pinned.map((s) => skCard(s, inStack, base)).join("")}</div></section>` : "";
-      box.innerHTML = pinnedHtml + order.filter((id) => groups.has(id)).map((id) => {
+      box.innerHTML = order.filter((id) => groups.has(id)).map((id) => {
         const c = catInfo(id), items = groups.get(id);
         return `<section class="group"><div class="group-h" style="--c:${esc(c.color)}"><h2>${esc(c.emoji)} ${esc(c.label)}</h2>
           <span class="n">${items.length.toLocaleString()}개</span><span class="spacer"></span>
@@ -343,6 +441,57 @@
     const shown = list.slice(0, state.catLimit);
     box.innerHTML = `<div class="skill-grid">${shown.map((s) => skCard(s, inStack, base)).join("")}</div>` +
       (list.length > shown.length ? `<div class="more"><button id="cat-more">${(list.length - shown.length).toLocaleString()}개 더 보기</button></div>` : "");
+  }
+
+
+  // ---------- 스킬 상세 ----------
+  const detailCache = new Map();
+  async function loadDetail(source) {
+    if (!detailCache.has(source)) {
+      detailCache.set(source, fromData(`data/detail/${source}.json`).then((r) => r.body).catch(() => ({})));
+    }
+    return detailCache.get(source);
+  }
+  function installCmd(s) {
+    const src = state.catalog.sources.find((x) => x.id === s.source);
+    return src ? `npx skills add https://github.com/${src.repo} --skill ${s.name}` : "";
+  }
+  async function openDetail(id) {
+    const s = state.byId.get(id); if (!s) return;
+    const dlg = $("#detail-dlg"), box = $("#detail-body");
+    const c = catInfo(s.cat);
+    const mine = stackIds().get(s.id);
+    const cmd = installCmd(s);
+    const render = (d) => {
+      box.innerHTML = `
+        <div class="d-top" style="--c:${esc(c.color)}">${catBadge(s.cat)}
+          <span class="badge b-${esc(srcKind(s.source))}">${srcKind(s.source) === "official" ? "공식" : "커뮤니티"}</span>${instBadge(s)}</div>
+        <h3>${esc(s.name)}</h3>
+        <p class="d-src">${esc(srcLabel(s.source))}</p>
+        ${s.ko ? `<p class="d-ko">${esc(s.ko)}</p>` : ""}
+        ${d ? `<dl class="d-sec">
+            <dt>어떤 스킬?</dt><dd>${esc(d.what)}</dd>
+            <dt>언제 쓰나요?</dt><dd>${esc(d.when)}</dd>
+            <dt>어떻게 쓰나요?</dt><dd>${esc(d.how)}</dd>
+            <dt>이렇게 말해보세요</dt><dd class="d-ex">“${esc(d.example)}” <button data-copy="${esc(d.example)}" class="ghost sm">복사</button></dd>
+          </dl>`
+          : d === null ? `<p class="hint">불러오는 중…</p>`
+          : `<p class="hint">이 스킬의 한글 상세 설명은 아직 준비 중이에요. 아래 원문 설명을 참고하세요.</p>`}
+        <details class="d-en"${d ? "" : " open"}><summary>원문 설명 (영어)</summary><p>${esc(s.description)}</p></details>
+        ${cmd ? `<div class="d-install"><span>설치</span><code>${esc(cmd)}</code><button data-copy="${esc(cmd)}" class="ghost sm">복사</button></div>
+          <p class="hint">Claude Code · Codex · Cursor 등에서 쓸 수 있어요. 설치 후 에이전트에게 평소처럼 요청하면 상황에 맞을 때 스킬이 자동으로 쓰입니다.</p>` : ""}
+        <div class="dlg-actions">
+          <a class="ghost btnlike" href="${esc(s.url)}" target="_blank" rel="noopener">GitHub 원본</a>
+          ${s.skillsh_url ? `<a class="ghost btnlike" href="${esc(s.skillsh_url)}" target="_blank" rel="noopener">skills.sh</a>` : ""}
+          <div class="spacer"></div>
+          ${mine ? `<button data-edit="${esc(s.id)}" class="instack">✓ ${STATUS[mine.status]}</button>` : `<button data-add="${esc(s.id)}" class="primary">+ 내 스택</button>`}
+          <button data-close="1" class="ghost">닫기</button>
+        </div>`;
+    };
+    render(null);
+    if (!dlg.open) dlg.showModal();
+    const all = await loadDetail(s.source);
+    render(all[s.id] || undefined);
   }
 
   // ---------- 이번 주 ----------
@@ -357,30 +506,70 @@
   }
   function renderWeekMine() {
     const box = $("#week-mine");
-    if (!state.history) { box.innerHTML = ""; return; }
     const mine = stackIds();
+    if (!state.history || !mine.size) { box.innerHTML = ""; return; }
     const hits = [];
     for (const c of state.history.sources || []) {
       for (const s of c.updated || []) if (mine.has(s.id)) hits.push(`✏️ <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a> 내용 변경${s.desc_changed ? " (설명도 바뀜)" : ""}`);
       for (const s of c.removed || []) if (mine.has(s.id)) hits.push(`🗑️ ${esc(s.name)} 원본에서 삭제됨`);
     }
-    box.innerHTML = `<div class="mine-box"><h3>내 스택 체크 (${esc(state.history.date)})</h3>${
-      hits.length ? `<ul>${hits.map((h) => `<li>${h}</li>`).join("")}</ul>` : "이번 수집에서 내 스택 스킬은 바뀐 게 없어요."}</div>`;
+    box.innerHTML = hits.length ? `<div class="mine-box"><h3>내가 담아둔 스킬 중 바뀐 것</h3><ul>${hits.map((h) => `<li>${h}</li>`).join("")}</ul></div>` : "";
+  }
+  function weekSection(key, title, sub, items, limit = 9) {
+    if (!items.length) return "";
+    const inStack = stackIds(), base = baselineDate();
+    const open = state.weekOpen.has(key);
+    const shown = open ? items : items.slice(0, limit);
+    return `<section class="group"><div class="group-h" style="--c:#1d1d1b"><h2>${title}</h2><span class="n">${items.length.toLocaleString()}개${sub ? " · " + sub : ""}</span><span class="spacer"></span>
+      ${items.length > limit ? `<button data-weekmore="${key}">${open ? "접기" : "모두 보기 →"}</button>` : ""}</div>
+      <div class="skill-grid">${shown.map((s) => skCard(s, inStack, base)).join("")}</div></section>`;
+  }
+  async function renderWeek() {
+    const h = state.history, box = $("#week-cards");
+    if (!h) { box.innerHTML = `<p class="hint">이 주차 기록을 불러오지 못했어요.</p>`; return; }
+    const srcs = h.sources || [];
+    const pick = (arr) => arr.map((x) => state.byId.get(x.id)).filter(Boolean);
+    const byPop = (a, b) => (srcKind(a.source) === "official" ? 0 : 1) - (srcKind(b.source) === "official" ? 0 : 1) || (b.installs ?? -1) - (a.installs ?? -1);
+    const added = pick(srcs.filter((c) => !c.baseline).flatMap((c) => c.added || [])).sort(byPop);
+    const descChanged = pick(srcs.flatMap((c) => (c.updated || []).filter((x) => x.desc_changed))).sort(byPop);
+    const nUpd = srcs.reduce((n, c) => n + (c.updated || []).length, 0);
+    const nRem = srcs.reduce((n, c) => n + (c.removed || []).length, 0);
+    const rising = state.catalog.skills.filter((s) => (s.installs_delta || 0) > 0).sort((a, b) => b.installs_delta - a.installs_delta).slice(0, 9);
+    const newSrc = srcs.filter((c) => c.baseline).length;
+    let rep = null;
+    try { rep = (await fromData("data/sources-report.json")).body; } catch { rep = null; }
+    const stat = (n, label, color) => `<div class="stat" style="--c:${color}"><b>${Number(n).toLocaleString()}</b><span>${label}</span></div>`;
+    let html = `<div class="stats">
+      ${stat(added.length, "새로 생긴 스킬", "#16a34a")}
+      ${stat(nUpd, "내용이 바뀐 스킬", "#2563eb")}
+      ${stat(nRem, "삭제된 스킬", "#94a3b8")}
+      ${stat(srcs.length, "모니터링 저장소" + (newSrc ? ` (새로 추가 ${newSrc})` : ""), "#e05d2b")}
+    </div>`;
+    html += weekSection("rising", "🔥 설치가 많이 늘어난 스킬", "skills.sh 지난 수집 대비", rising);
+    html += weekSection("added", "🆕 새로 생긴 스킬", "공식 저장소 먼저", added);
+    html += weekSection("desc", "✏️ 설명이 바뀐 스킬", "기능이 달라졌을 수 있어요", descChanged);
+    if (rep) {
+      const rows = [];
+      (rep.auto_added || []).forEach((r) => rows.push(`<li>➕ <a href="https://github.com/${esc(r)}" target="_blank" rel="noopener">${esc(r)}</a> 모니터링에 새로 추가 (인기·관리 상태 기준 충족)</li>`));
+      (rep.auto_dropped || []).forEach((r) => rows.push(`<li>➖ ${esc(r)} 모니터링에서 제외 (오래 업데이트 없음/보관됨)</li>`));
+      (rep.health || []).filter((x) => x.status !== "ok").forEach((x) => rows.push(`<li>⚠️ <a href="https://github.com/${esc(x.repo)}" target="_blank" rel="noopener">${esc(x.repo)}</a> — ${esc(x.note)}</li>`));
+      if (rows.length) html += `<section class="group"><div class="group-h" style="--c:#1d1d1b"><h2>🗂️ 저장소 변화</h2></div><ul class="plain">${rows.join("")}</ul></section>`;
+    }
+    if (!added.length && !descChanged.length && !rising.length) {
+      html += `<div class="empty">이번 수집에서는 눈에 띄는 변경이 없었어요.${newSrc ? ` 새로 모니터링을 시작한 저장소 ${newSrc}곳은 다음 주부터 변경이 표시돼요.` : ""}</div>`;
+    }
+    box.innerHTML = html;
   }
   async function loadWeek(date) {
     try {
       state.history = (await fromData(`data/history/${date}.json`)).body;
     } catch { state.history = null; }
+    state.weekOpen = new Set();
     renderWeekMine();
+    renderWeek();
     const wk = isoWeek(date);
-    const art = $("#week-digest");
-    try {
-      const { body, base } = await fromData(`digest/archive/${wk}.md`, true);
-      art.innerHTML = md(body);
-      $("#week-raw").href = base === "./" ? `digest/archive/${wk}.md` : `https://github.com/${CFG.upstream}/blob/${CFG.branch}/digest/archive/${wk}.md`;
-    } catch {
-      art.innerHTML = `<p class="hint">${esc(wk)} 다이제스트를 불러오지 못했어요.</p>`;
-    }
+    const base = dataBases[0];
+    $("#week-raw").href = base === "./" ? `digest/archive/${wk}.md` : `https://github.com/${CFG.upstream}/blob/${CFG.branch}/digest/archive/${wk}.md`;
     renderStack();
   }
 
@@ -419,7 +608,19 @@
     ["#cat-q", "#cat-source", "#cat-kind", "#cat-sort"].forEach((s) =>
       $(s).addEventListener("input", () => { state.catLimit = 90; renderCatalog(); }));
     document.addEventListener("click", (e) => {
-      const t = e.target.closest("button"); if (!t) return;
+      const t = e.target.closest("button");
+      if (!t) {
+        const card = e.target.closest("[data-open]");
+        if (card && !e.target.closest("a")) openDetail(card.dataset.open);
+        return;
+      }
+      if (t.dataset.close) { $("#detail-dlg").close(); return; }
+      if (t.dataset.weekmore) {
+        const k = t.dataset.weekmore;
+        state.weekOpen.has(k) ? state.weekOpen.delete(k) : state.weekOpen.add(k);
+        renderWeek(); return;
+      }
+      if ((t.dataset.add || t.dataset.edit) && $("#detail-dlg").open) $("#detail-dlg").close();
       if (t.dataset.goto) { showTab(t.dataset.goto); }
       else if (t.dataset.copy) { navigator.clipboard?.writeText(t.dataset.copy).then(() => toast("프롬프트 복사됨")); }
       else if (t.dataset.edit) openEdit(t.dataset.edit);
@@ -449,6 +650,11 @@
       e.target.value = "";
     });
     $("#week-date").addEventListener("change", (e) => loadWeek(e.target.value));
+    document.addEventListener("keydown", (e) => {
+      const card = e.target.closest && e.target.closest("[data-open]");
+      if (card && e.key === "Enter") openDetail(card.dataset.open);
+    });
+    $("#detail-dlg").addEventListener("click", (e) => { if (e.target === e.currentTarget) e.currentTarget.close(); });
   }
 
   async function init() {
@@ -482,7 +688,7 @@
     } catch { state.historyDates = []; }
     $("#week-date").innerHTML = state.historyDates.map((d) => `<option value="${d}">${d} (${isoWeek(d)})</option>`).join("");
     if (state.historyDates.length) loadWeek(state.historyDates[0]);
-    else $("#week-digest").innerHTML = `<p class="hint">아직 수집 기록이 없어요.</p>`;
+    else $("#week-cards").innerHTML = `<p class="hint">아직 수집 기록이 없어요.</p>`;
   }
   init();
 })();

@@ -1,0 +1,1 @@
+{"drawio-skill/drawio-skill":{"what":"아키텍처, UML, ERD, 시퀀스, BPMN, 네트워크, 스윔레인 다이어그램을 편집 가능한 .drawio 파일로 만들어요. 코드·IaC·SQL·API 스키마에서 변환도 돼요.","when":"나중에 draw.io에서 직접 손볼 수 있는 다이어그램이 필요할 때 써요.","how":"설명이나 코드/SQL을 주고 draw.io 다이어그램을 만들어 달라고 하면 .drawio 파일이 생성돼요.","example":"이 SQL 테이블 정의로 ERD를 draw.io 파일로 만들어줘"}}

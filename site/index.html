@@ -55,21 +55,22 @@
 
     <!-- 이번 주 -->
     <section id="tab-week" class="tab" hidden>
-      <p class="hint">매주 월요일 오전 9시(KST)에 모니터링 중인 저장소를 다시 수집해서, 새로 생긴 스킬·설명이 바뀐 스킬·설치가 급증한 스킬만 추려서 보여줘요. 위쪽 상자는 <b>내 스택</b>에 담은 스킬 중 바뀐 것만 따로 표시합니다.</p>
+      <p class="hint">매주 월요일 오전 9시(KST)에 모니터링 중인 저장소를 다시 수집해서, 새로 생긴 스킬 · 설명이 바뀐 스킬 · 설치가 많이 늘어난 스킬만 추려서 보여줘요. 카드를 누르면 사용법이 나와요.</p>
       <div id="week-mine"></div>
       <div class="toolbar">
         <select id="week-date" aria-label="주차 선택"></select>
-        <a id="week-raw" class="ghost btnlike" target="_blank" rel="noopener">마크다운 원문</a>
+        <div class="spacer"></div>
+        <a id="week-raw" class="ghost btnlike" target="_blank" rel="noopener">텍스트 버전</a>
       </div>
-      <article id="week-digest" class="md"></article>
+      <div id="week-cards"></div>
     </section>
 
     <!-- 카탈로그 -->
     <section id="tab-catalog" class="tab" hidden>
-      <p class="hint">공식(Anthropic·OpenAI·Google)과 인기 커뮤니티 저장소의 스킬을 카테고리별로 모았어요. 타일을 누르면 그 분야만 보이고, 기본 정렬은 <a href="https://skills.sh" target="_blank" rel="noopener">skills.sh</a> 설치 수 기준 <b>인기순</b>이에요.</p>
+      <p class="hint">공식(Anthropic·OpenAI·Google)과 인기 커뮤니티 저장소의 스킬을 카테고리별로 모았어요. 타일을 누르면 그 분야만 보이고, 기본 정렬은 <a href="https://skills.sh" target="_blank" rel="noopener">skills.sh</a> 설치 수 기준 <b>인기순</b>이에요. 검색은 이름·한글 요약·영어 설명을 함께 보고, <b>한글로 검색해도 영어 스킬</b>을 찾아줘요. 카드를 누르면 사용법과 설치 명령이 나와요.</p>
       <div id="cat-tiles" class="tiles"></div>
       <div class="toolbar">
-        <input id="cat-q" type="search" placeholder="스킬 검색 (예: sql, 엑셀, figma, 배포)">
+        <input id="cat-q" type="search" placeholder="하고 싶은 일로 검색 (예: 다이어그램, 아키텍처 그림, 엑셀, 배포)">
         <select id="cat-source"><option value="">모든 소스</option></select>
         <select id="cat-kind">
           <option value="">공식+커뮤니티</option>
@@ -121,6 +122,8 @@
       </div>
     </form>
   </dialog>
+
+  <dialog id="detail-dlg" class="detail"><div id="detail-body"></div></dialog>
 
   <footer class="wrap foot">
     <span id="credit"></span>

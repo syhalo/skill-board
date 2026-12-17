@@ -47,7 +47,8 @@ site/                      정적 프론트엔드 (빌드 도구 없음)
 ## 카테고리 · 한글 요약
 
 - 모든 스킬은 `config/categories.yaml` 의 17개 카테고리(데이터·분석, 프론트엔드, 백엔드·API, AI·에이전트, 디자인·이미지·영상, 문서·오피스, 인프라·배포, 보안, 게임·3D, 비즈니스·재무·법률, 생활·건강·교육 …) 중 하나로 자동 분류되고, 카테고리마다 색이 있습니다.
-- 한글 한 줄 요약은 `data/enrich/ko.json` 에 캐시됩니다. 저장소 Secret 에 `ANTHROPIC_API_KEY` 를 넣으면 주간 수집 때 새 스킬의 한글 요약과 카테고리를 Claude 가 자동으로 채웁니다 (없으면 영어 설명 표시).
+- 한글 한 줄 요약과 상세 설명(어떤 스킬 · 언제 · 어떻게 · 예시 요청)은 `data/enrich/ko.json` 에 캐시되고, 상세 설명은 `data/detail/<소스>.json` 으로 나뉘어 카드를 누를 때만 불러옵니다. 저장소 Secret 에 `ANTHROPIC_API_KEY` 를 넣으면 주간 수집 때 Claude 가 새 스킬·바뀐 스킬의 설명을 자동으로 채웁니다 (없으면 영어 원문 표시). 처음 한 번에 전부 채우려면 Actions → weekly-crawl → Run workflow → `enrich`. 모델은 저장소 Variable `SKILL_BOARD_MODEL` 로 바꿀 수 있어요 (기본 `claude-opus-5-5`).
+- 검색은 이름 · 한글 요약 · 영어 설명을 함께 보고, 한글 ↔ 영어 동의어(예: 다이어그램 → diagram, mermaid, draw.io, excalidraw)를 자동으로 넓혀 찾습니다. 동의어 목록은 `site/app.js` 의 `SYN_GROUPS`.
 
 ## 설치 수 (인기순)
 

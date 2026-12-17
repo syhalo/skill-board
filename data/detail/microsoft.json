@@ -1,0 +1,1 @@
+{"microsoft/azure-resource-visualizer":{"what":"Microsoft 공식 스킬로, Azure 리소스 그룹을 분석해 리소스 간 관계를 Mermaid 아키텍처 다이어그램으로 그려줘요.","when":"Azure 환경을 시각화하거나 구성을 이해하고 싶을 때 써요.","how":"Azure 접근을 연결한 뒤 리소스 그룹을 알려주고 구성도를 요청하면 돼요.","example":"dev 리소스 그룹 리소스 관계를 다이어그램으로 보여줘"}}

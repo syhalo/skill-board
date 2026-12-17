@@ -232,6 +232,40 @@ categories:
   - fact-check
   - council
   - deliberation
+- id: diagram
+  label: 다이어그램·시각화
+  emoji: 📐
+  color: '#2563eb'
+  keywords:
+  - diagram
+  - diagrams
+  - diagramming
+  - mermaid
+  - excalidraw
+  - drawio
+  - draw.io
+  - plantuml
+  - flowchart
+  - uml
+  - c4
+  - d2
+  - graphviz
+  - erd
+  - sequence diagram
+  - architecture diagram
+  - whiteboard
+  - infographic
+  - chart
+  - charts
+  - visualization
+  - visualisation
+  - visualize
+  - schematic
+  - mind map
+  - mindmap
+  - isometric
+  - json canvas
+  - archify
 - id: design
   label: 디자인·이미지·영상
   emoji: 🎨
@@ -258,7 +292,6 @@ categories:
   - font
   - typography
   - poster
-  - diagram
   - icon
   - after effects
   - remotion

@@ -167,7 +167,7 @@ def main():
 
     for src in cfg["sources"]:
         sid, repo = src["id"], src["repo"]
-        if args.only and sid != args.only:
+        if args.only and sid not in args.only.split(","):
             # 다른 소스는 이전 결과 유지
             if sid in prev_src:
                 catalog_sources.append(prev_src[sid])

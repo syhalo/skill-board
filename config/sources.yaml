@@ -75,9 +75,23 @@ sources:
   - {id: emilkowalski, repo: emilkowalski/skills, kind: community, label: "Emil Kowalski (UI)", index: full}
   - {id: kskill, repo: nomadamas/k-skill, kind: community, label: "k-skill (한국어)", index: full}
 
-  # 개별 스킬 (유튜브 등에서 보고 직접 추가) — pinned: true 면 카탈로그 맨 위 "직접 추가한 스킬"에 표시
+  # 개별 스킬 (유튜브 등에서 보고 직접 추가)
+  # 다이어그램·시각화 (2026-12 추가)
+  - {id: drawio, repo: jgraph/drawio-mcp, kind: official, label: "draw.io (공식)", index: full}
+  - {id: figma, repo: figma/mcp-server-guide, kind: official, label: "Figma (공식)", index: full}
+  - {id: obsidian, repo: obsidianmd/obsidian-skills, kind: official, label: "Obsidian (공식)", index: full}
+  - {id: archify, repo: tt-a1i/archify, kind: community, label: "archify (아키텍처 그림)", index: full}
+  - {id: mermaid-doc, repo: spillwavesolutions/design-doc-mermaid, kind: community, label: "design-doc-mermaid", index: full}
+  - {id: diagram-design, repo: cathrynlavery/diagram-design, kind: community, label: "diagram-design", index: full}
+  - {id: excalidraw, repo: coleam00/excalidraw-diagram-skill, kind: community, label: "Excalidraw 다이어그램", index: full}
+  - {id: drawio-skill, repo: agents365-ai/drawio-skill, kind: community, label: "drawio-skill", index: full}
+  - {id: softaworks, repo: softaworks/agent-toolkit, kind: community, label: "softaworks agent-toolkit", index: full}
+  - {id: baoyu, repo: jimliu/baoyu-skills, kind: community, label: "baoyu (인포그래픽·카드)", index: full}
+  - {id: explainer, repo: iart-ai/explainer-video-skills, kind: community, label: "explainer 영상·애니메이션", index: full}
+  - {id: humanlayer, repo: humanlayer/skills, kind: community, label: "HumanLayer", index: full}
+  - {id: trailofbits, repo: trailofbits/skills, kind: community, label: "Trail of Bits (보안)", index: full}
+  - {id: kdense, repo: k-dense-ai/scientific-agent-skills, kind: community, label: "K-Dense 과학·데이터", index: full}
   - id: anatomy
-    pinned: true
     repo: wheresryan22/anatomy
     kind: community
     label: anatomy (기계 도면풍 설명 그림)

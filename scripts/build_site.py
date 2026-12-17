@@ -22,11 +22,12 @@ def main():
     if OUT.exists():
         shutil.rmtree(OUT)
     shutil.copytree(ROOT / "site", OUT)
-    for d in ("data/history", "digest"):
+    for d in ("data/history", "data/detail", "digest"):
         if (ROOT / d).exists():
             shutil.copytree(ROOT / d, OUT / d)
-    if (ROOT / "data/catalog.json").exists():
-        shutil.copy2(ROOT / "data/catalog.json", OUT / "data/catalog.json")
+    for f in ("data/catalog.json", "data/sources-report.json"):
+        if (ROOT / f).exists():
+            shutil.copy2(ROOT / f, OUT / f)
     (OUT / "personal").mkdir(exist_ok=True)
     # 내 스택/관심사는 공개하지 않는다 (방문자 각자 브라우저에 저장). mentions 만 선택적으로 공개.
     publish = ["mentions"]

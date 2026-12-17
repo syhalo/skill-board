@@ -3,10 +3,10 @@
 
 1) data/enrich/ko.json 캐시에 있으면 그대로 사용 (설명이 바뀌면 다시 생성)
 2) 없으면 키워드 규칙(config/categories.yaml)으로 카테고리 자동 분류
-3) ANTHROPIC_API_KEY 가 있으면 Claude 로 한국어 요약 + 카테고리를 만들어 캐시에 저장
-   (없으면 영어 설명 그대로 표시. 비용 상한: --max 개수)
+3) ANTHROPIC_API_KEY 가 있으면 Claude 로 한국어 한 줄 요약 + 상세 설명(무엇/언제/사용법/예시) + 카테고리를
+   만들어 캐시에 저장. 상세 설명은 data/detail/<source>.json 으로 분리 (없으면 영어 원문 표시)
 
-사용법: python scripts/enrich.py [--max 1500]
+사용법: python scripts/enrich.py [--max 0]
 """
 from __future__ import annotations
 
@@ -23,8 +23,10 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 CATALOG = ROOT / "data" / "catalog.json"
 CACHE = ROOT / "data" / "enrich" / "ko.json"
-BATCH = 40
-MODEL = os.environ.get("SKILL_BOARD_MODEL", "claude-opus-5-5")
+BATCH = 25
+WORKERS = 6
+MODEL = os.environ.get("SKILL_BOARD_MODEL") or "claude-opus-5-5"
+DETAIL_DIR = ROOT / "data" / "detail"
 
 
 def h(text: str) -> str:
@@ -59,6 +61,9 @@ def classify(skill: dict, compiled, full: bool = False) -> str:
     return best
 
 
+FALLBACK_MODELS = {"claude-fable-5-2", "claude-fable-5-1", "claude-opus-5-5", "claude-opus-5", "claude-sonnet-5-5"}
+
+
 def llm_enrich(items: list[dict], cats: list[dict]) -> dict:
     import anthropic
 
@@ -74,9 +79,13 @@ def llm_enrich(items: list[dict], cats: list[dict]) -> dict:
                     "properties": {
                         "id": {"type": "string"},
                         "ko": {"type": "string"},
+                        "what": {"type": "string"},
+                        "when": {"type": "string"},
+                        "how": {"type": "string"},
+                        "example": {"type": "string"},
                         "cat": {"type": "string", "enum": [c["id"] for c in cats]},
                     },
-                    "required": ["id", "ko", "cat"],
+                    "required": ["id", "ko", "what", "when", "how", "example", "cat"],
                     "additionalProperties": False,
                 },
             }
@@ -85,20 +94,30 @@ def llm_enrich(items: list[dict], cats: list[dict]) -> dict:
         "additionalProperties": False,
     }
     payload = "\n".join(json.dumps({"id": s["id"], "name": s["name"], "description": s["description"]}, ensure_ascii=False) for s in items)
-    resp = client.messages.create(
+    kwargs = dict(
         model=MODEL,
-        max_tokens=16000,
+        max_tokens=20000,
         output_config={"effort": "low", "format": {"type": "json_schema", "schema": schema}},
         system=(
-            "You label AI agent skills for a Korean developer's dashboard. For each skill return:\n"
-            "- ko: one natural Korean sentence (max ~60 characters) saying what the skill does / when to use it. "
-            "Keep product names (BigQuery, Figma, etc.) in English. No trailing period needed.\n"
-            "- cat: the single best category id from this list:\n" + cat_lines
+            "You write Korean explanations of AI agent skills (SKILL.md) for a public Korean skill directory. "
+            "Readers are Korean developers and non-developers browsing for skills. For each skill return:\n"
+            "- ko: one short, plain Korean sentence (max ~50 chars) saying what it does. No trailing period.\n"
+            "- what: 1-2 Korean sentences: what this skill is and what it produces.\n"
+            "- when: 1 Korean sentence: when / for what situation to use it.\n"
+            "- how: 1-2 Korean sentences: how to use it after installing (what to ask the agent, needed inputs, tools/accounts it needs).\n"
+            "- example: one realistic example request in Korean a user could type to the agent.\n"
+            "- cat: the single best category id from this list:\n" + cat_lines + "\n"
+            "Keep product and file-format names (BigQuery, Figma, Mermaid, .drawio) in English. "
+            "Base everything only on the given description; do not invent features."
         ),
         messages=[{"role": "user", "content": payload}],
     )
-    if resp.stop_reason == "refusal":
-        print("  ! refusal, skipping batch", file=sys.stderr)
+    if MODEL in FALLBACK_MODELS:
+        resp = client.beta.messages.create(betas=["server-side-fallback-2026-07-01"], fallbacks="default", **kwargs)
+    else:
+        resp = client.messages.create(**kwargs)
+    if resp.stop_reason in ("refusal", "max_tokens"):
+        print(f"  ! {resp.stop_reason}, skipping batch", file=sys.stderr)
         return {}
     text = next((b.text for b in resp.content if b.type == "text"), "{}")
     return {it["id"]: it for it in json.loads(text).get("items", [])}
@@ -106,7 +125,7 @@ def llm_enrich(items: list[dict], cats: list[dict]) -> dict:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--max", type=int, default=1500, help="이번 실행에서 LLM 으로 처리할 최대 스킬 수")
+    ap.add_argument("--max", type=int, default=0, help="이번 실행에서 LLM 으로 처리할 최대 스킬 수 (0 = 전부)")
     args = ap.parse_args()
 
     catalog = json.loads(CATALOG.read_text(encoding="utf-8"))
@@ -118,46 +137,83 @@ def main():
     for s in catalog["skills"]:
         hh = h(s.get("description", ""))
         hit = cache.get(s["id"])
+        rule = classify(s, compiled)
         if hit and hit.get("h") == hh:
             s["ko"] = hit.get("ko") or None
-            s["cat"] = hit.get("cat") if hit.get("cat") in valid else classify(s, compiled)
+            s["cat"] = hit.get("cat") if hit.get("cat") in valid else rule
+            if rule == "diagram":  # 다이어그램류는 규칙 분류를 우선 (검색·탐색 편의)
+                s["cat"] = "diagram"
+            if not hit.get("d"):
+                todo.append(s)  # 한 줄 요약만 있고 상세 설명이 없는 경우
         else:
-            s["cat"] = classify(s, compiled)
+            s["cat"] = rule
             s.pop("ko", None)
             todo.append(s)
 
     if todo and os.environ.get("ANTHROPIC_API_KEY"):
-        # 공식 저장소 먼저
+        from concurrent.futures import ThreadPoolExecutor, as_completed
+
         kind = {src["id"]: src["kind"] for src in catalog["sources"]}
-        todo.sort(key=lambda s: (kind.get(s["source"]) != "official", s["id"]))
-        todo = todo[: args.max]
-        print(f"LLM enrich: {len(todo)} skills with {MODEL}")
-        for i in range(0, len(todo), BATCH):
-            chunk = todo[i : i + BATCH]
-            try:
-                out = llm_enrich(chunk, cats)
-            except Exception as e:  # noqa: BLE001
-                print(f"  ! batch {i}: {e}", file=sys.stderr)
-                continue
-            for s in chunk:
-                r = out.get(s["id"])
-                if not r:
+        todo.sort(key=lambda s: (kind.get(s["source"]) != "official", -(s.get("installs") or 0), s["id"]))
+        if args.max:
+            todo = todo[: args.max]
+        chunks = [todo[i : i + BATCH] for i in range(0, len(todo), BATCH)]
+        print(f"LLM enrich: {len(todo)} skills, {len(chunks)} batches with {MODEL}")
+        done = 0
+        with ThreadPoolExecutor(WORKERS) as ex:
+            futs = {ex.submit(llm_enrich, c, cats): c for c in chunks}
+            for f in as_completed(futs):
+                chunk = futs[f]
+                try:
+                    out = f.result()
+                except Exception as e:  # noqa: BLE001
+                    print(f"  ! batch failed: {e}", file=sys.stderr)
                     continue
-                s["ko"] = r["ko"].strip()
-                s["cat"] = r["cat"] if r["cat"] in valid else s["cat"]
-                cache[s["id"]] = {"h": h(s.get("description", "")), "ko": s["ko"], "cat": s["cat"]}
-            print(f"  {min(i + BATCH, len(todo))}/{len(todo)}")
+                for s in chunk:
+                    r = out.get(s["id"])
+                    if not r:
+                        continue
+                    old = cache.get(s["id"]) or {}
+                    keep_ko = old.get("h") == h(s.get("description", "")) and old.get("ko")
+                    s["ko"] = keep_ko or r["ko"].strip()
+                    if not keep_ko:
+                        s["cat"] = r["cat"] if r["cat"] in valid else s["cat"]
+                    cache[s["id"]] = {
+                        "h": h(s.get("description", "")), "ko": s["ko"], "cat": s["cat"],
+                        "d": {k: r[k].strip() for k in ("what", "when", "how", "example")},
+                    }
+                done += 1
+                if done % 10 == 0 or done == len(chunks):
+                    print(f"  {done}/{len(chunks)} batches")
+                    save_cache(cache)  # 중간 저장 (작업이 끊겨도 진행분 보존)
     elif todo:
-        print(f"{len(todo)} skills without Korean summary (set ANTHROPIC_API_KEY to generate)")
+        print(f"{len(todo)} skills without Korean detail (set ANTHROPIC_API_KEY to generate)")
 
     catalog["categories"] = [{k: c[k] for k in ("id", "label", "emoji", "color")} for c in cats]
-    CACHE.parent.mkdir(parents=True, exist_ok=True)
-    CACHE.write_text(json.dumps(dict(sorted(cache.items())), ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    save_cache(cache)
     CATALOG.write_text(json.dumps(catalog, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+
+    # 클릭 시 보여줄 상세 설명: 소스별 파일로 분리 (카탈로그를 가볍게 유지)
+    DETAIL_DIR.mkdir(parents=True, exist_ok=True)
+    per = {}
+    for s in catalog["skills"]:
+        d = (cache.get(s["id"]) or {}).get("d")
+        if d:
+            per.setdefault(s["source"], {})[s["id"]] = d
+    for f in DETAIL_DIR.glob("*.json"):
+        if f.stem not in per:
+            f.unlink()
+    for sid, m in per.items():
+        (DETAIL_DIR / f"{sid}.json").write_text(json.dumps(m, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
 
     from collections import Counter
     print("categories:", dict(Counter(s["cat"] for s in catalog["skills"]).most_common()))
-    print("with ko:", sum(1 for s in catalog["skills"] if s.get("ko")))
+    print("with ko:", sum(1 for s in catalog["skills"] if s.get("ko")), "/ with detail:", sum(len(m) for m in per.values()))
+
+
+def save_cache(cache: dict):
+    CACHE.parent.mkdir(parents=True, exist_ok=True)
+    CACHE.write_text(json.dumps(dict(sorted(cache.items())), ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

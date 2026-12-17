@@ -2,7 +2,7 @@
 """data/history/latest.json + 내 스택/관심사 → 한국어 주간 다이제스트(markdown).
 
 '눈에 띄는 변경'만 남긴다:
-  2. 내 관심 키워드(personal/profile.yaml)에 걸리는 신규/변경 스킬
+  (공개용: 개인 스택·관심 키워드·숏츠 스크립트는 넣지 않는다)
   3. 공식 저장소의 신규 스킬 / 설명이 바뀐 스킬
   4. 커뮤니티 저장소는 신규 개수 + 대표 몇 개, 스타 변화
 숏츠/릴스 스크립트는 공개 다이제스트에 넣지 않는다 (개인 파이프라인에서 별도 생성).
@@ -42,10 +42,6 @@ def short(desc: str, n=110) -> str:
 
 def main():
     hist = json.loads((ROOT / "data/history/latest.json").read_text(encoding="utf-8"))
-    profile = load_yaml(ROOT / "personal/profile.yaml")
-    stack = load_yaml(ROOT / "personal/my-stack.yaml").get("skills", []) or []
-    keywords = profile.get("interests", []) or []
-    my_ids = {s["id"]: s for s in stack if s.get("status") != "dropped"}
     cat_path = ROOT / "data/catalog.json"
     ko_map, rising = {}, []
     if cat_path.exists():
@@ -77,21 +73,11 @@ def main():
         write(week_label, "\n".join(body) + "\n")
         return
 
-    mine, interest, official_new, official_desc, official_upd_count = [], [], [], [], 0
+    interest, official_new, official_desc, official_upd_count = [], [], [], 0
     community = []
     for c in srcs:
         if c["baseline"]:
             continue
-        for s in c["updated"]:
-            if s["id"] in my_ids:
-                mine.append(("변경", s))
-        for s in c["removed"]:
-            if s["id"] in my_ids:
-                mine.append(("삭제", s))
-        for s in c["added"] + c["updated"]:
-            hit = matches(s, keywords)
-            if hit and s["id"] not in my_ids:
-                interest.append((s, hit, s in c["added"]))
         if c["kind"] == "official":
             official_new += c["added"]
             official_desc += [s for s in c["updated"] if s.get("desc_changed")]
@@ -105,15 +91,6 @@ def main():
     n_new = sum(len(c["added"]) for c in srcs)
     n_upd = sum(len(c["updated"]) for c in srcs)
     lines += [f"> 이번 주 새 스킬 **{n_new}개** (공식 {len(official_new)}개), 내용이 바뀐 스킬 {n_upd}개.", ""]
-
-    if interest:
-        lines += ["## 🎯 데이터·분석 관련 주목 스킬", ""]
-        for s, hit, is_new in interest[:MAX_LIST]:
-            tag = "신규" if is_new else "변경"
-            lines.append(f"- [{tag}] {link(s)} · {s['source']} · _{', '.join(hit[:3])}_ — {short(s['description'])}")
-        if len(interest) > MAX_LIST:
-            lines.append(f"- …외 {len(interest) - MAX_LIST}개")
-        lines.append("")
 
     if rising:
         lines += ["## 🔥 설치 급상승 (skills.sh, 지난 수집 대비)", ""]

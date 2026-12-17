@@ -1,0 +1,1 @@
+{"figma/figma-generate-diagram":{"what":"Figma 공식 스킬로, Figma MCP의 generate_diagram 도구를 쓰기 전에 꼭 불러와서 FigJam에 순서도·시퀀스·아키텍처 다이어그램을 제대로 그리게 해줘요.","when":"Figma/FigJam 안에 다이어그램을 만들고 싶을 때 써요.","how":"Figma MCP 서버를 연결한 뒤 FigJam에 다이어그램을 그려달라고 하면 이 스킬이 자동으로 쓰여요.","example":"FigJam에 우리 결제 시스템 시퀀스 다이어그램 그려줘"}}

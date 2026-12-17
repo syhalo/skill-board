@@ -1,0 +1,1 @@
+{"excalidraw/excalidraw-diagram":{"what":"워크플로, 아키텍처, 개념을 시각적으로 설명하는 Excalidraw JSON 파일을 만들어줘요. 손으로 그린 듯한 화이트보드 스타일이에요.","when":"설명용 그림을 부담 없는 손그림 스타일로 만들고 싶을 때 써요.","how":"설명할 내용을 주면 .excalidraw 파일이 생성되고 excalidraw.com에서 열어 수정할 수 있어요.","example":"RAG 시스템 동작 방식을 Excalidraw 그림으로 그려줘"}}

@@ -1,0 +1,1 @@
+{"mermaid-doc/design-doc-mermaid":{"what":"순서도, 시퀀스, 클래스, ER, 상태, C4, 아키텍처 다이어그램을 Mermaid로 만들어줘요. 코드를 다이어그램으로 바꾸는 것도 돼요.","when":"GitHub README·위키에 바로 렌더링되는 다이어그램이 필요할 때 써요.","how":"설명이나 소스 코드를 주고 Mermaid 다이어그램을 요청하면 돼요.","example":"이 모듈 구조를 Mermaid 클래스 다이어그램으로 그려줘"}}

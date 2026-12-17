@@ -140,3 +140,29 @@ dialog label { display: flex; flex-direction: column; gap: 4px; font-size: 13px;
 .inst.none { color: #94a3b8; background: transparent; border: 1px dashed #cbd5e1; font-weight: 500; }
 .inst .up { color: #15803d; font-weight: 700; }
 .group.pinned { background: #fff7f2; border: 1px solid #fde0cf; border-radius: 12px; padding: 12px 14px 14px; }
+
+/* 카드 클릭 → 상세 */
+.sk { cursor: pointer; }
+.sk .src u { text-decoration: none; color: var(--accent, #e05d2b); }
+dialog.detail { width: min(640px, 94vw); max-height: 88vh; overflow: auto; }
+.detail .d-top { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.detail h3 { margin: 10px 0 2px; font-size: 20px; word-break: break-word; }
+.detail .d-src { margin: 0 0 10px; color: var(--muted); font-size: 12.5px; }
+.detail .d-ko { font-size: 15px; font-weight: 600; margin: 0 0 12px; }
+.detail .d-sec { margin: 0 0 12px; display: grid; grid-template-columns: 1fr; gap: 2px; }
+.detail .d-sec dt { font-size: 12.5px; color: var(--muted); font-weight: 650; margin-top: 8px; }
+.detail .d-sec dd { margin: 0; font-size: 14px; line-height: 1.6; }
+.detail .d-ex { background: #f6f5f1; border-radius: 8px; padding: 8px 10px; }
+.detail .d-en { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+.detail .d-en p { margin: 6px 0 0; line-height: 1.55; }
+.detail .d-install { display: flex; align-items: center; gap: 8px; background: #f6f5f1; border-radius: 8px; padding: 8px 10px; font-size: 12.5px; }
+.detail .d-install code { flex: 1; overflow-x: auto; white-space: nowrap; }
+.detail .d-install span { font-weight: 650; }
+button.sm { padding: 2px 8px; font-size: 12px; }
+
+/* 이번 주 변경 */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 4px 0 18px; }
+.stat { background: var(--panel); border: 1px solid var(--line); border-left: 5px solid var(--c); border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; }
+.stat b { font-size: 24px; }
+.stat span { color: var(--muted); font-size: 12.5px; }
+ul.plain { margin: 6px 0 0; padding-left: 4px; list-style: none; line-height: 1.9; font-size: 14px; }

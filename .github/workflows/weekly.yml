@@ -6,9 +6,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "full=주간 전체 / installs=설치 수만 / sources=저장소 점검·발굴만(변경기록 안 씀)"
+        description: "full=주간 전체 / installs=설치 수만 / sources=저장소 점검·발굴만(변경기록 안 씀) / enrich=한글 설명만 채우기"
         type: choice
-        options: [full, installs, sources]
+        options: [full, installs, sources, enrich]
         default: full
 
 permissions:
@@ -34,7 +34,7 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements.txt
       - name: Check tracked repos + discover new ones
-        if: env.MODE != 'installs'
+        if: env.MODE == 'full' || env.MODE == 'sources'
         run: python scripts/discover.py
       - name: Crawl skill repositories
         if: env.MODE == 'full'
@@ -42,17 +42,23 @@ jobs:
       - name: Crawl (no history)
         if: env.MODE == 'sources'
         run: python scripts/crawl.py --no-history --date "$(TZ=Asia/Seoul date +%F)"
-      - name: Categorize + Korean summaries
+      - name: Categorize + Korean descriptions
+        # 실패해도(크레딧 부족 등) 나머지 단계와 중간 저장분 커밋은 계속 진행
+        continue-on-error: true
         env:
-          # 선택: 저장소 Settings → Secrets → ANTHROPIC_API_KEY 를 넣으면 새 스킬 한글 요약을 자동 생성
+          # 저장소 Settings → Secrets → ANTHROPIC_API_KEY 를 넣으면 한글 요약 + 상세 설명을 자동 생성
+          # 모델을 바꾸려면 Settings → Variables → SKILL_BOARD_MODEL (기본 claude-opus-5-5)
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-        run: python scripts/enrich.py --max 1500
+          SKILL_BOARD_MODEL: ${{ vars.SKILL_BOARD_MODEL }}
+        run: python scripts/enrich.py
       - name: Install counts (skills.sh)
+        if: env.MODE != 'enrich'
         run: python scripts/installs.py
       - name: Build weekly digest
         if: env.MODE == 'full'
         run: python scripts/digest.py
       - name: Commit
+        if: always()
         run: |
           git config user.name "skill-board-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

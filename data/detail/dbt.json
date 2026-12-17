@@ -1,0 +1,1 @@
+{"dbt/creating-mermaid-dbt-dag":{"what":"dbt 모델 간 의존 관계(lineage)를 manifest.json이나 코드 분석으로 읽어 Mermaid 순서도 다이어그램으로 그려줘요.","when":"dbt 프로젝트 구조를 문서화하거나 모델 영향 범위를 확인할 때 써요.","how":"dbt 프로젝트에서 특정 모델이나 전체 계보를 Mermaid로 그려달라고 하면 마크다운에 넣을 코드를 만들어줘요.","example":"orders 모델의 상·하위 의존관계를 Mermaid 다이어그램으로 그려줘"}}
