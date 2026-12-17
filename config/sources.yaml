@@ -42,6 +42,39 @@ sources:
     label: agentic-awesome-skills
     index: full
 
+  # ── Anthropic 추가 공식 저장소 (anthropics/skills 외) ──
+  - {id: anthropic-kwp, repo: anthropics/knowledge-work-plugins, kind: official, label: "Anthropic 업무용 플러그인", index: full}
+  - {id: anthropic-plugins, repo: anthropics/claude-plugins-official, kind: official, label: "Anthropic 공식 플러그인 마켓", index: full}
+  - {id: anthropic-fin, repo: anthropics/financial-services, kind: official, label: "Anthropic 금융", index: full}
+  - {id: anthropic-legal, repo: anthropics/claude-for-legal, kind: official, label: "Anthropic 법률", index: full}
+  - {id: anthropic-health, repo: anthropics/healthcare, kind: official, label: "Anthropic 헬스케어", index: full}
+  - {id: anthropic-life, repo: anthropics/life-sciences, kind: official, label: "Anthropic 생명과학", index: full}
+
+  # ── 기업 공식 (데이터·개발 위주) ──
+  - {id: microsoft, repo: microsoft/azure-skills, kind: official, label: "Microsoft Azure", index: full}
+  - {id: vercel, repo: vercel-labs/agent-skills, kind: official, label: "Vercel", index: full}
+  - {id: cloudflare, repo: cloudflare/skills, kind: official, label: "Cloudflare", index: full}
+  - {id: github, repo: github/awesome-copilot, kind: official, label: "GitHub Copilot", index: full}
+  - {id: gworkspace, repo: googleworkspace/cli, kind: official, label: "Google Workspace", index: full}
+  - {id: huggingface, repo: huggingface/skills, kind: official, label: "Hugging Face", index: full}
+  - {id: langchain, repo: langchain-ai/langchain-skills, kind: official, label: "LangChain", index: full}
+  - {id: supabase, repo: supabase/agent-skills, kind: official, label: "Supabase", index: full}
+  - {id: dbt, repo: dbt-labs/dbt-agent-skills, kind: official, label: "dbt Labs", index: full}
+  - {id: dagster, repo: dagster-io/skills, kind: official, label: "Dagster", index: full}
+  - {id: astronomer, repo: astronomer/agents, kind: official, label: "Astronomer (Airflow)", index: full}
+  - {id: clickhouse, repo: clickhouse/agent-skills, kind: official, label: "ClickHouse", index: full}
+  - {id: streamlit, repo: streamlit/agent-skills, kind: official, label: "Streamlit", index: full}
+  - {id: remotion, repo: remotion-dev/skills, kind: official, label: "Remotion (영상)", index: full}
+
+  # ── 인기 커뮤니티 ──
+  - {id: mattpocock, repo: mattpocock/skills, kind: community, label: "Matt Pocock", index: full}
+  - {id: superpowers, repo: obra/superpowers, kind: community, label: "Superpowers (obra)", index: full}
+  - {id: marketingskills, repo: coreyhaines31/marketingskills, kind: community, label: "Marketing Skills", index: full}
+  - {id: wshobson, repo: wshobson/agents, kind: community, label: "wshobson/agents", index: full}
+  - {id: addyosmani, repo: addyosmani/agent-skills, kind: community, label: "Addy Osmani", index: full}
+  - {id: emilkowalski, repo: emilkowalski/skills, kind: community, label: "Emil Kowalski (UI)", index: full}
+  - {id: kskill, repo: nomadamas/k-skill, kind: community, label: "k-skill (한국어)", index: full}
+
   # 개별 스킬 (유튜브 등에서 보고 직접 추가) — pinned: true 면 카탈로그 맨 위 "직접 추가한 스킬"에 표시
   - id: anatomy
     pinned: true

@@ -121,6 +121,23 @@ def main():
             lines.append(f"- {link(s)} · {s['source']} · +{s['installs_delta']:,} (누적 {s['installs']:,}) — {short(s.get('ko') or s.get('description', ''))}")
         lines.append("")
 
+    rep_path = ROOT / "data/sources-report.json"
+    if rep_path.exists():
+        rep = json.loads(rep_path.read_text(encoding="utf-8"))
+        warn = [h for h in rep.get("health", []) if h["status"] != "ok"]
+        cands = [c for c in rep.get("candidates", []) if not c["auto_ok"]][:3]
+        if rep.get("auto_added") or rep.get("auto_dropped") or warn or cands:
+            lines += ["## 🗂️ 저장소 점검", ""]
+            for r in rep.get("auto_added", []):
+                lines.append(f"- ➕ 자동 추가: [{r}](https://github.com/{r}) (인기·관리 상태 기준 충족)")
+            for r in rep.get("auto_dropped", []):
+                lines.append(f"- ➖ 자동 제외: {r} (장기간 업데이트 없음/아카이브)")
+            for h in warn:
+                lines.append(f"- ⚠️ [{h['repo']}](https://github.com/{h['repo']}) — {h['note']}")
+            for c in cands:
+                lines.append(f"- 👀 후보: [{c['repo']}](https://github.com/{c['repo']}) · 설치 {c['skillsh_installs']:,} · ⭐{c['stars']} — 보류 이유: {c['why_not']}")
+            lines.append("")
+
     if official_new or official_desc:
         lines += ["## 🏢 공식 저장소", ""]
         for s in official_new[:MAX_LIST]:

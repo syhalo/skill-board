@@ -5,10 +5,11 @@ on:
     - cron: "0 0 * * 1"   # 매주 월요일 09:00 KST
   workflow_dispatch:
     inputs:
-      installs_only:
-        description: "설치 수(skills.sh)만 갱신"
-        type: boolean
-        default: false
+      mode:
+        description: "full=주간 전체 / installs=설치 수만 / sources=저장소 점검·발굴만(변경기록 안 씀)"
+        type: choice
+        options: [full, installs, sources]
+        default: full
 
 permissions:
   contents: write
@@ -23,17 +24,24 @@ jobs:
     # 원본 저장소에서만 자동 실행. 포크에서 직접 크롤링하려면 저장소 변수 RUN_CRAWLER=true 설정
     if: github.repository == 'syhalo/skill-board' || vars.RUN_CRAWLER == 'true'
     runs-on: ubuntu-latest
+    env:
+      MODE: ${{ inputs.mode || 'full' }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
+      - name: Check tracked repos + discover new ones
+        if: env.MODE != 'installs'
+        run: python scripts/discover.py
       - name: Crawl skill repositories
-        if: ${{ !inputs.installs_only }}
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        if: env.MODE == 'full'
         run: python scripts/crawl.py --date "$(TZ=Asia/Seoul date +%F)"
+      - name: Crawl (no history)
+        if: env.MODE == 'sources'
+        run: python scripts/crawl.py --no-history --date "$(TZ=Asia/Seoul date +%F)"
       - name: Categorize + Korean summaries
         env:
           # 선택: 저장소 Settings → Secrets → ANTHROPIC_API_KEY 를 넣으면 새 스킬 한글 요약을 자동 생성
@@ -42,15 +50,15 @@ jobs:
       - name: Install counts (skills.sh)
         run: python scripts/installs.py
       - name: Build weekly digest
-        if: ${{ !inputs.installs_only }}
+        if: env.MODE == 'full'
         run: python scripts/digest.py
       - name: Commit
         run: |
           git config user.name "skill-board-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data digest
+          git add data digest config/auto-sources.json
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
-          git commit -m "chore: weekly crawl $(TZ=Asia/Seoul date +%F)"
+          git commit -m "chore: weekly update (${MODE}) $(TZ=Asia/Seoul date +%F)"
           git push
       - name: Trigger Pages deploy
         env:

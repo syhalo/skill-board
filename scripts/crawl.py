@@ -148,9 +148,14 @@ def main():
     ap.add_argument("--workdir", default=os.environ.get("SKILL_WORKDIR", "/tmp/skill-board-src"))
     ap.add_argument("--date", default=dt.date.today().isoformat())
     ap.add_argument("--only", help="특정 source id만 (디버그용)")
+    ap.add_argument("--no-history", action="store_true", help="변경 기록(history)을 쓰지 않음 (수동 보강 실행용)")
     args = ap.parse_args()
 
     cfg = load_yaml(ROOT / "config" / "sources.yaml")
+    auto_path = ROOT / "config" / "auto-sources.json"
+    if auto_path.exists():  # discover.py 가 자동으로 추가한 저장소
+        manual_repos = {s["repo"].lower() for s in cfg["sources"]}
+        cfg["sources"] += [s for s in json.loads(auto_path.read_text(encoding="utf-8")) if s["repo"].lower() not in manual_repos]
     workdir = Path(args.workdir)
     workdir.mkdir(parents=True, exist_ok=True)
     today = args.date
@@ -252,6 +257,9 @@ def main():
     }
     write_json(DATA / "catalog.json", catalog, compact=True)
 
+    if args.no_history:
+        print(f"done (no history): {len(catalog_skills)} indexed skills")
+        return
     history = {"date": today, "sources": changes}
     write_json(DATA / "history" / f"{today}.json", history)
     write_json(DATA / "history" / "latest.json", history)
