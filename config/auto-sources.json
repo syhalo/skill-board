@@ -1,1 +1,47 @@
-[]
+[
+  {
+    "id": "heygen-com-hyperframes",
+    "repo": "heygen-com/hyperframes",
+    "kind": "community",
+    "label": "heygen-com/hyperframes",
+    "index": "full",
+    "auto": true,
+    "added": "2026-12-17"
+  },
+  {
+    "id": "larksuite-cli",
+    "repo": "larksuite/cli",
+    "kind": "community",
+    "label": "larksuite/cli",
+    "index": "full",
+    "auto": true,
+    "added": "2026-12-17"
+  },
+  {
+    "id": "leonxlnx-taste-skill",
+    "repo": "Leonxlnx/taste-skill",
+    "kind": "community",
+    "label": "Leonxlnx/taste-skill",
+    "index": "full",
+    "auto": true,
+    "added": "2026-12-17"
+  },
+  {
+    "id": "juliusbrussee-caveman",
+    "repo": "JuliusBrussee/caveman",
+    "kind": "community",
+    "label": "JuliusBrussee/caveman",
+    "index": "full",
+    "auto": true,
+    "added": "2026-12-17"
+  },
+  {
+    "id": "vercel-labs-skills",
+    "repo": "vercel-labs/skills",
+    "kind": "official",
+    "label": "vercel-labs/skills",
+    "index": "full",
+    "auto": true,
+    "added": "2026-12-17"
+  }
+]
