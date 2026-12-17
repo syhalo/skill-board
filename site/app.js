@@ -26,7 +26,8 @@
     historyDates: [],
     history: null,
     stackFilter: "all",
-    catLimit: 150,
+    catLimit: 90,
+    catSel: "",
   };
 
   // ---------- fetch helpers ----------
@@ -159,15 +160,17 @@
       const url = s.url || c?.url;
       const src = s.custom ? "custom" : s.id.split("/")[0];
       const chg = recent.get(s.id);
-      return `<article class="card" data-id="${esc(s.id)}">
+      const cc = catInfo(c?.cat || "etc");
+      const ko = s.ko || c?.ko;
+      return `<article class="card" data-id="${esc(s.id)}" style="--c:${esc(cc.color)}">
         <h3>${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(name)}</a>` : esc(name)}
           <span class="badge b-${esc(s.status)}">${STATUS[s.status] || esc(s.status)}</span>
           ${chg ? `<span class="badge b-changed" title="${esc(chg.date)}">${chg.kind === "removed" ? "원본 삭제됨" : "이번 주 변경"}</span>` : ""}
           ${!c && !s.custom && state.catalog.skills.length ? `<span class="badge b-dropped" title="카탈로그에서 찾을 수 없음">?</span>` : ""}
         </h3>
-        <div class="row"><span class="tag">${esc(s.custom ? "직접 추가" : srcLabel(src))}</span>${(s.tags || []).map((t) => `<span class="tag">#${esc(t)}</span>`).join("")}</div>
+        <div class="row">${c ? catBadge(c.cat) : ""}<span class="tag">${esc(s.custom ? "직접 추가" : srcLabel(src))}</span>${(s.tags || []).map((t) => `<span class="tag">#${esc(t)}</span>`).join("")}</div>
         ${s.note ? `<p class="note">${esc(s.note)}</p>` : ""}
-        ${desc ? `<p class="desc">${esc(desc.length > 180 ? desc.slice(0, 179) + "…" : desc)}</p>` : ""}
+        ${ko ? `<p class="desc">${esc(ko)}</p>` : desc ? `<p class="desc">${esc(desc.length > 180 ? desc.slice(0, 179) + "…" : desc)}</p>` : ""}
         ${(s.prompts || []).filter(Boolean).map((p) => `<div class="prompt"><span>${esc(p)}</span><button data-copy="${esc(p)}">복사</button></div>`).join("")}
         ${heardHtml(s)}
         <div class="actions"><button data-edit="${esc(s.id)}">편집</button></div>
@@ -249,32 +252,84 @@
     for (const s of state.catalog.skills) if (!min || s.first_seen < min) min = s.first_seen;
     return min;
   }
-  function renderCatalog() {
+  const catInfo = (id) => (state.catalog.categories || []).find((c) => c.id === id) || { id: "etc", label: "기타", emoji: "✨", color: "#94a3b8" };
+  function catBadge(id) {
+    const c = catInfo(id);
+    return `<span class="cat-badge" style="--c:${esc(c.color)}">${esc(c.emoji)} ${esc(c.label)}</span>`;
+  }
+  function catalogFiltered(ignoreCat = false) {
     const q = $("#cat-q").value.trim().toLowerCase();
-    const src = $("#cat-source").value, kind = $("#cat-kind").value, sort = $("#cat-sort").value;
+    const src = $("#cat-source").value, kind = $("#cat-kind").value;
+    const terms = q.split(/\s+/).filter(Boolean);
+    return state.catalog.skills.filter((s) =>
+      (!src || s.source === src) && (!kind || srcKind(s.source) === kind) &&
+      (ignoreCat || !state.catSel || s.cat === state.catSel) &&
+      terms.every((t) => (s.name + " " + s.description + " " + (s.ko || "")).toLowerCase().includes(t)));
+  }
+  function sortList(list) {
+    const sort = $("#cat-sort").value;
+    const cmp = {
+      name: (a, b) => a.name.localeCompare(b.name),
+      recent: (a, b) => (b.last_changed || "").localeCompare(a.last_changed || "") || a.name.localeCompare(b.name),
+      pick: (a, b) => (srcKind(a.source) === "official" ? 0 : 1) - (srcKind(b.source) === "official" ? 0 : 1) ||
+        (a.ko ? 0 : 1) - (b.ko ? 0 : 1) || a.name.localeCompare(b.name),
+    }[sort];
+    return list.sort(cmp);
+  }
+  function skCard(s, inStack, base) {
+    const c = catInfo(s.cat);
+    const isNew = base && s.first_seen > base;
+    const changed = !isNew && base && s.last_changed > base;
+    const mine = inStack.get(s.id);
+    return `<article class="sk" style="--c:${esc(c.color)}">
+      <div class="top">${catBadge(s.cat)}${isNew ? '<span class="badge b-new">NEW</span>' : changed ? '<span class="badge b-changed">변경</span>' : ""}
+        <span class="badge b-${esc(srcKind(s.source))}">${srcKind(s.source) === "official" ? "공식" : "커뮤니티"}</span></div>
+      <a class="nm" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>
+      ${s.ko ? `<p class="ko">${esc(s.ko)}</p><p class="en" title="${esc(s.description)}">${esc(s.description)}</p>`
+             : `<p class="ko en" title="${esc(s.description)}" style="-webkit-line-clamp:3">${esc(s.description)}</p>`}
+      <div class="foot2"><span class="src">${esc(srcLabel(s.source))}</span>
+        ${mine ? `<button data-edit="${esc(s.id)}" class="instack">✓ ${STATUS[mine.status]}</button>` : `<button data-add="${esc(s.id)}">+ 내 스택</button>`}</div>
+    </article>`;
+  }
+  function renderTiles() {
+    const list = catalogFiltered(true);
+    const counts = {};
+    list.forEach((s) => (counts[s.cat] = (counts[s.cat] || 0) + 1));
+    const tiles = [`<button class="tile${state.catSel ? "" : " on"}" data-cat="" style="--c:#1d1d1b"><span class="t-name">전체</span><span class="t-n">${list.length.toLocaleString()}개</span></button>`];
+    for (const c of state.catalog.categories || []) {
+      if (!counts[c.id]) continue;
+      tiles.push(`<button class="tile${state.catSel === c.id ? " on" : ""}" data-cat="${esc(c.id)}" style="--c:${esc(c.color)}">
+        <span class="t-name">${esc(c.emoji)} ${esc(c.label)}</span><span class="t-n">${counts[c.id].toLocaleString()}개</span></button>`);
+    }
+    $("#cat-tiles").innerHTML = tiles.join("");
+  }
+  function renderCatalog() {
+    renderTiles();
     const inStack = stackIds();
     const base = baselineDate();
-    const terms = q.split(/\s+/).filter(Boolean);
-    let list = state.catalog.skills.filter((s) =>
-      (!src || s.source === src) && (!kind || srcKind(s.source) === kind) &&
-      terms.every((t) => (s.name + " " + s.description).toLowerCase().includes(t)));
-    list.sort(sort === "name" ? (a, b) => a.name.localeCompare(b.name)
-      : (a, b) => (b.last_changed || "").localeCompare(a.last_changed || "") || a.name.localeCompare(b.name));
-    $("#cat-count").textContent = `${list.length.toLocaleString()}개 스킬` + (state.catalog.date ? ` · ${state.catalog.date} 기준` : "");
+    const list = sortList(catalogFiltered());
+    const q = $("#cat-q").value.trim();
+    $("#cat-count").textContent = `${list.length.toLocaleString()}개 스킬` + (state.catalog.date ? ` · ${state.catalog.date} 수집` : "") +
+      (state.catSel ? ` · ${catInfo(state.catSel).label}` : "");
+    const box = $("#cat-list");
+    if (!list.length) { box.innerHTML = `<div class="empty">검색 결과가 없어요.</div>`; return; }
+    if (!state.catSel && !q) {
+      // 카테고리별 묶음 보기
+      const groups = new Map();
+      for (const s of list) { if (!groups.has(s.cat)) groups.set(s.cat, []); groups.get(s.cat).push(s); }
+      const order = (state.catalog.categories || []).map((c) => c.id);
+      box.innerHTML = order.filter((id) => groups.has(id)).map((id) => {
+        const c = catInfo(id), items = groups.get(id);
+        return `<section class="group"><div class="group-h" style="--c:${esc(c.color)}"><h2>${esc(c.emoji)} ${esc(c.label)}</h2>
+          <span class="n">${items.length.toLocaleString()}개</span><span class="spacer"></span>
+          ${items.length > 6 ? `<button data-cat="${esc(id)}">모두 보기 →</button>` : ""}</div>
+          <div class="skill-grid">${items.slice(0, 6).map((s) => skCard(s, inStack, base)).join("")}</div></section>`;
+      }).join("");
+      return;
+    }
     const shown = list.slice(0, state.catLimit);
-    $("#cat-list").innerHTML = shown.map((s) => {
-      const isNew = base && s.first_seen > base;
-      const changed = !isNew && base && s.last_changed > base;
-      const mine = inStack.get(s.id);
-      return `<div class="r">
-        <div class="nm"><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>
-          ${isNew ? '<span class="badge b-new">NEW</span>' : changed ? '<span class="badge b-changed">변경</span>' : ""}
-          <small><span class="badge b-${esc(srcKind(s.source))}">${srcKind(s.source) === "official" ? "공식" : "커뮤니티"}</span> ${esc(srcLabel(s.source))}</small></div>
-        <div class="d">${esc(s.description)}</div>
-        <div>${mine ? `<button data-edit="${esc(s.id)}" class="instack">✓ ${STATUS[mine.status]}</button>` : `<button data-add="${esc(s.id)}">+ 내 스택</button>`}</div>
-      </div>`;
-    }).join("") + (list.length > shown.length ? `<div class="more"><button id="cat-more">${(list.length - shown.length).toLocaleString()}개 더 보기</button></div>` : "");
-    if (!list.length) $("#cat-list").innerHTML = `<div class="empty">검색 결과가 없어요.</div>`;
+    box.innerHTML = `<div class="skill-grid">${shown.map((s) => skCard(s, inStack, base)).join("")}</div>` +
+      (list.length > shown.length ? `<div class="more"><button id="cat-more">${(list.length - shown.length).toLocaleString()}개 더 보기</button></div>` : "");
   }
 
   // ---------- 이번 주 ----------
@@ -347,7 +402,7 @@
     });
     $("#stack-q").addEventListener("input", renderStack);
     ["#cat-q", "#cat-source", "#cat-kind", "#cat-sort"].forEach((s) =>
-      $(s).addEventListener("input", () => { state.catLimit = 150; renderCatalog(); }));
+      $(s).addEventListener("input", () => { state.catLimit = 90; renderCatalog(); }));
     document.addEventListener("click", (e) => {
       const t = e.target.closest("button"); if (!t) return;
       if (t.dataset.copy) { navigator.clipboard?.writeText(t.dataset.copy).then(() => toast("프롬프트 복사됨")); }
@@ -355,7 +410,11 @@
       else if (t.dataset.add) {
         const c = state.byId.get(t.dataset.add);
         openEdit(t.dataset.add, { id: c.id, status: "interested", tags: [], note: "", prompts: [] });
-      } else if (t.id === "cat-more") { state.catLimit += 300; renderCatalog(); }
+      } else if (t.id === "cat-more") { state.catLimit += 150; renderCatalog(); }
+      else if (t.dataset.cat !== undefined) {
+        state.catSel = state.catSel === t.dataset.cat ? "" : t.dataset.cat; state.catLimit = 90; renderCatalog();
+        $("#cat-tiles").scrollIntoView({ behavior: "smooth", block: "start" });
+      }
     });
     $("#btn-export-yaml").addEventListener("click", () => download("my-stack.yaml", toYaml(cleanList()), "text/yaml"));
     $("#btn-export-json").addEventListener("click", () =>

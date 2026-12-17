@@ -29,7 +29,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
-DESC_MAX = 400
+DESC_MAX = 300
 
 
 def load_yaml(path: Path):
@@ -166,6 +166,7 @@ def main():
             # 다른 소스는 이전 결과 유지
             if sid in prev_src:
                 catalog_sources.append(prev_src[sid])
+                catalog_skills.extend(s for s in prev_catalog.get("skills", []) if s["source"] == sid)
             continue
         print(f"[{sid}] {repo}")
         try:
@@ -174,6 +175,7 @@ def main():
             print(f"  ! clone 실패: {e}", file=sys.stderr)
             if sid in prev_src:
                 catalog_sources.append({**prev_src[sid], "error": "clone failed"})
+                catalog_skills.extend(s for s in prev_catalog.get("skills", []) if s["source"] == sid)
             continue
 
         branch = git("rev-parse", "--abbrev-ref", "HEAD", cwd=d)

@@ -47,6 +47,15 @@ def main():
     stack = load_yaml(ROOT / "personal/my-stack.yaml").get("skills", []) or []
     keywords = profile.get("interests", []) or []
     my_ids = {s["id"]: s for s in stack if s.get("status") != "dropped"}
+    cat_path = ROOT / "data/catalog.json"
+    ko_map = {}
+    if cat_path.exists():
+        ko_map = {s["id"]: s.get("ko") for s in json.loads(cat_path.read_text(encoding="utf-8"))["skills"] if s.get("ko")}
+    for c in hist["sources"]:
+        for key in ("added", "updated"):
+            for s in c[key]:
+                if ko_map.get(s["id"]):
+                    s["description"] = ko_map[s["id"]]
 
     date = dt.date.fromisoformat(hist["date"])
     year, week, _ = date.isocalendar()

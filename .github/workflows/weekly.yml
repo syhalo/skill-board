@@ -28,6 +28,11 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/crawl.py --date "$(TZ=Asia/Seoul date +%F)"
+      - name: Categorize + Korean summaries
+        env:
+          # 선택: 저장소 Settings → Secrets → ANTHROPIC_API_KEY 를 넣으면 새 스킬 한글 요약을 자동 생성
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python scripts/enrich.py --max 1500
       - name: Build weekly digest
         run: python scripts/digest.py
       - name: Commit

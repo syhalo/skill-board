@@ -25,6 +25,7 @@ personal/profile.yaml      ✏️ 내 관심 키워드 (다이제스트 필터)
 personal/mentions.yaml     ✏️ 어디서 들었나 기록
 personal/youtube-channels.yaml  (로드맵) 유튜브 채널
 scripts/crawl.py           저장소 clone → SKILL.md 수집 → 변경 비교
+scripts/enrich.py          카테고리 분류 + 한글 요약 (선택: Claude API)
 scripts/digest.py          한국어 주간 다이제스트 생성
 scripts/build_site.py      GitHub Pages 용 _site 빌드
 site/                      정적 프론트엔드 (빌드 도구 없음)
@@ -39,9 +40,14 @@ site/                      정적 프론트엔드 (빌드 도구 없음)
 | [google/skills](https://github.com/google/skills) | 공식 | 전체 색인 |
 | [google-gemini/gemini-skills](https://github.com/google-gemini/gemini-skills) | 공식 | 전체 색인 |
 | [ComposioHQ/awesome-claude-skills](https://github.com/ComposioHQ/awesome-claude-skills) | 커뮤니티 | 전체 색인 (앱 자동화 800여 개 제외) |
-| [sickn33/agentic-awesome-skills](https://github.com/sickn33/agentic-awesome-skills) | 커뮤니티 | 개수·신규만 추적 (수천 개) |
+| [sickn33/agentic-awesome-skills](https://github.com/sickn33/agentic-awesome-skills) | 커뮤니티 | 전체 색인 (약 3,800개) |
 
 `config/sources.yaml` 에 한 줄 추가하면 다른 저장소도 추적합니다.
+
+## 카테고리 · 한글 요약
+
+- 모든 스킬은 `config/categories.yaml` 의 14개 카테고리(데이터·분석, 프론트엔드, 백엔드·API, AI·에이전트, 디자인·이미지·영상, 문서·오피스, 인프라·배포, 보안 …) 중 하나로 자동 분류되고, 카테고리마다 색이 있습니다.
+- 한글 한 줄 요약은 `data/enrich/ko.json` 에 캐시됩니다. 저장소 Secret 에 `ANTHROPIC_API_KEY` 를 넣으면 주간 수집 때 새 스킬의 한글 요약과 카테고리를 Claude 가 자동으로 채웁니다 (없으면 영어 설명 표시).
 
 ## 내 스택 관리
 
@@ -68,6 +74,7 @@ site/                      정적 프론트엔드 (빌드 도구 없음)
 ```bash
 pip install -r requirements.txt
 python scripts/crawl.py       # 첫 실행은 기준선(변경 없음)
+python scripts/enrich.py
 python scripts/digest.py
 python scripts/build_site.py && python -m http.server -d _site 8000
 ```

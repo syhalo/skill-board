@@ -1,0 +1,74 @@
+# 스킬 카테고리. 순서 = 화면 표시 순서.
+# keywords: 이름/설명에 들어있으면 점수 (이름 매치는 가중치 3). 가장 점수 높은 카테고리로 자동 분류.
+# LLM 분류(enrich.py, ANTHROPIC_API_KEY 있을 때)가 있으면 그게 우선입니다.
+categories:
+  - id: data
+    label: 데이터·분석
+    emoji: "📊"
+    color: "#0f9d8a"
+    keywords: [data, sql, etl, elt, pipeline, analytics, bigquery, spark, pandas, dbt, airflow, warehouse, snowflake, postgres, mysql, database, csv, xlsx, excel, spreadsheet, notebook, jupyter, dataframe, statistics, metrics, kafka, scraping, scraper, crawl, dataset, duckdb, looker, tableau, bi]
+  - id: frontend
+    label: 프론트엔드
+    emoji: "🖥️"
+    color: "#2f6fde"
+    keywords: [frontend, front-end, react, vue, svelte, angular, nextjs, next.js, tailwind, css, html, ui, ux, component, web app, webapp, browser, accessibility, a11y, responsive, javascript, typescript]
+  - id: backend
+    label: 백엔드·API
+    emoji: "⚙️"
+    color: "#6b4fd6"
+    keywords: [backend, back-end, api, rest, graphql, grpc, server, microservice, fastapi, django, flask, express, node, nestjs, spring, java, golang, rust, rails, laravel, auth, oauth, webhook, queue, cache, redis]
+  - id: mobile
+    label: 모바일·앱
+    emoji: "📱"
+    color: "#d6338a"
+    keywords: [ios, android, swift, swiftui, kotlin, flutter, react native, mobile, winui, desktop app, electron, xcode]
+  - id: ai
+    label: AI·에이전트
+    emoji: "🤖"
+    color: "#c2410c"
+    keywords: [llm, agent, agents, prompt, mcp, rag, embedding, model, machine learning, ml, fine-tun, gemini, claude, openai, gpt, ai, vector, langchain, inference, eval]
+  - id: design
+    label: 디자인·이미지·영상
+    emoji: "🎨"
+    color: "#e0a400"
+    keywords: [design, image, images, art, figma, canvas, gif, video, brand, theme, svg, logo, illustration, animation, 3d, photo, visual, color, font, typography, poster, diagram, icon]
+  - id: docs
+    label: 문서·오피스
+    emoji: "📄"
+    color: "#4a7c3a"
+    keywords: [docx, pdf, pptx, word, powerpoint, slide, slides, presentation, document, documentation, report, writing, markdown, notion, readme, doc, translate, translation, summarize]
+  - id: devops
+    label: 인프라·배포
+    emoji: "☁️"
+    color: "#0284c7"
+    keywords: [deploy, deployment, docker, kubernetes, k8s, ci, cd, ci/cd, github actions, terraform, cloud, gcp, aws, azure, vercel, netlify, cloudflare, render, serverless, monitoring, observability, logging, sre, infra, infrastructure, helm, gke, cloud run]
+  - id: security
+    label: 보안
+    emoji: "🔒"
+    color: "#b91c1c"
+    keywords: [security, vulnerability, threat, pentest, penetration, exploit, malware, iam, permission, secret, owasp, cve, audit, compliance, privacy, encryption, forensic]
+  - id: testing
+    label: 테스트·코드품질
+    emoji: "🧪"
+    color: "#7c8a00"
+    keywords: [test, testing, tdd, playwright, cypress, jest, pytest, qa, lint, refactor, code review, review, debug, debugging, bug, ci failure, coverage, tech debt, cleanup]
+  - id: productivity
+    label: 업무·협업
+    emoji: "🗂️"
+    color: "#8a5a2b"
+    keywords: [slack, email, gmail, calendar, jira, linear, github, git, meeting, communication, comms, project management, task, todo, notes, knowledge, workflow, automation, crm, hubspot, salesforce]
+  - id: marketing
+    label: 콘텐츠·마케팅
+    emoji: "📣"
+    color: "#db2777"
+    keywords: [seo, marketing, content, social media, ads, copywriting, blog, newsletter, campaign, growth, brand voice, youtube, twitter, linkedin, instagram, sales]
+  - id: meta
+    label: 스킬·도구 제작
+    emoji: "🧩"
+    color: "#475569"
+    keywords: [skill, skills, plugin, cli, sdk, tool creation, template, scaffold, boilerplate]
+  - id: etc
+    label: 기타
+    emoji: "✨"
+    color: "#94a3b8"
+    keywords: []

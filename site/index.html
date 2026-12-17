@@ -56,8 +56,9 @@
 
     <!-- 카탈로그 -->
     <section id="tab-catalog" class="tab" hidden>
+      <div id="cat-tiles" class="tiles"></div>
       <div class="toolbar">
-        <input id="cat-q" type="search" placeholder="스킬 이름/설명 검색 (예: sql, excel, chart)">
+        <input id="cat-q" type="search" placeholder="스킬 검색 (예: sql, 엑셀, figma, 배포)">
         <select id="cat-source"><option value="">모든 소스</option></select>
         <select id="cat-kind">
           <option value="">공식+커뮤니티</option>
@@ -65,12 +66,13 @@
           <option value="community">커뮤니티만</option>
         </select>
         <select id="cat-sort">
+          <option value="pick">추천순 (공식·한글요약 우선)</option>
           <option value="recent">최근 추가/변경순</option>
           <option value="name">이름순</option>
         </select>
       </div>
       <p class="hint" id="cat-count"></p>
-      <div id="cat-list" class="rows"></div>
+      <div id="cat-list"></div>
     </section>
 
     <!-- 소스 -->
