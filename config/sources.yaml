@@ -1,0 +1,43 @@
+# 모니터링할 스킬 저장소 목록
+#   kind  : official | community
+#   index : full    -> 모든 SKILL.md를 catalog.json에 개별 등록
+#           summary -> 개수/신규 스킬 이름만 추적 (수천 개짜리 대형 저장소용)
+#   exclude: 제외할 경로 glob (저장소 루트 기준)
+sources:
+  - id: anthropic
+    repo: anthropics/skills
+    kind: official
+    label: Anthropic (Claude)
+    index: full
+    exclude: ["template/**"]
+
+  - id: openai
+    repo: openai/skills
+    kind: official
+    label: OpenAI (Codex)
+    index: full
+
+  - id: google
+    repo: google/skills
+    kind: official
+    label: Google (Cloud / Antigravity)
+    index: full
+
+  - id: gemini
+    repo: google-gemini/gemini-skills
+    kind: official
+    label: Google Gemini
+    index: full
+
+  - id: composio
+    repo: ComposioHQ/awesome-claude-skills
+    kind: community
+    label: Composio awesome-claude-skills
+    index: full
+    exclude: ["composio-skills/**"]   # 앱 연동 자동화 800여 개는 노이즈라 제외
+
+  - id: sickn33
+    repo: sickn33/agentic-awesome-skills
+    kind: community
+    label: agentic-awesome-skills
+    index: summary

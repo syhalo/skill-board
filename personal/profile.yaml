@@ -1,0 +1,22 @@
+# 내 관심사. 주간 다이제스트에서 이 키워드에 걸리는 신규/변경 스킬을 따로 뽑아줍니다.
+owner: syhalo
+display_name: 서로
+interests:
+  - data
+  - sql
+  - etl
+  - pipeline
+  - airflow
+  - dbt
+  - spark
+  - bigquery
+  - snowflake
+  - postgres
+  - dashboard
+  - visualization
+  - chart
+  - excel
+  - xlsx
+  - notebook
+  - scraping
+  - crawl

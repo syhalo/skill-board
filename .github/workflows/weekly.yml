@@ -1,0 +1,44 @@
+name: weekly-crawl
+
+on:
+  schedule:
+    - cron: "0 0 * * 1"   # 매주 월요일 09:00 KST
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: weekly-crawl
+  cancel-in-progress: false
+
+jobs:
+  crawl:
+    # 원본 저장소에서만 자동 실행. 포크에서 직접 크롤링하려면 저장소 변수 RUN_CRAWLER=true 설정
+    if: github.repository == 'syhalo/skill-board' || vars.RUN_CRAWLER == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Crawl skill repositories
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/crawl.py --date "$(TZ=Asia/Seoul date +%F)"
+      - name: Build weekly digest
+        run: python scripts/digest.py
+      - name: Commit
+        run: |
+          git config user.name "skill-board-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data digest
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "chore: weekly crawl $(TZ=Asia/Seoul date +%F)"
+          git push
+      - name: Trigger Pages deploy
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run pages.yml --ref "${GITHUB_REF_NAME}"

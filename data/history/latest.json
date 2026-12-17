@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-17",
+  "sources": [
+    {
+      "source": "anthropic",
+      "repo": "anthropics/skills",
+      "kind": "official",
+      "index": "full",
+      "baseline": true,
+      "skill_count": 19,
+      "stars": null,
+      "stars_delta": null,
+      "added": [],
+      "updated": [],
+      "removed": []
+    },
+    {
+      "source": "openai",
+      "repo": "openai/skills",
+      "kind": "official",
+      "index": "full",
+      "baseline": true,
+      "skill_count": 43,
+      "stars": null,
+      "stars_delta": null,
+      "added": [],
+      "updated": [],
+      "removed": []
+    },
+    {
+      "source": "google",
+      "repo": "google/skills",
+      "kind": "official",
+      "index": "full",
+      "baseline": true,
+      "skill_count": 241,
+      "stars": null,
+      "stars_delta": null,
+      "added": [],
+      "updated": [],
+      "removed": []
+    },
+    {
+      "source": "gemini",
+      "repo": "google-gemini/gemini-skills",
+      "kind": "official",
+      "index": "full",
+      "baseline": true,
+      "skill_count": 5,
+      "stars": null,
+      "stars_delta": null,
+      "added": [],
+      "updated": [],
+      "removed": []
+    },
+    {
+      "source": "composio",
+      "repo": "ComposioHQ/awesome-claude-skills",
+      "kind": "community",
+      "index": "full",
+      "baseline": true,
+      "skill_count": 32,
+      "stars": null,
+      "stars_delta": null,
+      "added": [],
+      "updated": [],
+      "removed": []
+    },
+    {
+      "source": "sickn33",
+      "repo": "sickn33/agentic-awesome-skills",
+      "kind": "community",
+      "index": "summary",
+      "baseline": true,
+      "skill_count": 3829,
+      "stars": null,
+      "stars_delta": null,
+      "added": [],
+      "updated": [],
+      "removed": []
+    }
+  ]
+}

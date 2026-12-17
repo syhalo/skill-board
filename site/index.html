@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skill Board · 내 에이전트 스킬 현황판</title>
+  <meta name="description" content="Claude · Codex · Gemini 에이전트 스킬을 매주 모니터링하고, 내가 쓰는 스킬을 모아두는 개인 현황판">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <div class="brand">
+        <h1>Skill Board</h1>
+        <p class="sub">에이전트 스킬, 들은 건 많은데 까먹지 않게.</p>
+      </div>
+      <div class="meta" id="meta"></div>
+    </div>
+    <nav class="wrap tabs" role="tablist">
+      <button role="tab" data-tab="stack" aria-selected="true">내 스택</button>
+      <button role="tab" data-tab="week">이번 주 변경</button>
+      <button role="tab" data-tab="catalog">카탈로그</button>
+      <button role="tab" data-tab="sources">소스 · 출처</button>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <!-- 내 스택 -->
+    <section id="tab-stack" class="tab">
+      <div class="toolbar">
+        <div class="seg" id="stack-filter">
+          <button data-status="all" class="on">전체</button>
+          <button data-status="using">사용중</button>
+          <button data-status="interested">관심</button>
+          <button data-status="dropped">안씀</button>
+        </div>
+        <input id="stack-q" type="search" placeholder="내 스택 검색">
+        <div class="spacer"></div>
+        <button id="btn-export-yaml" class="ghost" title="personal/my-stack.yaml 에 붙여넣을 수 있는 YAML">YAML 내보내기</button>
+        <button id="btn-export-json" class="ghost">백업(JSON)</button>
+        <label class="ghost btnlike">불러오기<input id="file-import" type="file" accept=".json,application/json" hidden></label>
+      </div>
+      <p class="hint" id="stack-hint"></p>
+      <div id="stack-list" class="cards"></div>
+    </section>
+
+    <!-- 이번 주 -->
+    <section id="tab-week" class="tab" hidden>
+      <div id="week-mine"></div>
+      <div class="toolbar">
+        <select id="week-date" aria-label="주차 선택"></select>
+        <a id="week-raw" class="ghost btnlike" target="_blank" rel="noopener">마크다운 원문</a>
+      </div>
+      <article id="week-digest" class="md"></article>
+    </section>
+
+    <!-- 카탈로그 -->
+    <section id="tab-catalog" class="tab" hidden>
+      <div class="toolbar">
+        <input id="cat-q" type="search" placeholder="스킬 이름/설명 검색 (예: sql, excel, chart)">
+        <select id="cat-source"><option value="">모든 소스</option></select>
+        <select id="cat-kind">
+          <option value="">공식+커뮤니티</option>
+          <option value="official">공식만</option>
+          <option value="community">커뮤니티만</option>
+        </select>
+        <select id="cat-sort">
+          <option value="recent">최근 추가/변경순</option>
+          <option value="name">이름순</option>
+        </select>
+      </div>
+      <p class="hint" id="cat-count"></p>
+      <div id="cat-list" class="rows"></div>
+    </section>
+
+    <!-- 소스 -->
+    <section id="tab-sources" class="tab" hidden>
+      <h2>모니터링 중인 저장소</h2>
+      <div class="tablewrap"><table id="src-table"></table></div>
+      <h2>어디서 들었나 (mentions)</h2>
+      <p class="hint">유튜브 · 카카오톡 · 웹에서 언급된 기록. <code>personal/mentions.yaml</code> 에서 관리합니다. 유튜브/카톡 자동 수집은 로드맵에 있습니다.</p>
+      <div id="mention-list" class="rows"></div>
+    </section>
+  </main>
+
+  <dialog id="edit-dlg">
+    <form method="dialog" id="edit-form">
+      <h3 id="edit-title"></h3>
+      <label>상태
+        <select name="status">
+          <option value="using">사용중</option>
+          <option value="interested">관심</option>
+          <option value="dropped">안씀</option>
+        </select>
+      </label>
+      <label>태그 (쉼표로 구분)<input name="tags"></label>
+      <label>메모<textarea name="note" rows="3"></textarea></label>
+      <label>예시 프롬프트 (한 줄에 하나)<textarea name="prompts" rows="4"></textarea></label>
+      <label>어디서 들었나<input name="heard" placeholder="예: 유튜브 OO채널, 단톡방 OO"></label>
+      <div class="dlg-actions">
+        <button value="remove" class="danger" id="edit-remove">스택에서 빼기</button>
+        <div class="spacer"></div>
+        <button value="cancel" class="ghost">취소</button>
+        <button value="save" class="primary">저장</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer class="wrap foot">
+    <span id="credit"></span>
+    <span>· 내 스택 수정사항은 이 브라우저에만 저장됩니다 (YAML 내보내기로 저장소에 반영)</span>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

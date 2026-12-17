@@ -1,0 +1,172 @@
+#!/usr/bin/env python3
+"""data/history/latest.json + 내 스택/관심사 → 한국어 주간 다이제스트(markdown).
+
+'눈에 띄는 변경'만 남긴다:
+  1. 내 스택에 있는 스킬이 바뀌거나 사라짐
+  2. 내 관심 키워드(personal/profile.yaml)에 걸리는 신규/변경 스킬
+  3. 공식 저장소의 신규 스킬 / 설명이 바뀐 스킬
+  4. 커뮤니티 저장소는 신규 개수 + 대표 몇 개, 스타 변화
+맨 위에는 숏츠/릴스용 3줄 요약을 붙인다.
+
+출력: digest/weekly-digest.md (최신), digest/archive/<YYYY-Www>.md
+"""
+from __future__ import annotations
+
+import datetime as dt
+import json
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parent.parent
+MAX_LIST = 8
+
+
+def load_yaml(p: Path):
+    if not p.exists():
+        return {}
+    return yaml.safe_load(p.read_text(encoding="utf-8")) or {}
+
+
+def matches(skill: dict, keywords: list[str]) -> list[str]:
+    hay = f"{skill.get('name', '')} {skill.get('description', '')}".lower()
+    return [k for k in keywords if k.lower() in hay]
+
+
+def link(s: dict) -> str:
+    return f"[`{s['name']}`]({s['url']})" if s.get("url") else f"`{s['name']}`"
+
+
+def short(desc: str, n=110) -> str:
+    return desc if len(desc) <= n else desc[: n - 1] + "…"
+
+
+def main():
+    hist = json.loads((ROOT / "data/history/latest.json").read_text(encoding="utf-8"))
+    profile = load_yaml(ROOT / "personal/profile.yaml")
+    stack = load_yaml(ROOT / "personal/my-stack.yaml").get("skills", []) or []
+    keywords = profile.get("interests", []) or []
+    my_ids = {s["id"]: s for s in stack if s.get("status") != "dropped"}
+
+    date = dt.date.fromisoformat(hist["date"])
+    year, week, _ = date.isocalendar()
+    week_label = f"{year}-W{week:02d}"
+
+    srcs = hist["sources"]
+    if all(c["baseline"] for c in srcs):
+        body = [
+            f"# 스킬 주간 다이제스트 · {week_label} ({date})",
+            "",
+            "첫 수집(기준선) 주간입니다. 다음 주부터 변경분이 표시됩니다.",
+            "",
+            "| 소스 | 종류 | 스킬 수 |",
+            "|---|---|---:|",
+        ]
+        for c in srcs:
+            body.append(f"| [{c['repo']}](https://github.com/{c['repo']}) | {c['kind']} | {c['skill_count']} |")
+        write(week_label, "\n".join(body) + "\n")
+        return
+
+    mine, interest, official_new, official_desc, official_upd_count = [], [], [], [], 0
+    community = []
+    for c in srcs:
+        if c["baseline"]:
+            continue
+        for s in c["updated"]:
+            if s["id"] in my_ids:
+                mine.append(("변경", s))
+        for s in c["removed"]:
+            if s["id"] in my_ids:
+                mine.append(("삭제", s))
+        for s in c["added"] + c["updated"]:
+            hit = matches(s, keywords)
+            if hit and s["id"] not in my_ids:
+                interest.append((s, hit, s in c["added"]))
+        if c["kind"] == "official":
+            official_new += c["added"]
+            official_desc += [s for s in c["updated"] if s.get("desc_changed")]
+            official_upd_count += len(c["updated"])
+        else:
+            community.append(c)
+
+    lines = [f"# 스킬 주간 다이제스트 · {week_label} ({date})", ""]
+
+    # --- 숏츠 3줄 ---
+    n_new = sum(len(c["added"]) for c in srcs)
+    shorts = []
+    shorts.append(f"이번 주 새 에이전트 스킬 {n_new}개, 그중 공식 스킬 {len(official_new)}개.")
+    if official_new:
+        s = official_new[0]
+        shorts.append(f"주목할 공식 스킬은 {s['source']}의 '{s['name']}'.")
+    elif official_desc:
+        s = official_desc[0]
+        shorts.append(f"공식 '{s['name']}' 스킬 설명이 바뀌었어요. 쓰는 법이 달라졌을 수 있어요.")
+    else:
+        shorts.append("공식 저장소는 조용한 한 주였어요.")
+    if mine:
+        shorts.append(f"내가 쓰는 스킬 {len(mine)}개가 업데이트됐으니 꼭 확인!")
+    elif interest:
+        shorts.append(f"데이터 작업에 쓸 만한 스킬 {len(interest)}개가 새로 보였어요.")
+    else:
+        shorts.append("내 스택에는 변화 없음. 지금 쓰는 그대로 OK.")
+    lines += ["## 🎬 3줄 요약 (숏츠/릴스 스크립트)", ""] + [f"{i}. {t}" for i, t in enumerate(shorts, 1)] + [""]
+
+    if mine:
+        lines += ["## ⭐ 내 스택 변경", ""]
+        for kind, s in mine:
+            lines.append(f"- **{kind}** {link(s)} ({s['id'].split('/')[0]})")
+        lines.append("")
+
+    if interest:
+        lines += ["## 🎯 내 관심사에 걸린 스킬", ""]
+        for s, hit, is_new in interest[:MAX_LIST]:
+            tag = "신규" if is_new else "변경"
+            lines.append(f"- [{tag}] {link(s)} · {s['source']} · _{', '.join(hit[:3])}_ — {short(s['description'])}")
+        if len(interest) > MAX_LIST:
+            lines.append(f"- …외 {len(interest) - MAX_LIST}개")
+        lines.append("")
+
+    if official_new or official_desc:
+        lines += ["## 🏢 공식 저장소", ""]
+        for s in official_new[:MAX_LIST]:
+            lines.append(f"- 🆕 {link(s)} · {s['source']} — {short(s['description'])}")
+        for s in official_desc[:MAX_LIST]:
+            lines.append(f"- ✏️ {link(s)} · {s['source']} 설명 변경 — {short(s['description'])}")
+        other = official_upd_count - len(official_desc)
+        if other > 0:
+            lines.append(f"- 그 외 본문만 수정된 공식 스킬 {other}개")
+        lines.append("")
+
+    comm_lines = []
+    for c in community:
+        bits = []
+        if c["added"]:
+            bits.append(f"신규 {len(c['added'])}")
+        if c["removed"]:
+            bits.append(f"삭제 {len(c['removed'])}")
+        if c.get("stars_delta"):
+            bits.append(f"⭐ {c['stars']:,} ({c['stars_delta']:+,})")
+        if not bits:
+            continue
+        comm_lines.append(f"- [{c['repo']}](https://github.com/{c['repo']}) · {' · '.join(bits)}")
+        for s in c["added"][:3]:
+            comm_lines.append(f"  - {link(s)} — {short(s.get('description', ''), 80)}")
+    if comm_lines:
+        lines += ["## 🌐 커뮤니티", ""] + comm_lines + [""]
+
+    if len(lines) <= 8 and not (mine or interest or official_new or official_desc or comm_lines):
+        lines += ["이번 주는 눈에 띄는 변경이 없었습니다.", ""]
+
+    write(week_label, "\n".join(lines))
+
+
+def write(week_label: str, text: str):
+    out = ROOT / "digest"
+    (out / "archive").mkdir(parents=True, exist_ok=True)
+    (out / "weekly-digest.md").write_text(text, encoding="utf-8")
+    (out / "archive" / f"{week_label}.md").write_text(text, encoding="utf-8")
+    print(text)
+
+
+if __name__ == "__main__":
+    main()
