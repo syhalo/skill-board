@@ -1,0 +1,1 @@
+{"clickhouse/clickhouse-best-practices":{"what":"ClickHouse 스키마, 쿼리, 전문 검색, 설정을 36가지 규칙으로 검토해줘요.","when":"ClickHouse 설계나 쿼리를 검토할 때 써요.","how":"스키마나 쿼리를 주고 검토를 요청하면 돼요.","example":"이 ClickHouse 테이블 설계 검토해줘"}}
