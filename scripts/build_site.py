@@ -9,6 +9,7 @@
 import json
 import os
 import shutil
+import time
 from pathlib import Path
 
 import yaml
@@ -37,6 +38,13 @@ def main():
             obj = yaml.safe_load(src.read_text(encoding="utf-8")) or {}
             (OUT / "personal" / f"{name}.json").write_text(
                 json.dumps(obj, ensure_ascii=False, default=str), encoding="utf-8")
+    # 캐시 무효화: 배포마다 정적 파일 URL에 버전 붙이기
+    ver = os.environ.get("GITHUB_SHA", "")[:8] or str(int(time.time()))
+    idx = OUT / "index.html"
+    html = idx.read_text(encoding="utf-8")
+    for f in ("style.css", "config.js", "app.js"):
+        html = html.replace(f'"{f}"', f'"{f}?v={ver}"')
+    idx.write_text(html, encoding="utf-8")
     (OUT / ".nojekyll").write_text("")
     print(f"built {OUT}")
 
