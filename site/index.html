@@ -67,7 +67,7 @@
 
     <!-- 카탈로그 -->
     <section id="tab-catalog" class="tab" hidden>
-      <p class="hint">공식(Anthropic·OpenAI·Google)과 인기 커뮤니티 저장소의 스킬을 카테고리별로 모았어요. 타일을 누르면 그 분야만 보이고, 기본 정렬은 <a href="https://skills.sh" target="_blank" rel="noopener">skills.sh</a> 설치 수 기준 <b>인기순</b>이에요. 검색은 이름·한글 요약·영어 설명을 함께 보고, <b>한글로 검색해도 영어 스킬</b>을 찾아줘요. 카드를 누르면 사용법과 설치 명령이 나와요.</p>
+      <p class="hint">공식(Anthropic·OpenAI·Google)과 인기 커뮤니티 저장소의 스킬을 카테고리별로 모았어요. 타일을 누르면 그 분야만 보이고, 기본 정렬은 <b>추천순</b>이에요 (<a href="https://skills.sh" target="_blank" rel="noopener">skills.sh</a> 설치 수 + 공식 저장소 + 저장소가 꾸준히 관리되는지 종합). 같은 스킬이 여러 저장소에 있으면 하나만 보여줘요. 검색은 이름·한글 요약·영어 설명을 함께 보고, <b>한글로 검색해도 영어 스킬</b>을 찾아줘요. 카드를 누르면 사용법과 설치 명령이 나와요.</p>
       <div id="cat-tiles" class="tiles"></div>
       <div class="toolbar">
         <input id="cat-q" type="search" placeholder="하고 싶은 일로 검색 (예: 다이어그램, 아키텍처 그림, 엑셀, 배포)">
@@ -78,11 +78,19 @@
           <option value="community">커뮤니티만</option>
         </select>
         <select id="cat-sort">
-          <option value="pop">인기순 (설치 수)</option>
-          <option value="pick">추천순 (공식·한글요약 우선)</option>
+          <option value="best">추천순 (설치·공식·관리 상태 종합)</option>
+          <option value="pop">설치 많은 순</option>
           <option value="recent">최근 추가/변경순</option>
           <option value="name">이름순</option>
         </select>
+        <select id="cat-min" aria-label="최소 설치 수">
+          <option value="0">설치 수 전체</option>
+          <option value="1000">설치 1천+</option>
+          <option value="10000">설치 1만+</option>
+          <option value="100000">설치 10만+</option>
+        </select>
+        <label class="chk"><input type="checkbox" id="cat-alive" checked> 관리 중인 저장소만</label>
+        <label class="chk"><input type="checkbox" id="cat-dedup" checked> 중복 숨기기</label>
       </div>
       <p class="hint" id="cat-count"></p>
       <div id="cat-list"></div>

@@ -138,7 +138,10 @@ def main():
         hh = h(s.get("description", ""))
         hit = cache.get(s["id"])
         rule = classify(s, compiled)
-        if hit and hit.get("h") == hh:
+        if hit and (hit.get("ko") or hit.get("d")):
+            # 한 번 만든 한글 설명은 다시 만들지 않는다. 원문 설명이 바뀌면 stale 표시만 남긴다.
+            if hit.get("h") != hh:
+                hit["stale"] = True
             s["ko"] = hit.get("ko") or None
             s["cat"] = hit.get("cat") if hit.get("cat") in valid else rule
             if rule == "diagram":  # 다이어그램류는 규칙 분류를 우선 (검색·탐색 편의)

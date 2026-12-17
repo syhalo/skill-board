@@ -29,6 +29,9 @@
     catLimit: 90,
     catSel: "",
     weekOpen: new Set(),
+    srcMap: new Map(),
+    health: new Map(),
+    detailAll: null,
   };
 
   // ---------- fetch helpers ----------
@@ -265,6 +268,37 @@
     const c = catInfo(id);
     return `<span class="cat-badge" style="--c:${esc(c.color)}">${esc(c.emoji)} ${esc(c.label)}</span>`;
   }
+  // ---------- 추천 점수 (설치 수 · 공식 여부 · 저장소 인기/관리 상태) ----------
+  const DAY = 864e5;
+  function srcInfo(id) { return state.srcMap.get(id) || {}; }
+  function srcAlive(id) {
+    const src = srcInfo(id), hl = state.health.get(src.repo);
+    if (hl && hl.status !== "ok") return false;
+    if (src.pushed_at && (Date.now() - Date.parse(src.pushed_at)) / DAY > 180) return false;
+    return true;
+  }
+  function quality(s) {
+    if (s._q != null) return s._q;
+    const src = srcInfo(s.source);
+    let q = s.installs ? Math.log10(s.installs + 1) : 0;
+    if (src.kind === "official") q += 1.5;
+    if (src.stars) q += Math.log10(src.stars + 1) * 0.3;
+    const days = src.pushed_at ? (Date.now() - Date.parse(src.pushed_at)) / DAY : 999;
+    if (days <= 30) q += 0.5; else if (days > 180) q -= 1;
+    if (!srcAlive(s.source)) q -= 1.5;
+    if (s.ko) q += 0.3;
+    return (s._q = q);
+  }
+  // 같은 이름의 스킬이 여러 저장소에 있으면 점수가 가장 높은 것 하나만
+  function dedupe(list) {
+    const best = new Map();
+    for (const s of list) {
+      const k = s.name.toLowerCase(), b = best.get(k);
+      if (!b || quality(s) > quality(b)) best.set(k, s);
+    }
+    return list.filter((s) => best.get(s.name.toLowerCase()) === s);
+  }
+
   // 검색 동의어: 한글 ↔ 영어, 도구 이름. 단어 하나가 이 중 무엇이든 맞으면 일치로 본다.
   const SYN_GROUPS = [
     ["다이어그램", "도식", "도표", "diagram", "diagramming", "mermaid", "머메이드", "excalidraw", "drawio", "draw.io", "plantuml", "flowchart", "uml", "graphviz", "whiteboard", "schematic", "infographic"],
@@ -314,7 +348,23 @@
     ["클라우드", "cloud", "aws", "azure", "gcp"],
     ["음성", "오디오", "음악", "audio", "voice", "speech", "tts", "music"],
     ["한국", "한국어", "korea", "korean", "kakao", "카카오", "naver", "네이버"],
+    ["결제", "payment", "payments", "stripe", "billing", "checkout", "subscription", "구독"],
+    ["로그인", "인증", "auth", "authentication", "login", "oauth", "sso"],
+    ["보내기", "발송", "전송", "send"],
+    ["변환", "바꾸기", "convert", "conversion", "export", "import"],
+    ["챗봇", "chatbot", "chat bot", "assistant"],
+    ["주식", "투자", "stock", "stocks", "trading", "portfolio"],
+    ["지도", "map", "maps", "geo", "gis", "location"],
+    ["논문", "연구", "paper", "research", "arxiv", "academic", "scientific"],
+    ["채용", "이력서", "resume", "cv", "hiring", "recruit", "interview"],
+    ["웹사이트", "홈페이지", "랜딩", "website", "landing page", "site"],
+    ["성능", "최적화", "performance", "optimize", "optimization", "speed"],
+    ["로그", "모니터링", "log", "logs", "monitoring", "observability"],
+    ["벡터", "임베딩", "rag", "vector", "embedding", "retrieval"],
+    ["파인튜닝", "학습", "fine-tune", "fine-tuning", "training", "train"],
   ];
+  // 검색어에서 빼는 말 (기능을 가리키지 않는 한국어 동사·조사)
+  const STOP = new Set(["만들기", "만들어", "만들어줘", "만드는", "해줘", "하기", "하는", "하고", "스킬", "좀", "생성", "작성", "도와줘", "쓰는", "관련", "위한", "용", "에서", "으로", "를", "을"]);
   const SYN = new Map();
   for (const g of SYN_GROUPS) for (const w of g) SYN.set(w, [...new Set([...(SYN.get(w) || []), ...g])]);
   function expand(t) {
@@ -322,13 +372,34 @@
     for (const [k, v] of SYN) if (k === t || (t.length >= 2 && /[가-힣]/.test(t) && (k.startsWith(t) || t.startsWith(k) && k.length >= 2))) v.forEach((x) => out.add(x));
     return [...out];
   }
-  const hayCache = new WeakMap();
+  let hayCache = new WeakMap();
+  // 검색을 시작하면 한글 상세 설명 전체를 한 번 불러와 검색 대상에 포함
+  async function loadAllDetails() {
+    if (state.detailLoading) return;
+    state.detailLoading = true;
+    const ids = [...new Set(state.catalog.skills.map((s) => s.source))];
+    const parts = await Promise.all(ids.map((id) => loadDetail(id)));
+    state.detailAll = Object.assign({}, ...parts);
+    hayCache = new WeakMap();
+    renderCatalog();
+  }
+  // 오타 허용: 영어 단어 하나 차이(편집거리 1)까지 이름 단어와 매치
+  function near(a, b) {
+    if (Math.abs(a.length - b.length) > 1) return false;
+    let i = 0, j = 0, diff = 0;
+    while (i < a.length && j < b.length) {
+      if (a[i] === b[j]) { i++; j++; continue; }
+      if (++diff > 1) return false;
+      if (a.length > b.length) i++; else if (b.length > a.length) j++; else { i++; j++; }
+    }
+    return diff + (a.length - i) + (b.length - j) <= 1;
+  }
   function hay(s) {
     let h = hayCache.get(s);
     if (!h) {
       h = {
         name: s.name.toLowerCase().replace(/[-_]/g, " "),
-        ko: (s.ko || "").toLowerCase() + " " + catInfo(s.cat).label,
+        ko: ((s.ko || "") + " " + catInfo(s.cat).label + " " + (state.detailAll?.[s.id] ? Object.values(state.detailAll[s.id]).join(" ") : "")).toLowerCase(),
         desc: (s.description || "").toLowerCase(),
       };
       hayCache.set(s, h);
@@ -350,15 +421,23 @@
       else if (has(h.ko, a)) best = Math.max(best, 3);
       else if (has(h.desc, a)) best = Math.max(best, 2);
     }
+    const t = alts[0];
+    if (!best && t.length >= 4 && /^[a-z]+$/.test(t) && h.name.split(" ").some((w) => near(t, w))) best = 4;
     return best;
   }
   function catalogFiltered(ignoreCat = false) {
     const q = $("#cat-q").value.trim().toLowerCase();
     const src = $("#cat-source").value, kind = $("#cat-kind").value;
-    const terms = q.replace(/[-_]/g, " ").split(/\s+/).filter(Boolean).map(expand);
-    const base = state.catalog.skills.filter((s) =>
+    const words = q.replace(/[-_]/g, " ").split(/\s+/).filter(Boolean);
+    const kept = words.filter((w) => !STOP.has(w));
+    const terms = (kept.length ? kept : words).map(expand);
+    const minInst = +$("#cat-min").value || 0, alive = $("#cat-alive").checked;
+    let base = state.catalog.skills.filter((s) =>
       (!src || s.source === src) && (!kind || srcKind(s.source) === kind) &&
-      (ignoreCat || !state.catSel || s.cat === state.catSel));
+      (ignoreCat || !state.catSel || s.cat === state.catSel) &&
+      (!minInst || (s.installs || 0) >= minInst) && (!alive || srcAlive(s.source)));
+    if ($("#cat-dedup").checked) base = dedupe(base);
+    if (q && !state.detailAll) loadAllDetails();
     state.partial = false;
     if (!terms.length) { base.forEach((s) => (s._score = 0)); return base; }
     const scored = [];
@@ -378,13 +457,12 @@
     const sort = $("#cat-sort").value;
     const cmp = {
       name: (a, b) => a.name.localeCompare(b.name),
+      best: (a, b) => quality(b) - quality(a) || a.name.localeCompare(b.name),
       pop: (a, b) => (b.installs ?? -1) - (a.installs ?? -1) || a.name.localeCompare(b.name),
       recent: (a, b) => (b.last_changed || "").localeCompare(a.last_changed || "") || a.name.localeCompare(b.name),
-      pick: (a, b) => (srcKind(a.source) === "official" ? 0 : 1) - (srcKind(b.source) === "official" ? 0 : 1) ||
-        (a.ko ? 0 : 1) - (b.ko ? 0 : 1) || a.name.localeCompare(b.name),
     }[sort];
     const q = $("#cat-q").value.trim();
-    return list.sort(q ? (a, b) => (b._score || 0) - (a._score || 0) || cmp(a, b) : cmp);
+    return list.sort(q ? (a, b) => (b._score + 0.5 * quality(b)) - (a._score + 0.5 * quality(a)) || cmp(a, b) : cmp);
   }
   function skCard(s, inStack, base) {
     const c = catInfo(s.cat);
@@ -605,7 +683,7 @@
       renderStack();
     });
     $("#stack-q").addEventListener("input", renderStack);
-    ["#cat-q", "#cat-source", "#cat-kind", "#cat-sort"].forEach((s) =>
+    ["#cat-q", "#cat-source", "#cat-kind", "#cat-sort", "#cat-min", "#cat-alive", "#cat-dedup"].forEach((s) =>
       $(s).addEventListener("input", () => { state.catLimit = 90; renderCatalog(); }));
     document.addEventListener("click", (e) => {
       const t = e.target.closest("button");
@@ -671,6 +749,11 @@
     if (cat) {
       state.catalog = cat;
       cat.skills.forEach((s) => state.byId.set(s.id, s));
+      cat.sources.forEach((x) => state.srcMap.set(x.id, x));
+      try {
+        const rep = (await fromData("data/sources-report.json")).body;
+        (rep.health || []).forEach((x) => state.health.set(x.repo, x));
+      } catch { /* 점검 보고서가 없으면 푸시 날짜만으로 판단 */ }
       $("#meta").innerHTML = `${cat.skills.length.toLocaleString()}개 스킬 · ${cat.sources.length}개 소스<br>마지막 수집 ${esc(cat.date || "")}` +
         (cat.installs_source ? ` · 설치 수 <a href="https://skills.sh" target="_blank" rel="noopener">skills.sh</a>` : "");
       const sel = $("#cat-source");

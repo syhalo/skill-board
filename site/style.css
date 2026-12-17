@@ -166,3 +166,5 @@ button.sm { padding: 2px 8px; font-size: 12px; }
 .stat b { font-size: 24px; }
 .stat span { color: var(--muted); font-size: 12.5px; }
 ul.plain { margin: 6px 0 0; padding-left: 4px; list-style: none; line-height: 1.9; font-size: 14px; }
+
+label.chk { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; color: var(--muted); white-space: nowrap; cursor: pointer; }
