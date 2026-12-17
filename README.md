@@ -26,6 +26,7 @@ personal/mentions.yaml     ✏️ 어디서 들었나 기록
 personal/youtube-channels.yaml  (로드맵) 유튜브 채널
 scripts/crawl.py           저장소 clone → SKILL.md 수집 → 변경 비교
 scripts/enrich.py          카테고리 분류 + 한글 요약 (선택: Claude API)
+scripts/installs.py        skills.sh 설치 수 수집
 scripts/digest.py          한국어 주간 다이제스트 생성
 scripts/build_site.py      GitHub Pages 용 _site 빌드
 site/                      정적 프론트엔드 (빌드 도구 없음)
@@ -46,8 +47,12 @@ site/                      정적 프론트엔드 (빌드 도구 없음)
 
 ## 카테고리 · 한글 요약
 
-- 모든 스킬은 `config/categories.yaml` 의 14개 카테고리(데이터·분석, 프론트엔드, 백엔드·API, AI·에이전트, 디자인·이미지·영상, 문서·오피스, 인프라·배포, 보안 …) 중 하나로 자동 분류되고, 카테고리마다 색이 있습니다.
+- 모든 스킬은 `config/categories.yaml` 의 17개 카테고리(데이터·분석, 프론트엔드, 백엔드·API, AI·에이전트, 디자인·이미지·영상, 문서·오피스, 인프라·배포, 보안, 게임·3D, 비즈니스·재무·법률, 생활·건강·교육 …) 중 하나로 자동 분류되고, 카테고리마다 색이 있습니다.
 - 한글 한 줄 요약은 `data/enrich/ko.json` 에 캐시됩니다. 저장소 Secret 에 `ANTHROPIC_API_KEY` 를 넣으면 주간 수집 때 새 스킬의 한글 요약과 카테고리를 Claude 가 자동으로 채웁니다 (없으면 영어 설명 표시).
+
+## 설치 수 (인기순)
+
+[skills.sh](https://skills.sh) 의 공개 저장소 페이지에 표시된 스킬별 설치 수를 매주 가져와 `catalog.json` 에 붙입니다 (`scripts/installs.py`). 카탈로그 기본 정렬이 인기순이고, 지난 수집 대비 증가량으로 다이제스트에 "🔥 설치 급상승" 섹션이 생깁니다. 값은 화면 표기(1.3M 등)라 반올림돼 있습니다.
 
 ## 내 스택 관리
 
@@ -83,7 +88,7 @@ python scripts/build_site.py && python -m http.server -d _site 8000
 
 - [ ] 유튜브 정보성 채널 자동 수집 → 언급된 스킬을 `mentions.yaml` 에 추가
 - [ ] 카카오톡 대화 내보내기(.txt) 파싱 → 언급 스킬 추출
-- [ ] skills.sh 설치 수 연동
+- [x] skills.sh 설치 수 연동
 - [ ] LLM 으로 다이제스트 한국어 요약 다듬기 (선택, API 키 있을 때만)
 
 ## License

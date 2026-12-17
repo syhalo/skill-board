@@ -48,9 +48,11 @@ def main():
     keywords = profile.get("interests", []) or []
     my_ids = {s["id"]: s for s in stack if s.get("status") != "dropped"}
     cat_path = ROOT / "data/catalog.json"
-    ko_map = {}
+    ko_map, rising = {}, []
     if cat_path.exists():
-        ko_map = {s["id"]: s.get("ko") for s in json.loads(cat_path.read_text(encoding="utf-8"))["skills"] if s.get("ko")}
+        cat_skills = json.loads(cat_path.read_text(encoding="utf-8"))["skills"]
+        ko_map = {s["id"]: s.get("ko") for s in cat_skills if s.get("ko")}
+        rising = sorted((s for s in cat_skills if (s.get("installs_delta") or 0) > 0), key=lambda s: -s["installs_delta"])[:5]
     for c in hist["sources"]:
         for key in ("added", "updated"):
             for s in c[key]:
@@ -133,6 +135,12 @@ def main():
             lines.append(f"- [{tag}] {link(s)} · {s['source']} · _{', '.join(hit[:3])}_ — {short(s['description'])}")
         if len(interest) > MAX_LIST:
             lines.append(f"- …외 {len(interest) - MAX_LIST}개")
+        lines.append("")
+
+    if rising:
+        lines += ["## 🔥 설치 급상승 (skills.sh, 지난 수집 대비)", ""]
+        for s in rising:
+            lines.append(f"- {link(s)} · {s['source']} · +{s['installs_delta']:,} (누적 {s['installs']:,}) — {short(s.get('ko') or s.get('description', ''))}")
         lines.append("")
 
     if official_new or official_desc:

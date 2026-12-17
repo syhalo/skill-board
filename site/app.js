@@ -165,6 +165,7 @@
       return `<article class="card" data-id="${esc(s.id)}" style="--c:${esc(cc.color)}">
         <h3>${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(name)}</a>` : esc(name)}
           <span class="badge b-${esc(s.status)}">${STATUS[s.status] || esc(s.status)}</span>
+          ${instBadge(c)}
           ${chg ? `<span class="badge b-changed" title="${esc(chg.date)}">${chg.kind === "removed" ? "원본 삭제됨" : "이번 주 변경"}</span>` : ""}
           ${!c && !s.custom && state.catalog.skills.length ? `<span class="badge b-dropped" title="카탈로그에서 찾을 수 없음">?</span>` : ""}
         </h3>
@@ -252,6 +253,8 @@
     for (const s of state.catalog.skills) if (!min || s.first_seen < min) min = s.first_seen;
     return min;
   }
+  const fmtN = (n) => n == null ? "" : n >= 1e6 ? (n / 1e6).toFixed(n >= 1e7 ? 0 : 1).replace(/\.0$/, "") + "M" : n >= 1e3 ? (n / 1e3).toFixed(n >= 1e4 ? 0 : 1).replace(/\.0$/, "") + "K" : String(n);
+  const instBadge = (s) => s && s.installs != null ? `<span class="inst" title="skills.sh 설치 수${s.installs_delta ? ` (지난주 대비 +${s.installs_delta.toLocaleString()})` : ""}">⬇ ${fmtN(s.installs)}</span>` : "";
   const catInfo = (id) => (state.catalog.categories || []).find((c) => c.id === id) || { id: "etc", label: "기타", emoji: "✨", color: "#94a3b8" };
   function catBadge(id) {
     const c = catInfo(id);
@@ -270,6 +273,7 @@
     const sort = $("#cat-sort").value;
     const cmp = {
       name: (a, b) => a.name.localeCompare(b.name),
+      pop: (a, b) => (b.installs ?? -1) - (a.installs ?? -1) || a.name.localeCompare(b.name),
       recent: (a, b) => (b.last_changed || "").localeCompare(a.last_changed || "") || a.name.localeCompare(b.name),
       pick: (a, b) => (srcKind(a.source) === "official" ? 0 : 1) - (srcKind(b.source) === "official" ? 0 : 1) ||
         (a.ko ? 0 : 1) - (b.ko ? 0 : 1) || a.name.localeCompare(b.name),
@@ -283,7 +287,7 @@
     const mine = inStack.get(s.id);
     return `<article class="sk" style="--c:${esc(c.color)}">
       <div class="top">${catBadge(s.cat)}${isNew ? '<span class="badge b-new">NEW</span>' : changed ? '<span class="badge b-changed">변경</span>' : ""}
-        <span class="badge b-${esc(srcKind(s.source))}">${srcKind(s.source) === "official" ? "공식" : "커뮤니티"}</span></div>
+        <span class="badge b-${esc(srcKind(s.source))}">${srcKind(s.source) === "official" ? "공식" : "커뮤니티"}</span>${instBadge(s)}</div>
       <a class="nm" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>
       ${s.ko ? `<p class="ko">${esc(s.ko)}</p><p class="en" title="${esc(s.description)}">${esc(s.description)}</p>`
              : `<p class="ko en" title="${esc(s.description)}" style="-webkit-line-clamp:3">${esc(s.description)}</p>`}
@@ -378,8 +382,9 @@
       <td><span class="badge b-${esc(s.kind)}">${s.kind === "official" ? "공식" : "커뮤니티"}</span></td>
       <td class="num">${(s.skill_count ?? 0).toLocaleString()}${s.index === "summary" ? '<br><span class="tag">개수만 추적</span>' : ""}</td>
       <td class="num">${s.stars != null ? "⭐ " + s.stars.toLocaleString() : "–"}</td>
+      <td class="num">${s.installs_total != null ? `<a href="${esc(s.skillsh_url)}" target="_blank" rel="noopener">⬇ ${fmtN(s.installs_total)}</a>` : "–"}</td>
       <td>${s.pushed_at ? esc(s.pushed_at.slice(0, 10)) : "–"}</td></tr>`).join("");
-    $("#src-table").innerHTML = `<tr><th>저장소</th><th>종류</th><th class="num">스킬</th><th class="num">스타</th><th>최근 푸시</th></tr>${rows}`;
+    $("#src-table").innerHTML = `<tr><th>저장소</th><th>종류</th><th class="num">스킬</th><th class="num">스타</th><th class="num">설치(skills.sh)</th><th>최근 푸시</th></tr>${rows}`;
     $("#mention-list").innerHTML = state.mentions.map((m) => `<div class="r">
       <div class="nm">${esc(m.source)}<small>${esc(m.channel)} · ${esc(m.date)}</small></div>
       <div class="d">${m.quote ? `“${esc(m.quote)}”<br>` : ""}${(m.skills || []).map((id) => `<code>${esc(id)}</code>`).join(" ")}</div>
@@ -449,7 +454,8 @@
     if (cat) {
       state.catalog = cat;
       cat.skills.forEach((s) => state.byId.set(s.id, s));
-      $("#meta").innerHTML = `${cat.skills.length.toLocaleString()}개 스킬 · ${cat.sources.length}개 소스<br>마지막 수집 ${esc(cat.date || "")}`;
+      $("#meta").innerHTML = `${cat.skills.length.toLocaleString()}개 스킬 · ${cat.sources.length}개 소스<br>마지막 수집 ${esc(cat.date || "")}` +
+        (cat.installs_source ? ` · 설치 수 <a href="https://skills.sh" target="_blank" rel="noopener">skills.sh</a>` : "");
       const sel = $("#cat-source");
       cat.sources.filter((s) => s.index !== "summary").forEach((s) => sel.insertAdjacentHTML("beforeend", `<option value="${esc(s.id)}">${esc(s.label)}</option>`));
     } else {

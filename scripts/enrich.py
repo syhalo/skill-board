@@ -40,9 +40,10 @@ def load_categories():
     return cats, compiled
 
 
-def classify(skill: dict, compiled) -> str:
+def classify(skill: dict, compiled, full: bool = False) -> str:
     name = skill["name"].lower().replace("-", " ").replace("_", " ")
-    desc = skill.get("description", "").lower()[:240]
+    desc = skill.get("description", "").lower()
+    desc = desc if full else desc[:240]
     best, best_score = "etc", 0
     for c, pats in compiled:
         score = 0
@@ -53,6 +54,8 @@ def classify(skill: dict, compiled) -> str:
                 score += 1
         if score > best_score:
             best, best_score = c["id"], score
+    if best == "etc" and not full:
+        return classify(skill, compiled, full=True)
     return best
 
 

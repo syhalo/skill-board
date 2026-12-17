@@ -2,73 +2,713 @@
 # keywords: 이름/설명에 들어있으면 점수 (이름 매치는 가중치 3). 가장 점수 높은 카테고리로 자동 분류.
 # LLM 분류(enrich.py, ANTHROPIC_API_KEY 있을 때)가 있으면 그게 우선입니다.
 categories:
-  - id: data
-    label: 데이터·분석
-    emoji: "📊"
-    color: "#0f9d8a"
-    keywords: [data, sql, etl, elt, pipeline, analytics, bigquery, spark, pandas, dbt, airflow, warehouse, snowflake, postgres, mysql, database, csv, xlsx, excel, spreadsheet, notebook, jupyter, dataframe, statistics, metrics, kafka, scraping, scraper, crawl, dataset, duckdb, looker, tableau, bi]
-  - id: frontend
-    label: 프론트엔드
-    emoji: "🖥️"
-    color: "#2f6fde"
-    keywords: [frontend, front-end, react, vue, svelte, angular, nextjs, next.js, tailwind, css, html, ui, ux, component, web app, webapp, browser, accessibility, a11y, responsive, javascript, typescript]
-  - id: backend
-    label: 백엔드·API
-    emoji: "⚙️"
-    color: "#6b4fd6"
-    keywords: [backend, back-end, api, rest, graphql, grpc, server, microservice, fastapi, django, flask, express, node, nestjs, spring, java, golang, rust, rails, laravel, auth, oauth, webhook, queue, cache, redis]
-  - id: mobile
-    label: 모바일·앱
-    emoji: "📱"
-    color: "#d6338a"
-    keywords: [ios, android, swift, swiftui, kotlin, flutter, react native, mobile, winui, desktop app, electron, xcode]
-  - id: ai
-    label: AI·에이전트
-    emoji: "🤖"
-    color: "#c2410c"
-    keywords: [llm, agent, agents, prompt, mcp, rag, embedding, model, machine learning, ml, fine-tun, gemini, claude, openai, gpt, ai, vector, langchain, inference, eval]
-  - id: design
-    label: 디자인·이미지·영상
-    emoji: "🎨"
-    color: "#e0a400"
-    keywords: [design, image, images, art, figma, canvas, gif, video, brand, theme, svg, logo, illustration, animation, 3d, photo, visual, color, font, typography, poster, diagram, icon]
-  - id: docs
-    label: 문서·오피스
-    emoji: "📄"
-    color: "#4a7c3a"
-    keywords: [docx, pdf, pptx, word, powerpoint, slide, slides, presentation, document, documentation, report, writing, markdown, notion, readme, doc, translate, translation, summarize]
-  - id: devops
-    label: 인프라·배포
-    emoji: "☁️"
-    color: "#0284c7"
-    keywords: [deploy, deployment, docker, kubernetes, k8s, ci, cd, ci/cd, github actions, terraform, cloud, gcp, aws, azure, vercel, netlify, cloudflare, render, serverless, monitoring, observability, logging, sre, infra, infrastructure, helm, gke, cloud run]
-  - id: security
-    label: 보안
-    emoji: "🔒"
-    color: "#b91c1c"
-    keywords: [security, vulnerability, threat, pentest, penetration, exploit, malware, iam, permission, secret, owasp, cve, audit, compliance, privacy, encryption, forensic]
-  - id: testing
-    label: 테스트·코드품질
-    emoji: "🧪"
-    color: "#7c8a00"
-    keywords: [test, testing, tdd, playwright, cypress, jest, pytest, qa, lint, refactor, code review, review, debug, debugging, bug, ci failure, coverage, tech debt, cleanup]
-  - id: productivity
-    label: 업무·협업
-    emoji: "🗂️"
-    color: "#8a5a2b"
-    keywords: [slack, email, gmail, calendar, jira, linear, github, git, meeting, communication, comms, project management, task, todo, notes, knowledge, workflow, automation, crm, hubspot, salesforce]
-  - id: marketing
-    label: 콘텐츠·마케팅
-    emoji: "📣"
-    color: "#db2777"
-    keywords: [seo, marketing, content, social media, ads, copywriting, blog, newsletter, campaign, growth, brand voice, youtube, twitter, linkedin, instagram, sales]
-  - id: meta
-    label: 스킬·도구 제작
-    emoji: "🧩"
-    color: "#475569"
-    keywords: [skill, skills, plugin, cli, sdk, tool creation, template, scaffold, boilerplate]
-  - id: etc
-    label: 기타
-    emoji: "✨"
-    color: "#94a3b8"
-    keywords: []
+- id: data
+  label: 데이터·분석
+  emoji: 📊
+  color: '#0f9d8a'
+  keywords:
+  - data
+  - sql
+  - etl
+  - elt
+  - pipeline
+  - analytics
+  - bigquery
+  - spark
+  - pandas
+  - dbt
+  - airflow
+  - warehouse
+  - snowflake
+  - postgres
+  - mysql
+  - database
+  - csv
+  - xlsx
+  - excel
+  - spreadsheet
+  - notebook
+  - jupyter
+  - dataframe
+  - statistics
+  - metrics
+  - kafka
+  - scraping
+  - scraper
+  - crawl
+  - dataset
+  - duckdb
+  - looker
+  - tableau
+  - bi
+  - sympy
+  - networkx
+  - matplotlib
+  - seaborn
+  - plotly
+  - iceberg
+  - sqlite
+  - parquet
+  - polars
+  - numpy
+  - scipy
+  - time series
+  - forecast
+  - register
+  - ledger
+  - visualization
+  - dashboard
+  - olap
+  - graph analysis
+  - geospatial
+  - gis
+  - single-cell
+  - rna
+  - genomics
+  - bioinformatics
+  - stac
+  - arxiv
+  - pubmed
+  - math
+  - hyperloglog
+  - bloom filter
+- id: frontend
+  label: 프론트엔드
+  emoji: 🖥️
+  color: '#2f6fde'
+  keywords:
+  - frontend
+  - front-end
+  - react
+  - vue
+  - svelte
+  - angular
+  - nextjs
+  - next.js
+  - tailwind
+  - css
+  - html
+  - ui
+  - ux
+  - component
+  - web app
+  - webapp
+  - browser
+  - accessibility
+  - a11y
+  - responsive
+  - javascript
+  - typescript
+  - web performance
+  - vscode extension
+  - makepad
+  - portfolio site
+- id: backend
+  label: 백엔드·API
+  emoji: ⚙️
+  color: '#6b4fd6'
+  keywords:
+  - backend
+  - back-end
+  - api
+  - rest
+  - graphql
+  - grpc
+  - server
+  - microservice
+  - fastapi
+  - django
+  - flask
+  - express
+  - node
+  - nestjs
+  - spring
+  - java
+  - golang
+  - rust
+  - rails
+  - laravel
+  - auth
+  - oauth
+  - webhook
+  - queue
+  - cache
+  - redis
+  - python
+  - ruby
+  - scala
+  - elixir
+  - c++
+  - cpp
+  - c#
+  - php
+  - haskell
+  - clojure
+  - bash
+  - shell
+  - powershell
+  - posix
+  - linux
+  - unix
+  - nginx
+  - traefik
+  - reverse proxy
+  - saga
+  - ddd
+  - domain-driven
+  - distributed
+  - monorepo
+  - nx
+  - memory safety
+  - concurrency
+  - clean code
+  - design pattern
+  - architecture
+  - julia
+  - csharp
+  - feature flag
+  - feature flags
+  - functional programming
+  - embedded
+  - firmware
+  - binary
+  - semantic versioning
+- id: mobile
+  label: 모바일·앱
+  emoji: 📱
+  color: '#d6338a'
+  keywords:
+  - ios
+  - android
+  - swift
+  - swiftui
+  - kotlin
+  - flutter
+  - react native
+  - mobile
+  - winui
+  - desktop app
+  - electron
+  - xcode
+- id: ai
+  label: AI·에이전트
+  emoji: 🤖
+  color: '#c2410c'
+  keywords:
+  - llm
+  - agent
+  - agents
+  - prompt
+  - mcp
+  - rag
+  - embedding
+  - model
+  - machine learning
+  - ml
+  - fine-tun
+  - gemini
+  - claude
+  - openai
+  - gpt
+  - ai
+  - vector
+  - langchain
+  - inference
+  - eval
+  - context
+  - memory
+  - subagent
+  - llm-as-judge
+  - persona agent
+  - chatgpt
+  - codex
+  - copilot
+  - cursor
+  - exa
+  - perplexity
+  - semantic search
+  - web search
+  - tavily
+  - fact-check
+  - council
+  - deliberation
+- id: design
+  label: 디자인·이미지·영상
+  emoji: 🎨
+  color: '#e0a400'
+  keywords:
+  - design
+  - image
+  - images
+  - art
+  - figma
+  - canvas
+  - gif
+  - video
+  - brand
+  - theme
+  - svg
+  - logo
+  - illustration
+  - animation
+  - 3d
+  - photo
+  - visual
+  - color
+  - font
+  - typography
+  - poster
+  - diagram
+  - icon
+  - after effects
+  - remotion
+  - reel
+  - reels
+  - podcast
+  - caption
+  - captions
+  - film
+  - cinematic
+  - three.js
+  - threejs
+  - glassmorphism
+  - synthwave
+  - aero
+  - micro interaction
+  - unsplash
+  - lyrics
+  - song
+  - music
+  - audio
+- id: docs
+  label: 문서·오피스
+  emoji: 📄
+  color: '#4a7c3a'
+  keywords:
+  - docx
+  - pdf
+  - pptx
+  - word
+  - powerpoint
+  - slide
+  - slides
+  - presentation
+  - document
+  - documentation
+  - report
+  - writing
+  - markdown
+  - notion
+  - readme
+  - doc
+  - translate
+  - translation
+  - summarize
+  - research
+  - essay
+  - article
+  - book
+  - citation
+  - paper
+  - academic
+  - summary
+  - outline
+  - proofread
+  - resume
+  - cover letter
+  - tutorial
+  - tutorials
+  - explain
+  - socratic
+  - wiki
+  - onboarding guide
+- id: devops
+  label: 인프라·배포
+  emoji: ☁️
+  color: '#0284c7'
+  keywords:
+  - deploy
+  - deployment
+  - docker
+  - kubernetes
+  - k8s
+  - ci
+  - cd
+  - ci/cd
+  - github actions
+  - terraform
+  - cloud
+  - gcp
+  - aws
+  - azure
+  - vercel
+  - netlify
+  - cloudflare
+  - render
+  - serverless
+  - monitoring
+  - observability
+  - logging
+  - sre
+  - infra
+  - infrastructure
+  - helm
+  - gke
+  - cloud run
+  - windows
+  - busybox
+  - incident
+  - on-call
+  - it troubleshooting
+  - backup
+  - disaster recovery
+  - devcontainer
+  - devcontainers
+  - nix
+  - mdm
+  - environment setup
+  - dev environment
+- id: security
+  label: 보안
+  emoji: 🔒
+  color: '#b91c1c'
+  keywords:
+  - security
+  - vulnerability
+  - threat
+  - pentest
+  - penetration
+  - exploit
+  - malware
+  - iam
+  - permission
+  - secret
+  - owasp
+  - cve
+  - audit
+  - compliance
+  - privacy
+  - encryption
+  - forensic
+  - hunt
+  - hunting
+  - xss
+  - ssrf
+  - csrf
+  - xxe
+  - lfi
+  - rfi
+  - sqli
+  - injection
+  - red team
+  - red-team
+  - osint
+  - radare2
+  - reverse engineering
+  - mfa
+  - 2fa
+  - saml
+  - oidc
+  - brute force
+  - tls
+  - ssl
+  - firewall
+  - threat hunting
+  - bug bounty
+  - ctf
+  - vulnerabilities
+  - leak
+  - attack
+- id: testing
+  label: 테스트·코드품질
+  emoji: 🧪
+  color: '#7c8a00'
+  keywords:
+  - test
+  - testing
+  - tdd
+  - playwright
+  - cypress
+  - jest
+  - pytest
+  - qa
+  - lint
+  - refactor
+  - code review
+  - review
+  - debug
+  - debugging
+  - bug
+  - ci failure
+  - coverage
+  - tech debt
+  - cleanup
+  - root cause
+  - regression
+  - failure
+  - fix
+  - verify
+  - verification
+  - acceptance
+  - definition of done
+  - what could break
+  - profiling
+  - performance profiling
+  - poka-yoke
+  - mistake-proof
+  - semantic equivalence
+  - assumption
+- id: productivity
+  label: 업무·협업
+  emoji: 🗂️
+  color: '#8a5a2b'
+  keywords:
+  - slack
+  - email
+  - gmail
+  - calendar
+  - jira
+  - linear
+  - github
+  - git
+  - meeting
+  - communication
+  - comms
+  - project management
+  - task
+  - todo
+  - notes
+  - knowledge
+  - workflow
+  - automation
+  - crm
+  - hubspot
+  - salesforce
+  - plan
+  - planning
+  - prd
+  - implementation plan
+  - session
+  - register
+  - checklist
+  - sop
+  - okr
+  - standup
+  - retro
+  - template
+  - organize
+  - organizer
+- id: marketing
+  label: 콘텐츠·마케팅
+  emoji: 📣
+  color: '#db2777'
+  keywords:
+  - seo
+  - marketing
+  - content
+  - social media
+  - ads
+  - copywriting
+  - blog
+  - newsletter
+  - campaign
+  - growth
+  - brand voice
+  - youtube
+  - twitter
+  - linkedin
+  - instagram
+  - sales
+  - keyword
+  - keywords
+  - backlink
+  - sitemap
+  - snippet
+  - cro
+  - conversion
+  - serp
+  - ahrefs
+  - semrush
+  - testimonial
+  - lead
+  - leads
+  - landing page
+  - customer research
+  - product hunt
+  - xiaohongshu
+  - influencer
+  - brand
+  - churn
+  - onboarding
+  - activation
+  - reddit
+  - guest post
+  - anchor text
+  - slug
+  - meta description
+  - readability
+  - ranking
+  - competitor
+  - competitive
+  - advocate
+  - advocacy
+- id: game
+  label: 게임·3D
+  emoji: 🎮
+  color: '#7c3aed'
+  keywords:
+  - game
+  - games
+  - gaming
+  - unity
+  - unreal
+  - godot
+  - roblox
+  - blender
+  - shader
+  - glsl
+  - hlsl
+  - ldraw
+  - lego
+  - technic
+  - physics
+  - multiplayer
+  - procedural
+  - sprite
+  - tilemap
+  - level design
+  - 3d model
+  - rigging
+  - gameplay
+  - pixel art
+  - voxel
+  - minecraft
+- id: business
+  label: 비즈니스·재무·법률
+  emoji: 💼
+  color: '#0e7490'
+  keywords:
+  - accounting
+  - invoice
+  - invoices
+  - billing
+  - payroll
+  - finance
+  - financial
+  - tax
+  - vat
+  - budget
+  - trading
+  - trade
+  - stock
+  - stocks
+  - crypto
+  - defi
+  - dex
+  - web3
+  - blockchain
+  - smart contract
+  - solidity
+  - escrow
+  - startup
+  - business
+  - legal
+  - law
+  - lawyer
+  - contract
+  - tender
+  - tenders
+  - procurement
+  - hr
+  - human resources
+  - recruiting
+  - odoo
+  - erp
+  - negotiation
+  - investor
+  - fundraising
+  - market sizing
+  - real estate
+  - auction
+  - advogado
+  - leiloeiro
+  - compliance register
+  - insurance
+  - saas
+  - logistics
+  - scheduling
+  - supply chain
+  - freight
+  - carrier
+  - portfolio
+  - risk manager
+  - backtesting
+  - inventory
+- id: life
+  label: 생활·건강·교육
+  emoji: 🌱
+  color: '#65a30d'
+  keywords:
+  - health
+  - healthy
+  - medical
+  - medicine
+  - clinical
+  - patient
+  - hospital
+  - sleep
+  - fitness
+  - workout
+  - exercise
+  - nutrition
+  - diet
+  - mental health
+  - psychology
+  - therapy
+  - meditation
+  - travel
+  - trip
+  - education
+  - teacher
+  - classroom
+  - student
+  - learning
+  - course
+  - tutor
+  - interview
+  - career
+  - job search
+  - parenting
+  - recipe
+  - cooking
+  - personal finance
+  - habit
+  - journal
+  - astrology
+  - tarot
+  - 健康
+  - 睡眠
+  - 中医
+  - 养生
+  - 心理
+  - football
+  - sports
+- id: meta
+  label: 스킬·도구 제작
+  emoji: 🧩
+  color: '#475569'
+  keywords:
+  - skill
+  - skills
+  - plugin
+  - cli
+  - sdk
+  - tool creation
+  - template
+  - scaffold
+  - boilerplate
+- id: etc
+  label: 기타
+  emoji: ✨
+  color: '#94a3b8'
+  keywords: []

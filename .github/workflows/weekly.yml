@@ -3,7 +3,12 @@ name: weekly-crawl
 on:
   schedule:
     - cron: "0 0 * * 1"   # 매주 월요일 09:00 KST
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      installs_only:
+        description: "설치 수(skills.sh)만 갱신"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -25,6 +30,7 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements.txt
       - name: Crawl skill repositories
+        if: ${{ !inputs.installs_only }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/crawl.py --date "$(TZ=Asia/Seoul date +%F)"
@@ -33,7 +39,10 @@ jobs:
           # 선택: 저장소 Settings → Secrets → ANTHROPIC_API_KEY 를 넣으면 새 스킬 한글 요약을 자동 생성
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: python scripts/enrich.py --max 1500
+      - name: Install counts (skills.sh)
+        run: python scripts/installs.py
       - name: Build weekly digest
+        if: ${{ !inputs.installs_only }}
         run: python scripts/digest.py
       - name: Commit
         run: |
