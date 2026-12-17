@@ -1,0 +1,1 @@
+{"dagster/dagster-expert":{"what":"Dagster 에셋, 머티리얼라이즈, 컴포넌트, dg CLI 등 Dagster 작업에 필요한 전문 지식을 제공해요.","when":"Dagster로 데이터 파이프라인을 만들 때 써요.","how":"Dagster 작업을 요청하면 돼요.","example":"Dagster로 매일 매출 집계 에셋 만들어줘"}}

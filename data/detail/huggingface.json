@@ -1,0 +1,1 @@
+{"huggingface/hf-cli":{"what":"Hugging Face 공식 스킬로, hf 명령으로 모델·데이터셋·Space 다운로드, 업로드, 관리와 Jobs·Inference Endpoints를 다룹니다.","when":"터미널에서 허깅페이스 자원을 다룰 때","how":"하고 싶은 작업을 말하면 알맞은 hf 명령을 실행합니다.","example":"\"이 모델 허깅페이스에서 다운로드해줘\""}}
