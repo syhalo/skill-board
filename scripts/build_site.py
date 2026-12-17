@@ -7,6 +7,7 @@
 - personal/*.yaml → _site/personal/*.json  (파일이 없으면 건너뜀 = 브라우저 저장소만 사용)
 """
 import json
+import os
 import shutil
 from pathlib import Path
 
@@ -26,7 +27,11 @@ def main():
     if (ROOT / "data/catalog.json").exists():
         shutil.copy2(ROOT / "data/catalog.json", OUT / "data/catalog.json")
     (OUT / "personal").mkdir(exist_ok=True)
-    for name in ("my-stack", "mentions", "profile"):
+    # 내 스택/관심사는 공개하지 않는다 (방문자 각자 브라우저에 저장). mentions 만 선택적으로 공개.
+    publish = ["mentions"]
+    if os.environ.get("PUBLISH_MY_STACK") == "true":
+        publish.append("my-stack")
+    for name in publish:
         src = ROOT / "personal" / f"{name}.yaml"
         if src.exists():
             obj = yaml.safe_load(src.read_text(encoding="utf-8")) or {}

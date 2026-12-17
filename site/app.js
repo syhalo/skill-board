@@ -147,9 +147,11 @@
     $("#stack-hint").innerHTML = `총 ${all.length}개 · 사용중 ${counts.using} · 관심 ${counts.interested} · 안씀 ${counts.dropped}` +
       (localN ? ` · <strong>브라우저에만 있는 수정 ${localN}건</strong> (YAML 내보내기 → <code>personal/my-stack.yaml</code>에 붙여넣으면 영구 저장)` : "");
 
+    if (all.length && !renderStack._guided) { $("#stack-guide").open = false; }
+    renderStack._guided = true;
     const box = $("#stack-list");
     if (!items.length) {
-      box.innerHTML = `<div class="empty">${all.length ? "조건에 맞는 스킬이 없어요." : "아직 스택이 비어 있어요. <b>카탈로그</b> 탭에서 <b>+ 내 스택</b>을 눌러 추가해 보세요."}</div>`;
+      box.innerHTML = `<div class="empty">${all.length ? "조건에 맞는 스킬이 없어요." : `아직 담은 스킬이 없어요.<br><br><button class="primary" data-goto="catalog">카탈로그에서 스킬 고르기 →</button>`}</div>`;
       return;
     }
     const recent = recentChangeIds();
@@ -385,6 +387,7 @@
       <td class="num">${s.installs_total != null ? `<a href="${esc(s.skillsh_url)}" target="_blank" rel="noopener">⬇ ${fmtN(s.installs_total)}</a>` : "–"}</td>
       <td>${s.pushed_at ? esc(s.pushed_at.slice(0, 10)) : "–"}</td></tr>`).join("");
     $("#src-table").innerHTML = `<tr><th>저장소</th><th>종류</th><th class="num">스킬</th><th class="num">스타</th><th class="num">설치(skills.sh)</th><th>최근 푸시</th></tr>${rows}`;
+    $("#mention-wrap").hidden = !state.mentions.length;
     $("#mention-list").innerHTML = state.mentions.map((m) => `<div class="r">
       <div class="nm">${esc(m.source)}<small>${esc(m.channel)} · ${esc(m.date)}</small></div>
       <div class="d">${m.quote ? `“${esc(m.quote)}”<br>` : ""}${(m.skills || []).map((id) => `<code>${esc(id)}</code>`).join(" ")}</div>
@@ -410,7 +413,8 @@
       $(s).addEventListener("input", () => { state.catLimit = 90; renderCatalog(); }));
     document.addEventListener("click", (e) => {
       const t = e.target.closest("button"); if (!t) return;
-      if (t.dataset.copy) { navigator.clipboard?.writeText(t.dataset.copy).then(() => toast("프롬프트 복사됨")); }
+      if (t.dataset.goto) { showTab(t.dataset.goto); }
+      else if (t.dataset.copy) { navigator.clipboard?.writeText(t.dataset.copy).then(() => toast("프롬프트 복사됨")); }
       else if (t.dataset.edit) openEdit(t.dataset.edit);
       else if (t.dataset.add) {
         const c = state.byId.get(t.dataset.add);

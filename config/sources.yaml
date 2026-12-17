@@ -41,3 +41,10 @@ sources:
     kind: community
     label: agentic-awesome-skills
     index: full
+
+  # 개별 인기 스킬 (유튜브 등에서 보고 추가)
+  - id: anatomy
+    repo: wheresryan22/anatomy
+    kind: community
+    label: anatomy (기계 도면풍 설명 그림)
+    index: full

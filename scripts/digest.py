@@ -2,11 +2,10 @@
 """data/history/latest.json + 내 스택/관심사 → 한국어 주간 다이제스트(markdown).
 
 '눈에 띄는 변경'만 남긴다:
-  1. 내 스택에 있는 스킬이 바뀌거나 사라짐
   2. 내 관심 키워드(personal/profile.yaml)에 걸리는 신규/변경 스킬
   3. 공식 저장소의 신규 스킬 / 설명이 바뀐 스킬
   4. 커뮤니티 저장소는 신규 개수 + 대표 몇 개, 스타 변화
-맨 위에는 숏츠/릴스용 3줄 요약을 붙인다.
+숏츠/릴스 스크립트는 공개 다이제스트에 넣지 않는다 (개인 파이프라인에서 별도 생성).
 
 출력: digest/weekly-digest.md (최신), digest/archive/<YYYY-Www>.md
 """
@@ -102,34 +101,13 @@ def main():
 
     lines = [f"# 스킬 주간 다이제스트 · {week_label} ({date})", ""]
 
-    # --- 숏츠 3줄 ---
+    # --- 요약 한 줄 ---
     n_new = sum(len(c["added"]) for c in srcs)
-    shorts = []
-    shorts.append(f"이번 주 새 에이전트 스킬 {n_new}개, 그중 공식 스킬 {len(official_new)}개.")
-    if official_new:
-        s = official_new[0]
-        shorts.append(f"주목할 공식 스킬은 {s['source']}의 '{s['name']}'.")
-    elif official_desc:
-        s = official_desc[0]
-        shorts.append(f"공식 '{s['name']}' 스킬 설명이 바뀌었어요. 쓰는 법이 달라졌을 수 있어요.")
-    else:
-        shorts.append("공식 저장소는 조용한 한 주였어요.")
-    if mine:
-        shorts.append(f"내가 쓰는 스킬 {len(mine)}개가 업데이트됐으니 꼭 확인!")
-    elif interest:
-        shorts.append(f"데이터 작업에 쓸 만한 스킬 {len(interest)}개가 새로 보였어요.")
-    else:
-        shorts.append("내 스택에는 변화 없음. 지금 쓰는 그대로 OK.")
-    lines += ["## 🎬 3줄 요약 (숏츠/릴스 스크립트)", ""] + [f"{i}. {t}" for i, t in enumerate(shorts, 1)] + [""]
-
-    if mine:
-        lines += ["## ⭐ 내 스택 변경", ""]
-        for kind, s in mine:
-            lines.append(f"- **{kind}** {link(s)} ({s['id'].split('/')[0]})")
-        lines.append("")
+    n_upd = sum(len(c["updated"]) for c in srcs)
+    lines += [f"> 이번 주 새 스킬 **{n_new}개** (공식 {len(official_new)}개), 내용이 바뀐 스킬 {n_upd}개.", ""]
 
     if interest:
-        lines += ["## 🎯 내 관심사에 걸린 스킬", ""]
+        lines += ["## 🎯 데이터·분석 관련 주목 스킬", ""]
         for s, hit, is_new in interest[:MAX_LIST]:
             tag = "신규" if is_new else "변경"
             lines.append(f"- [{tag}] {link(s)} · {s['source']} · _{', '.join(hit[:3])}_ — {short(s['description'])}")
@@ -171,7 +149,7 @@ def main():
     if comm_lines:
         lines += ["## 🌐 커뮤니티", ""] + comm_lines + [""]
 
-    if len(lines) <= 8 and not (mine or interest or official_new or official_desc or comm_lines):
+    if not (interest or official_new or official_desc or comm_lines):
         lines += ["이번 주는 눈에 띄는 변경이 없었습니다.", ""]
 
     write(week_label, "\n".join(lines))

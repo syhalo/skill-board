@@ -1,54 +1,6 @@
-# 내 스킬 스택 (30~50개 목표)
+# (선택) 내 스택을 파일로 관리하고 싶을 때 사용합니다.
+# 기본적으로 사이트의 "내 스택"은 방문자 각자의 브라우저에만 저장되며, 이 파일은 사이트에 공개되지 않습니다.
+# 사이트에서 "YAML 내보내기" 한 내용을 여기에 붙여넣으면 백업 용도로 보관할 수 있습니다.
 #   id     : catalog.json 의 id (예: anthropic/xlsx). 카탈로그에 없는 스킬은 custom: true + name/description
 #   status : using(사용중) | interested(관심) | dropped(안씀)
-#   heard_from : personal/mentions.yaml 의 mention id (어디서 들었는지)
-#   prompts : 실제로 써먹는 예시 프롬프트 (까먹지 않게!)
-skills:
-  - id: anthropic/xlsx
-    status: using
-    tags: [data, report]
-    note: 엑셀 정리/피벗/수식 작업. CSV 정제 후 엑셀 납품용으로 자주 씀.
-    prompts:
-      - "이 CSV 정제해서 월별 피벗 시트랑 차트 포함한 xlsx로 만들어줘"
-    added: 2026-12-17
-
-  - id: anthropic/pdf
-    status: using
-    tags: [document]
-    note: PDF 표 추출, 병합.
-    prompts:
-      - "이 PDF의 표들을 전부 추출해서 하나의 CSV로 합쳐줘"
-    added: 2026-12-17
-
-  - id: anthropic/pptx
-    status: interested
-    tags: [report]
-    note: 분석 결과 보고용 슬라이드.
-    prompts: []
-    added: 2026-12-17
-
-  - id: anthropic/skill-creator
-    status: using
-    tags: [meta]
-    note: 반복 작업을 내 스킬로 만들 때.
-    prompts:
-      - "방금 한 작업 흐름을 스킬로 만들어줘"
-    added: 2026-12-17
-
-  - id: openai/jupyter-notebook
-    status: interested
-    tags: [data, notebook]
-    note: Codex 쪽 노트북 스킬. Claude 쪽과 비교해볼 것.
-    prompts: []
-    added: 2026-12-17
-
-  - id: custom/dev-journal
-    custom: true
-    name: dev-journal
-    description: 개발/설계 작업을 옵시디언 호환 마크다운 저널로 기록하는 개인 스킬
-    status: using
-    tags: [journal, obsidian]
-    note: 내가 만든 스킬.
-    prompts:
-      - "지금까지 과정 저널에 저장해줘"
-    added: 2026-12-17
+skills: []

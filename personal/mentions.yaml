@@ -1,11 +1,9 @@
-# "어디서 이 스킬 얘기를 들었나" 기록
-#   channel: youtube | kakaotalk | web | friend | etc
-# 로드맵: 유튜브 채널 자동 수집, 카카오톡 대화 내보내기(.txt) 파싱 → 이 파일에 자동 추가
-mentions:
-  - id: m-0001
-    date: 2026-12-17
-    channel: web
-    source: 예시 - 블로그/영상 제목
-    url: ""
-    skills: [anthropic/xlsx]
-    quote: "엑셀 스킬 쓰면 피벗까지 한 번에 된다"
+# "어디서 이 스킬 얘기를 들었나" 기록 (선택)
+#   - id: m-0001
+#     date: 2026-12-17
+#     channel: youtube | kakaotalk | web | friend
+#     source: 채널명/방이름/글 제목
+#     url: https://...
+#     skills: [anthropic/xlsx]
+#     quote: "들은 내용 한 줄"
+mentions: []

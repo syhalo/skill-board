@@ -221,7 +221,7 @@ def main():
                 "name": s["name"],
                 "source": sid,
                 "description": s["description"],
-                "url": f"https://github.com/{repo}/tree/{branch}/{s['path']}",
+                "url": f"https://github.com/{repo}" if s["path"] in (".", "") else f"https://github.com/{repo}/tree/{branch}/{s['path']}",
                 "first_seen": s["first_seen"],
                 "last_changed": s["last_changed"],
             }
