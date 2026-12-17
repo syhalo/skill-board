@@ -137,3 +137,6 @@ dialog label { display: flex; flex-direction: column; gap: 4px; font-size: 13px;
 .guide li { margin: 3px 0; }
 .tab > .hint:first-child { margin-top: 0; }
 .cards > .empty { grid-column: 1 / -1; }
+.inst.none { color: #94a3b8; background: transparent; border: 1px dashed #cbd5e1; font-weight: 500; }
+.inst .up { color: #15803d; font-weight: 700; }
+.group.pinned { background: #fff7f2; border: 1px solid #fde0cf; border-radius: 12px; padding: 12px 14px 14px; }

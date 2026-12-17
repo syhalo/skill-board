@@ -255,8 +255,10 @@
     for (const s of state.catalog.skills) if (!min || s.first_seen < min) min = s.first_seen;
     return min;
   }
-  const fmtN = (n) => n == null ? "" : n >= 1e6 ? (n / 1e6).toFixed(n >= 1e7 ? 0 : 1).replace(/\.0$/, "") + "M" : n >= 1e3 ? (n / 1e3).toFixed(n >= 1e4 ? 0 : 1).replace(/\.0$/, "") + "K" : String(n);
-  const instBadge = (s) => s && s.installs != null ? `<span class="inst" title="skills.sh 설치 수${s.installs_delta ? ` (지난주 대비 +${s.installs_delta.toLocaleString()})` : ""}">⬇ ${fmtN(s.installs)}</span>` : "";
+  const fmtN = (n) => n == null ? "" : n >= 1e8 ? +(n / 1e8).toFixed(1) + "억" : n >= 1e4 ? +(n / 1e4).toFixed(n >= 1e5 ? 0 : 1) + "만" : n.toLocaleString();
+  const instBadge = (s) => !s ? "" : s.installs != null
+    ? `<span class="inst" title="skills.sh 누적 설치 ${s.installs.toLocaleString()}회${s.installs_delta ? ` · 지난 수집 대비 +${s.installs_delta.toLocaleString()}` : ""}">설치 ${fmtN(s.installs)}${s.installs_delta > 0 ? ` <b class="up">+${fmtN(s.installs_delta)}</b>` : ""}</span>`
+    : `<span class="inst none" title="skills.sh에 이 스킬의 설치 집계가 없어요 (npx skills 로 설치된 기록이 없거나 skills.sh 목록에 아직 안 올라온 스킬)">설치 집계 없음</span>`;
   const catInfo = (id) => (state.catalog.categories || []).find((c) => c.id === id) || { id: "etc", label: "기타", emoji: "✨", color: "#94a3b8" };
   function catBadge(id) {
     const c = catInfo(id);
@@ -324,7 +326,12 @@
       const groups = new Map();
       for (const s of list) { if (!groups.has(s.cat)) groups.set(s.cat, []); groups.get(s.cat).push(s); }
       const order = (state.catalog.categories || []).map((c) => c.id);
-      box.innerHTML = order.filter((id) => groups.has(id)).map((id) => {
+      const pinnedSrc = new Set(state.catalog.sources.filter((x) => x.pinned).map((x) => x.id));
+      const pinned = list.filter((s) => pinnedSrc.has(s.source));
+      const pinnedHtml = pinned.length ? `<section class="group pinned"><div class="group-h" style="--c:#e05d2b"><h2>📌 직접 찾아 추가한 스킬</h2>
+          <span class="n">${pinned.length}개 · <code>config/sources.yaml</code> 에서 pinned: true</span></div>
+          <div class="skill-grid">${pinned.map((s) => skCard(s, inStack, base)).join("")}</div></section>` : "";
+      box.innerHTML = pinnedHtml + order.filter((id) => groups.has(id)).map((id) => {
         const c = catInfo(id), items = groups.get(id);
         return `<section class="group"><div class="group-h" style="--c:${esc(c.color)}"><h2>${esc(c.emoji)} ${esc(c.label)}</h2>
           <span class="n">${items.length.toLocaleString()}개</span><span class="spacer"></span>
@@ -384,7 +391,7 @@
       <td><span class="badge b-${esc(s.kind)}">${s.kind === "official" ? "공식" : "커뮤니티"}</span></td>
       <td class="num">${(s.skill_count ?? 0).toLocaleString()}${s.index === "summary" ? '<br><span class="tag">개수만 추적</span>' : ""}</td>
       <td class="num">${s.stars != null ? "⭐ " + s.stars.toLocaleString() : "–"}</td>
-      <td class="num">${s.installs_total != null ? `<a href="${esc(s.skillsh_url)}" target="_blank" rel="noopener">⬇ ${fmtN(s.installs_total)}</a>` : "–"}</td>
+      <td class="num">${s.installs_total != null ? `<a href="${esc(s.skillsh_url)}" target="_blank" rel="noopener">설치 ${fmtN(s.installs_total)}</a>` : "–"}</td>
       <td>${s.pushed_at ? esc(s.pushed_at.slice(0, 10)) : "–"}</td></tr>`).join("");
     $("#src-table").innerHTML = `<tr><th>저장소</th><th>종류</th><th class="num">스킬</th><th class="num">스타</th><th class="num">설치(skills.sh)</th><th>최근 푸시</th></tr>${rows}`;
     $("#mention-wrap").hidden = !state.mentions.length;

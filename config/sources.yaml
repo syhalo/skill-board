@@ -42,8 +42,9 @@ sources:
     label: agentic-awesome-skills
     index: full
 
-  # 개별 인기 스킬 (유튜브 등에서 보고 추가)
+  # 개별 스킬 (유튜브 등에서 보고 직접 추가) — pinned: true 면 카탈로그 맨 위 "직접 추가한 스킬"에 표시
   - id: anatomy
+    pinned: true
     repo: wheresryan22/anatomy
     kind: community
     label: anatomy (기계 도면풍 설명 그림)

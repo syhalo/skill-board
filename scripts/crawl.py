@@ -231,7 +231,7 @@ def main():
 
         catalog_sources.append({
             "id": sid, "repo": repo, "label": src.get("label", repo), "kind": src.get("kind", "community"),
-            "index": src.get("index", "full"), "url": f"https://github.com/{repo}",
+            "index": src.get("index", "full"), "url": f"https://github.com/{repo}", "pinned": bool(src.get("pinned")),
             "skill_count": len(skills), "commit": commit, "branch": branch, **meta,
         })
         changes.append({
