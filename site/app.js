@@ -515,19 +515,21 @@
     return c.sc[i];
   }
   // 키워드 순위와 의미 순위를 합친다 (순위 기반 결합). 의미 쪽은 1등과 차이가 작은 것만 후보로 삼는다.
-  const SEM_GAP = 0.06, SEM_MAX = 150, SEM_W = 1.2;
-  function fuse(base, kw, qText) {
+  const SEM_GAP = 0.06, SEM_MAX = 150, SEM_W = 1.0;
+  function fuse(base, kw, qText, nTerms = 1) {
     if (!sem.cur || sem.cur.q !== qText) return null;
     const semList = base.map((s) => [s, semScore(s)]).sort((a, b) => b[1] - a[1]);
     const top = semList.length ? semList[0][1] : 0;
     const semRank = new Map();
     semList.slice(0, SEM_MAX).forEach(([s, sc], r) => { if (sc >= top - SEM_GAP) semRank.set(s, r); });
-    const kwSorted = [...kw].sort((a, b) => b._score - a._score);
+    const semW = Math.min(2, SEM_W + 0 * Math.max(0, nTerms - 2));
+    const kwSorted = [...kw].sort((a, b) => b._score * (b._cov ?? 1) - a._score * (a._cov ?? 1));
     const kwRank = new Map(kwSorted.map((s, r) => [s, r]));
     const out = new Set([...kwRank.keys(), ...semRank.keys()]);
     for (const s of out) {
-      const a = kwRank.has(s) ? 1 / (1 + kwRank.get(s) / 15) : 0;
-      const b = semRank.has(s) ? SEM_W / (1 + semRank.get(s) / 15) : 0;
+      // 일부 단어만 맞은 키워드 결과는 맞은 비율만큼만 반영. 문장이 길수록 의미 쪽 비중을 높인다.
+      const a = kwRank.has(s) ? (s._cov ?? 1) / (1 + kwRank.get(s) / 15) : 0;
+      const b = semRank.has(s) ? semW / (1 + semRank.get(s) / 15) : 0;
       s._score = 12 * (a + b);
     }
     return [...out];
@@ -568,12 +570,13 @@
       const b = bonus.length ? bonusScore(s, h) : 0;
       s._score = sc.reduce((a, x, i) => a + x * w[i], 0) / Math.max(1, Math.max(...w)) + b * 2;
       s._all = sc.every((x) => x > 0) || (b > 0 && sc.some((x) => x > 0));
+      s._cov = s._all ? 1 : sc.filter((x) => x > 0).length / sc.length; // 검색어 단어 중 맞은 비율
       if (s._score > 0) scored.push(s);
     });
     const all = scored.filter((s) => s._all);
     let kw = all;
     if (!all.length && terms.length > 1) { kw = scored; state.partial = true; } // 모든 단어를 만족하는 게 없으면 일부만 맞는 것이라도
-    const fused = fuse(base, kw, $("#cat-q").value.trim());
+    const fused = fuse(base, kw, $("#cat-q").value.trim(), terms.length);
     if (fused) { state.partial = false; state.semOn = true; return fused; }
     state.semOn = false;
     return kw;
