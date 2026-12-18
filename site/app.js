@@ -362,9 +362,28 @@
     ["로그", "모니터링", "log", "logs", "monitoring", "observability"],
     ["벡터", "임베딩", "rag", "vector", "embedding", "retrieval"],
     ["파인튜닝", "학습", "fine-tune", "fine-tuning", "training", "train"],
+    ["스케치", "손그림", "와이어프레임", "목업", "시안", "sketch", "wireframe", "mockup", "mock-up", "hand-drawn", "napkin"],
+    ["스크린샷", "캡처", "화면캡처", "screenshot", "screen capture", "capture"],
+    ["프로토타입", "prototype", "prototyping"],
+    ["화면", "screen", "ui", "page", "view", "interface"],
+    ["구현", "implement", "implementation", "build"],
+    ["모션그래픽", "모션", "motion graphics", "motion graphic", "motion design", "explainer", "익스플레이너", "hyperframes", "remotion", "manim"],
+    ["숏츠", "쇼츠", "숏폼", "릴스", "틱톡", "shorts", "short-form", "short form", "reels", "tiktok", "vertical video"],
+  ];
+  // 목적 검색: 검색어에 두 묶음의 말이 함께 있으면, 그 목적에 맞는 스킬을 찾는 말을 보너스로 더한다.
+  // 예) "그림 보고 UI 개발" = (그림/스케치/스크린샷…) + (UI/화면/코드/개발…) → 디자인·스크린샷을 코드로 만드는 스킬
+  const INTENTS = [
+    {
+      when: [["그림", "스케치", "손그림", "이미지", "사진", "스크린샷", "캡처", "목업", "와이어프레임", "시안", "피그마", "figma", "디자인", "design", "sketch", "image", "screenshot", "mockup", "wireframe", "drawing"],
+             ["ui", "화면", "페이지", "앱", "웹", "코드", "개발", "구현", "프론트", "code", "html", "react", "frontend", "page", "app"]],
+      add: ["screenshot", "mockup", "wireframe", "sketch", "design image", "implement design", "design to code", "figma", "스크린샷", "목업", "와이어프레임", "피그마 디자인"],
+      // 보너스는 '실제로 화면/코드를 만드는' 스킬에만 준다 (스크린샷 캡처·영상 타이틀 등 제외)
+      need: ["implement", "implementing", "production code", "into code", "to code", "matching ui", "구현", "코드로", "실제 ui"],
+    },
   ];
   // 검색어에서 빼는 말 (기능을 가리키지 않는 한국어 동사·조사)
-  const STOP = new Set(["만들기", "만들어", "만들어줘", "만드는", "해줘", "하기", "하는", "하고", "스킬", "좀", "생성", "작성", "도와줘", "쓰는", "관련", "위한", "용", "에서", "으로", "를", "을"]);
+  const STOP = new Set(["만들기", "만들어", "만들어줘", "만드는", "해줘", "하기", "하는", "하고", "스킬", "좀", "생성", "작성", "도와줘", "쓰는", "관련", "위한", "용", "에서", "으로", "를", "을",
+    "보고", "보면서", "보고서를", "뭔가", "이런", "그런", "같은", "형태", "형태로", "기능", "찾고", "싶은", "싶어", "있나", "있어", "주는", "해주는", "걸", "그걸", "이걸", "로", "가", "이", "는", "은", "the", "a", "to", "for"]);
   const SYN = new Map();
   for (const g of SYN_GROUPS) for (const w of g) SYN.set(w, [...new Set([...(SYN.get(w) || []), ...g])]);
   function expand(t) {
@@ -440,14 +459,29 @@
     if (q && !state.detailAll) loadAllDetails();
     state.partial = false;
     if (!terms.length) { base.forEach((s) => (s._score = 0)); return base; }
+    // 목적 보너스: 검색어가 INTENTS 의 묶음을 모두 건드리면 그 목적의 말을 추가 점수로 쓴다
+    const qset = new Set(words);
+    const bonus = INTENTS.filter((it) => it.when.every((g) => g.some((w) => qset.has(w) || words.some((x) => /[가-힣]/.test(x) && x.startsWith(w)))))
+      .map((it) => ({ add: it.add.map((w) => [w]), need: it.need.map((w) => [w]) }));
+    // need 은 한 줄 한글 요약(+영어 설명)에서만 확인한다: 상세 설명까지 보면 너무 많이 걸린다
+    const bonusScore = (s, h) => {
+      const brief = { name: "", ko: (s.ko || "").toLowerCase(), desc: h.desc };
+      return Math.max(0, ...bonus.map((it) =>
+        it.need.some((alts) => termScore(brief, alts) > 0) ? Math.max(0, ...it.add.map((alts) => termScore(h, alts))) : 0));
+    };
+    const sc0 = base.map((s) => terms.map((alts) => termScore(hay(s), alts)));
+    // 흔한 말(ui, 개발 등)보다 드문 말(와이어프레임, 스크린샷 등)이 순위를 더 좌우하도록 가중치(IDF)
+    const N = base.length || 1;
+    const w = terms.map((_, i) => Math.log(1 + N / (1 + sc0.reduce((n, r) => n + (r[i] > 0 ? 1 : 0), 0))));
     const scored = [];
-    for (const s of base) {
+    base.forEach((s, k) => {
+      const sc = sc0[k];
       const h = hay(s);
-      const sc = terms.map((alts) => termScore(h, alts));
-      s._score = sc.reduce((a, b) => a + b, 0);
-      s._all = sc.every((x) => x > 0);
+      const b = bonus.length ? bonusScore(s, h) : 0;
+      s._score = sc.reduce((a, x, i) => a + x * w[i], 0) / Math.max(1, Math.max(...w)) + b * 2;
+      s._all = sc.every((x) => x > 0) || (b > 0 && sc.some((x) => x > 0));
       if (s._score > 0) scored.push(s);
-    }
+    });
     const all = scored.filter((s) => s._all);
     if (all.length || terms.length === 1) return all;
     state.partial = true; // 모든 단어를 만족하는 게 없으면 일부만 맞는 것이라도 보여준다
