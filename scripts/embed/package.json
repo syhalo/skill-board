@@ -1,0 +1,9 @@
+{
+  "name": "skill-board-embed",
+  "private": true,
+  "type": "module",
+  "description": "스킬 의미 검색용 벡터 생성 (GitHub Actions에서 실행)",
+  "dependencies": {
+    "@huggingface/transformers": "4.3.2"
+  }
+}

@@ -3,3 +3,5 @@ __pycache__/
 .venv/
 # 개인 파일을 공개하고 싶지 않다면 아래 주석을 해제하세요 (사이트는 브라우저 저장소만 사용)
 # personal/
+node_modules/
+.hf-cache/

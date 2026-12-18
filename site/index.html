@@ -67,10 +67,11 @@
 
     <!-- 카탈로그 -->
     <section id="tab-catalog" class="tab" hidden>
-      <p class="hint">공식(Anthropic·OpenAI·Google)과 인기 커뮤니티 저장소의 스킬을 카테고리별로 모았어요. 타일을 누르면 그 분야만 보이고, 기본 정렬은 <b>추천순</b>이에요 (<a href="https://skills.sh" target="_blank" rel="noopener">skills.sh</a> 설치 수 + 공식 저장소 + 저장소가 꾸준히 관리되는지 종합). 같은 스킬이 여러 저장소에 있으면 하나만 보여줘요. 검색은 이름·한글 요약·영어 설명을 함께 보고, <b>한글로 검색해도 영어 스킬</b>을 찾아줘요. 카드를 누르면 사용법과 설치 명령이 나와요.</p>
+      <p class="hint">공식(Anthropic·OpenAI·Google)과 인기 커뮤니티 저장소의 스킬을 카테고리별로 모았어요. 타일을 누르면 그 분야만 보이고, 기본 정렬은 <b>추천순</b>이에요 (<a href="https://skills.sh" target="_blank" rel="noopener">skills.sh</a> 설치 수 + 공식 저장소 + 저장소가 꾸준히 관리되는지 종합). 같은 스킬이 여러 저장소에 있으면 하나만 보여줘요. 검색은 키워드와 <b>뜻(의미)</b>을 함께 봐서, 하고 싶은 일을 <b>문장으로</b> 써도 찾아줘요. 한글로 검색해도 영어 스킬이 나와요. 카드를 누르면 사용법과 설치 명령이 나와요.</p>
       <div id="cat-tiles" class="tiles"></div>
       <div class="toolbar">
-        <input id="cat-q" type="search" placeholder="하고 싶은 일로 검색 (예: 다이어그램, 아키텍처 그림, 엑셀, 배포)">
+        <input id="cat-q" type="search" placeholder="하고 싶은 일을 문장으로 써도 돼요 (예: 손으로 그린 화면을 실제 앱으로 만들기)">
+        <span id="sem-status" class="sem-status" hidden></span>
         <select id="cat-source"><option value="">모든 소스</option></select>
         <select id="cat-kind">
           <option value="">공식+커뮤니티</option>

@@ -444,6 +444,94 @@
     if (!best && t.length >= 4 && /^[a-z]+$/.test(t) && h.name.split(" ").some((w) => near(t, w))) best = 4;
     return best;
   }
+  // ---------- 의미 검색 (하고 싶은 일을 문장으로 써도 찾기) ----------
+  // 다국어 임베딩 모델을 브라우저에서 돌려 검색어를 벡터로 바꾸고, 미리 계산한 스킬 벡터(data/embed/)와 비교한다.
+  // API 키 없음. 모델(약 120MB)은 처음 검색할 때만 받고 이후 브라우저에 저장된다. 실패하면 키워드 검색만 쓴다.
+  // 모델·설정은 scripts/embed/common.mjs 와 같아야 한다.
+  const SEM_LIB = "https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/dist/transformers.min.js";
+  const SEM_MODEL = "Xenova/multilingual-e5-small", SEM_DTYPE = "q8";
+  const sem = { status: "idle", pct: 0, vecs: null, dim: 384, idx: null, ext: null, cache: new Map(), cur: null, timer: 0 };
+  function semStatus() {
+    const el = $("#sem-status"); if (!el) return;
+    const t = { idle: "", loading: `🧠 의미 검색 준비 중${sem.pct ? ` ${sem.pct}%` : ""} (처음 한 번만)`, ready: "🧠 의미 검색 켜짐", off: "", error: "의미 검색을 못 불러와서 키워드로만 찾아요" }[sem.status];
+    el.textContent = t; el.hidden = !t;
+  }
+  async function semLoad() {
+    if (sem.status !== "idle") return;
+    sem.status = "loading"; semStatus();
+    try {
+      const [{ pipeline, env }, meta, buf] = await Promise.all([
+        import(SEM_LIB),
+        fromData("data/embed/meta.json").then((r) => r.body),
+        (async () => { for (const b of dataBases) { try { const r = await fetch(b + "data/embed/vectors.bin"); if (r.ok) return await r.arrayBuffer(); } catch {} } throw new Error("vectors"); })(),
+      ]);
+      if (meta.model !== SEM_MODEL) throw new Error("model mismatch");
+      env.allowLocalModels = false;
+      const files = new Map();
+      sem.ext = await pipeline("feature-extraction", SEM_MODEL, {
+        dtype: SEM_DTYPE,
+        progress_callback: (p) => {
+          if (p.status === "progress" && p.total) {
+            files.set(p.file, [p.loaded, p.total]);
+            let a = 0, b = 0; for (const [x, y] of files.values()) { a += x; b += y; }
+            const pct = Math.floor((a / b) * 100);
+            if (pct !== sem.pct) { sem.pct = pct; semStatus(); }
+          }
+        },
+      });
+      sem.dim = meta.dim; sem.vecs = new Int8Array(buf); sem.scale = meta.scale || 127;
+      sem.idx = new Map(meta.ids.map((id, i) => [id, i]));
+      sem.status = "ready"; semStatus();
+      semQuery();
+    } catch (e) {
+      console.warn("semantic search unavailable", e);
+      sem.status = "error"; semStatus();
+    }
+  }
+  // 검색어가 바뀌면 잠깐 기다렸다가 벡터 계산 → 다시 그리기
+  function semQuery() {
+    clearTimeout(sem.timer);
+    const q = $("#cat-q").value.trim();
+    if (!q) { sem.cur = null; return; }
+    if (sem.status === "idle" && !(navigator.connection && navigator.connection.saveData)) semLoad();
+    if (sem.status !== "ready") return;
+    if (sem.cache.has(q)) { if (sem.cur?.q !== q) sem.cur = { q, v: sem.cache.get(q) }; return; }
+    sem.timer = setTimeout(async () => {
+      const out = await sem.ext("query: " + q, { pooling: "mean", normalize: true });
+      const v = out.data;
+      sem.cache.set(q, v);
+      if ($("#cat-q").value.trim() === q) { sem.cur = { q, v }; renderCatalog(); }
+    }, 200);
+  }
+  function semScore(s) {
+    const i = sem.idx.get(s.id); if (i == null) return 0;
+    const c = sem.cur;
+    if (!c.sc) c.sc = new Float32Array(sem.idx.size).fill(NaN);
+    if (Number.isNaN(c.sc[i])) {
+      const v = c.v, V = sem.vecs, d = sem.dim, o = i * d;
+      let dot = 0; for (let k = 0; k < d; k++) dot += v[k] * V[o + k];
+      c.sc[i] = dot / sem.scale;
+    }
+    return c.sc[i];
+  }
+  // 키워드 순위와 의미 순위를 합친다 (순위 기반 결합). 의미 쪽은 1등과 차이가 작은 것만 후보로 삼는다.
+  const SEM_GAP = 0.06, SEM_MAX = 150, SEM_W = 1.2;
+  function fuse(base, kw, qText) {
+    if (!sem.cur || sem.cur.q !== qText) return null;
+    const semList = base.map((s) => [s, semScore(s)]).sort((a, b) => b[1] - a[1]);
+    const top = semList.length ? semList[0][1] : 0;
+    const semRank = new Map();
+    semList.slice(0, SEM_MAX).forEach(([s, sc], r) => { if (sc >= top - SEM_GAP) semRank.set(s, r); });
+    const kwSorted = [...kw].sort((a, b) => b._score - a._score);
+    const kwRank = new Map(kwSorted.map((s, r) => [s, r]));
+    const out = new Set([...kwRank.keys(), ...semRank.keys()]);
+    for (const s of out) {
+      const a = kwRank.has(s) ? 1 / (1 + kwRank.get(s) / 15) : 0;
+      const b = semRank.has(s) ? SEM_W / (1 + semRank.get(s) / 15) : 0;
+      s._score = 12 * (a + b);
+    }
+    return [...out];
+  }
   function catalogFiltered(ignoreCat = false) {
     const q = $("#cat-q").value.trim().toLowerCase();
     const src = $("#cat-source").value, kind = $("#cat-kind").value;
@@ -483,9 +571,12 @@
       if (s._score > 0) scored.push(s);
     });
     const all = scored.filter((s) => s._all);
-    if (all.length || terms.length === 1) return all;
-    state.partial = true; // 모든 단어를 만족하는 게 없으면 일부만 맞는 것이라도 보여준다
-    return scored;
+    let kw = all;
+    if (!all.length && terms.length > 1) { kw = scored; state.partial = true; } // 모든 단어를 만족하는 게 없으면 일부만 맞는 것이라도
+    const fused = fuse(base, kw, $("#cat-q").value.trim());
+    if (fused) { state.partial = false; state.semOn = true; return fused; }
+    state.semOn = false;
+    return kw;
   }
   function sortList(list) {
     const sort = $("#cat-sort").value;
@@ -533,7 +624,7 @@
     const q = $("#cat-q").value.trim();
     $("#cat-count").textContent = `${list.length.toLocaleString()}개 스킬` + (state.catalog.date ? ` · ${state.catalog.date} 수집` : "") +
       (state.catSel ? ` · ${catInfo(state.catSel).label}` : "") +
-      (q ? " · 검색어와 관련 높은 순" : "") + (state.partial ? " · 모든 단어가 맞는 스킬이 없어 일부만 맞는 결과를 보여줘요" : "");
+      (q ? (state.semOn ? " · 키워드+의미가 가까운 순" : " · 검색어와 관련 높은 순") : "") + (state.partial ? " · 모든 단어가 맞는 스킬이 없어 일부만 맞는 결과를 보여줘요" : "");
     const box = $("#cat-list");
     if (!list.length) { box.innerHTML = `<div class="empty">검색 결과가 없어요.</div>`; return; }
     if (!state.catSel && !q) {
@@ -718,7 +809,7 @@
     });
     $("#stack-q").addEventListener("input", renderStack);
     ["#cat-q", "#cat-source", "#cat-kind", "#cat-sort", "#cat-min", "#cat-alive", "#cat-dedup"].forEach((s) =>
-      $(s).addEventListener("input", () => { state.catLimit = 90; renderCatalog(); }));
+      $(s).addEventListener("input", () => { state.catLimit = 90; if (s === "#cat-q") semQuery(); renderCatalog(); }));
     document.addEventListener("click", (e) => {
       const t = e.target.closest("button");
       if (!t) {

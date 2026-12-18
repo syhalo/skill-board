@@ -22,7 +22,7 @@ def main():
     if OUT.exists():
         shutil.rmtree(OUT)
     shutil.copytree(ROOT / "site", OUT)
-    for d in ("data/history", "data/detail", "digest"):
+    for d in ("data/history", "data/detail", "data/embed", "digest"):
         if (ROOT / d).exists():
             shutil.copytree(ROOT / d, OUT / d)
     for f in ("data/catalog.json", "data/sources-report.json"):

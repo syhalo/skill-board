@@ -168,3 +168,5 @@ button.sm { padding: 2px 8px; font-size: 12px; }
 ul.plain { margin: 6px 0 0; padding-left: 4px; list-style: none; line-height: 1.9; font-size: 14px; }
 
 label.chk { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; color: var(--muted); white-space: nowrap; cursor: pointer; }
+
+.sem-status { font-size: 12px; color: #6b7280; white-space: nowrap; align-self: center; }

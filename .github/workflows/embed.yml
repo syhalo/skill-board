@@ -1,0 +1,50 @@
+name: embed
+
+# 의미 검색용 스킬 벡터(data/embed/) 갱신. 한글 설명·카탈로그가 바뀌면 자동 실행.
+on:
+  push:
+    branches: [main]
+    paths: ["data/enrich/ko.json", "data/catalog.json", "scripts/embed/**", ".github/workflows/embed.yml"]
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: embed
+  cancel-in-progress: false
+
+jobs:
+  embed:
+    if: github.repository == 'syhalo/skill-board' || vars.RUN_CRAWLER == 'true'
+    runs-on: ubuntu-latest
+    env:
+      HF_CACHE: ${{ github.workspace }}/.hf-cache
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/cache@v4
+        with:
+          path: .hf-cache
+          key: hf-${{ hashFiles('scripts/embed/common.mjs') }}
+      - run: npm install --no-audit --no-fund
+        working-directory: scripts/embed
+      - run: node scripts/embed/embed.mjs
+      - run: node scripts/embed/eval.mjs
+        continue-on-error: true
+      - name: Commit
+        run: |
+          git config user.name "skill-board-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git pull --rebase --autostash -q || true
+          git add data/embed
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "chore: update search vectors $(TZ=Asia/Seoul date +%F)"
+          git push
+      - name: Trigger Pages deploy
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run pages.yml --ref "${GITHUB_REF_NAME}"
