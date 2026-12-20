@@ -599,8 +599,16 @@
       recent: (a, b) => (b.last_changed || "").localeCompare(a.last_changed || "") || a.name.localeCompare(b.name),
     }[sort];
     const q = $("#cat-q").value.trim();
-    return list.sort(q ? (a, b) => (b._score + 0.5 * quality(b)) - (a._score + 0.5 * quality(a)) || cmp(a, b) : cmp);
+    if (!q) return list.sort(cmp);
+    const rel = (a, b) => (b._score + 0.5 * quality(b)) - (a._score + 0.5 * quality(a)) || cmp(a, b);
+    list.sort(rel);
+    if (sort === "best") return list; // 검색 중 추천순 = 관련도 + 추천 점수
+    // 다른 정렬을 고르면: 검색어와 충분히 관련 있는 결과만 그 기준으로 다시 줄 세우고, 나머지는 뒤에 관련도순으로
+    const top = list.length ? list[0]._score : 0;
+    const head = list.filter((s) => s._score >= top * 0.35), tail = list.filter((s) => s._score < top * 0.35);
+    return head.sort(cmp).concat(tail);
   }
+  const SORT_LABEL = { best: "추천순", pop: "설치 많은 순", recent: "최근 변경순", name: "이름순" };
   function skCard(s, inStack, base) {
     const c = catInfo(s.cat);
     const isNew = base && s.first_seen > base;
@@ -636,7 +644,8 @@
     const q = $("#cat-q").value.trim();
     $("#cat-count").textContent = `${list.length.toLocaleString()}개 스킬` + (state.catalog.date ? ` · ${state.catalog.date} 수집` : "") +
       (state.catSel ? ` · ${catInfo(state.catSel).label}` : "") +
-      (q ? (state.semOn ? " · 키워드+의미가 가까운 순" : " · 검색어와 관련 높은 순") : "") + (state.partial ? " · 모든 단어가 맞는 스킬이 없어 일부만 맞는 결과를 보여줘요" : "");
+      (q ? ($("#cat-sort").value === "best" ? (state.semOn ? " · 키워드+의미가 가까운 순" : " · 검색어와 관련 높은 순") : ` · 관련 결과를 ${SORT_LABEL[$("#cat-sort").value]}으로`)
+          : (!state.catSel ? ` · 분야별 상위 6개를 ${SORT_LABEL[$("#cat-sort").value]}으로` : ` · ${SORT_LABEL[$("#cat-sort").value]}`)) + (state.partial ? " · 모든 단어가 맞는 스킬이 없어 일부만 맞는 결과를 보여줘요" : "");
     const box = $("#cat-list");
     if (!list.length) { box.innerHTML = `<div class="empty">검색 결과가 없어요.</div>`; return; }
     if (!state.catSel && !q) {
@@ -821,7 +830,8 @@
     });
     $("#stack-q").addEventListener("input", renderStack);
     ["#cat-q", "#cat-source", "#cat-kind", "#cat-sort", "#cat-min", "#cat-alive", "#cat-dedup"].forEach((s) =>
-      $(s).addEventListener("input", () => { state.catLimit = 90; if (s === "#cat-q") semQuery(); renderCatalog(); }));
+      // 검색창은 입력할 때마다, 선택 상자·체크박스는 값이 바뀔 때 (일부 브라우저는 select 에서 input 이벤트를 안 보냄)
+      $(s).addEventListener(s === "#cat-q" || s === "#cat-min" ? "input" : "change", () => { state.catLimit = 90; if (s === "#cat-q") semQuery(); renderCatalog(); }));
     document.addEventListener("click", (e) => {
       const t = e.target.closest("button");
       if (!t) {
