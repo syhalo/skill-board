@@ -168,7 +168,8 @@
       const chg = recent.get(s.id);
       const cc = catInfo(c?.cat || "etc");
       const ko = s.ko || c?.ko;
-      return `<article class="card" data-id="${esc(s.id)}" style="--c:${esc(cc.color)}">
+      // 카탈로그에 있는 스킬이면 카드를 눌러 사용법(상세)을 볼 수 있게
+      return `<article class="card${c ? " clickable" : ""}" data-id="${esc(s.id)}"${c ? ` data-open="${esc(s.id)}" tabindex="0" title="눌러서 사용법 보기"` : ""} style="--c:${esc(cc.color)}">
         <h3>${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(name)}</a>` : esc(name)}
           <span class="badge b-${esc(s.status)}">${STATUS[s.status] || esc(s.status)}</span>
           ${instBadge(c)}
@@ -178,9 +179,9 @@
         <div class="row">${c ? catBadge(c.cat) : ""}<span class="tag">${esc(s.custom ? "직접 추가" : srcLabel(src))}</span>${(s.tags || []).map((t) => `<span class="tag">#${esc(t)}</span>`).join("")}</div>
         ${s.note ? `<p class="note">${esc(s.note)}</p>` : ""}
         ${ko ? `<p class="desc">${esc(ko)}</p>` : desc ? `<p class="desc">${esc(desc.length > 180 ? desc.slice(0, 179) + "…" : desc)}</p>` : ""}
-        ${(s.prompts || []).filter(Boolean).map((p) => `<div class="prompt"><span>${esc(p)}</span><button data-copy="${esc(p)}">복사</button></div>`).join("")}
+        ${(s.prompts || []).filter(Boolean).map((p) => `<div class="prompt" title="내가 저장한 프롬프트"><span>${esc(p)}</span><button data-copy="${esc(p)}">복사</button></div>`).join("")}
         ${heardHtml(s)}
-        <div class="actions"><button data-edit="${esc(s.id)}">편집</button></div>
+        <div class="actions">${c ? `<button data-open-btn="${esc(s.id)}" class="ghost">사용법 보기</button>` : ""}<button data-edit="${esc(s.id)}">편집</button></div>
       </article>`;
     }).join("");
   }
@@ -835,6 +836,7 @@
         renderWeek(); return;
       }
       if ((t.dataset.add || t.dataset.edit) && $("#detail-dlg").open) $("#detail-dlg").close();
+      if (t.dataset.openBtn) { openDetail(t.dataset.openBtn); return; }
       if (t.dataset.goto) { showTab(t.dataset.goto); }
       else if (t.dataset.copy) { navigator.clipboard?.writeText(t.dataset.copy).then(() => toast("프롬프트 복사됨")); }
       else if (t.dataset.edit) openEdit(t.dataset.edit);
