@@ -831,7 +831,7 @@
     $("#stack-q").addEventListener("input", renderStack);
     ["#cat-q", "#cat-source", "#cat-kind", "#cat-sort", "#cat-min", "#cat-alive", "#cat-dedup"].forEach((s) =>
       // 검색창은 입력할 때마다, 선택 상자·체크박스는 값이 바뀔 때 (일부 브라우저는 select 에서 input 이벤트를 안 보냄)
-      $(s).addEventListener(s === "#cat-q" || s === "#cat-min" ? "input" : "change", () => { state.catLimit = 90; if (s === "#cat-q") semQuery(); renderCatalog(); }));
+      $(s).addEventListener(s === "#cat-q" ? "input" : "change", () => { state.catLimit = 90; if (s === "#cat-q") semQuery(); renderCatalog(); }));
     document.addEventListener("click", (e) => {
       const t = e.target.closest("button");
       if (!t) {
