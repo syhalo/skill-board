@@ -138,6 +138,12 @@
   }
 
   // ---------- 내 스택 ----------
+  // 내 스택의 설치 명령어를 한 번에 복사 (안씀 제외)
+  function copyStackCmds() {
+    const lines = mergedStack().filter((x) => x.status !== "dropped").map((x) => state.byId.get(x.id)).filter(Boolean).map(installCmd).filter(Boolean);
+    if (!lines.length) { toast("복사할 스킬이 없어요"); return; }
+    navigator.clipboard?.writeText(lines.join("\n")).then(() => toast(`설치 명령어 ${lines.length}개 복사됨`));
+  }
   function renderStack() {
     const q = $("#stack-q").value.trim().toLowerCase();
     const all = mergedStack();
@@ -680,37 +686,92 @@
     const src = state.catalog.sources.find((x) => x.id === s.source);
     return src ? `npx skills add https://github.com/${src.repo} --skill ${s.name}` : "";
   }
-  // 설치 방법 3가지: ① Claude Code 등(명령어) ② 웹 Claude 채팅(부탁 문장) ③ 직접 다운로드(ZIP 업로드)
+  // 설치 방법 3가지: ① 명령어(Claude Code 등) ② 웹 Claude 채팅(부탁 문장) ③ ZIP 받아 업로드
+  // 스킬 폴더 내용은 GitHub API로 확인한다 (로그인 없이 시간당 60회 제한 → 결과를 이 탭 동안 캐시)
+  function ghParts(s) {
+    const m = (s.url || "").match(/^https:\/\/github\.com\/([^/]+)\/([^/]+)\/tree\/([^/]+)\/(.+)$/);
+    return m ? { owner: m[1], repo: m[2], ref: m[3], path: m[4] } : null;
+  }
   function skillMdUrl(s) { return s.url ? s.url.replace("/tree/", "/blob/") + "/SKILL.md" : ""; }
-  function installHtml(s, cmd) {
+  const folderCache = new Map();
+  // 폴더 안 모든 파일 목록 [{path, url}] (하위 폴더 포함). 실패하면 null
+  function listSkillFiles(s) {
+    if (folderCache.has(s.id)) return folderCache.get(s.id);
+    const g = ghParts(s);
+    const job = (async () => {
+      if (!g) return null;
+      const out = [];
+      const walk = async (dir, depth) => {
+        const r = await fetch(`https://api.github.com/repos/${g.owner}/${g.repo}/contents/${dir}?ref=${g.ref}`);
+        if (!r.ok) throw new Error("github " + r.status);
+        for (const f of await r.json()) {
+          if (f.type === "file") out.push({ path: f.path.slice(g.path.length + 1), url: f.download_url, size: f.size });
+          else if (f.type === "dir" && depth < 4) await walk(f.path, depth + 1);
+        }
+      };
+      await walk(g.path, 0);
+      return out;
+    })().catch(() => null);
+    folderCache.set(s.id, job);
+    return job;
+  }
+  function installHtml(s, cmd, files) {
     const md = skillMdUrl(s);
-    const extra = (s.files || 1) > 1; // SKILL.md 말고 다른 파일(스크립트·참고자료)이 있는지
+    // 라이선스·README·숨김 파일은 스킬 동작과 무관하니 제외하고 센다
+    const others = files ? files.filter((f) => f.path !== "SKILL.md" && !/(^|\/)(license|licence|readme|\.)[^/]*$/i.test(f.path)) : null;
     const ask = `이 스킬을 내 계정에 스킬로 추가해 줘: ${md}`;
-    const tab = state.installTab || "chat";
+    const tab = state.installTab || "code";
     const pane = {
-      chat: `<p>claude.ai 채팅창에 아래 문장을 붙여 넣으면, Claude가 스킬 저장 카드를 보여줘요. <b>저장</b>을 누르면 끝.</p>
-        <div class="i-copy"><span class="i-ask">${esc(ask)}</span><button data-copy="${esc(ask)}" class="primary sm">복사</button></div>
-        ${extra ? `<p class="i-warn">⚠️ 이 스킬은 SKILL.md 외에 파일이 ${s.files - 1}개 더 있어요(스크립트·참고자료). 채팅으로는 SKILL.md만 저장되니, 제대로 쓰려면 <b>③ 파일로 올리기</b>를 추천해요.</p>` : `<p class="i-ok">✓ 이 스킬은 SKILL.md 한 파일이라 이 방법으로 충분해요.</p>`}`,
       code: `<p>Claude Code · Codex · Cursor 같은 코딩 도구를 쓴다면 터미널에 붙여 넣으세요.</p>
         <div class="i-copy"><code>${esc(cmd)}</code><button data-copy="${esc(cmd)}" class="primary sm">복사</button></div>
         <p class="hint">설치 후에는 평소처럼 요청하면, 상황에 맞을 때 스킬이 자동으로 쓰여요.</p>`,
+      chat: others === null && files === undefined ? `<p class="hint">스킬 폴더를 확인하는 중…</p>`
+        : others && others.length ? `<p class="i-warn">⚠️ 이 스킬은 SKILL.md 말고도 파일이 ${others.length}개 더 있어요 (${esc(others.slice(0, 3).map((f) => f.path).join(", "))}${others.length > 3 ? " 등" : ""}).
+            채팅으로 추가하면 SKILL.md만 저장돼서 이 파일들을 못 써요. <b>③ 파일 올리기</b>로 설치해 주세요.</p>`
+        : `<p>claude.ai 채팅창에 아래 문장을 붙여 넣으면, Claude가 스킬 저장 카드를 보여줘요. <b>저장</b>을 누르면 끝.</p>
+          <div class="i-copy"><span class="i-ask">${esc(ask)}</span><button data-copy="${esc(ask)}" class="primary sm">복사</button></div>
+          ${others === null ? `<p class="hint">(폴더 내용을 확인하지 못했어요. 스크립트 등이 딸린 스킬이면 ③ 파일 올리기를 쓰세요.)</p>` : ""}`,
       zip: `<p>스킬 폴더를 ZIP으로 받아서 Claude 앱에 올리는 방법이에요. 파일이 여러 개인 스킬도 그대로 들어가요.</p>
         <ol class="i-steps"><li><button class="primary sm" data-zip="${esc(s.id)}">⬇ ${esc(s.name)}.zip 받기</button></li>
           <li>claude.ai → <b>설정 → 기능</b> → Skills에서 <b>스킬 업로드</b></li>
           <li>받은 ZIP 파일 선택 → 켜기</li></ol>`,
     }[tab];
+    const g = ghParts(s);
     return `<section class="d-inst">
-      <h4>설치하기</h4>
-      <div class="i-tabs" role="tablist">
-        <button data-itab="chat" class="${tab === "chat" ? "on" : ""}">① 채팅으로 추가<small>웹·앱 Claude</small></button>
-        <button data-itab="code" class="${tab === "code" ? "on" : ""}">② 명령어로 설치<small>Claude Code 등</small></button>
-        <button data-itab="zip" class="${tab === "zip" ? "on" : ""}">③ 파일로 올리기<small>ZIP 다운로드</small></button>
-      </div>
+      <div class="i-head"><h4>설치</h4>
+        <div class="i-tabs" role="tablist">
+          <button data-itab="code" class="${tab === "code" ? "on" : ""}" title="Claude Code·Codex·Cursor 등">① 명령어</button>
+          <button data-itab="chat" class="${tab === "chat" ? "on" : ""}" title="웹·앱 Claude">② 채팅으로 추가</button>
+          <button data-itab="zip" class="${tab === "zip" ? "on" : ""}" title="ZIP 다운로드 후 업로드">③ 파일 올리기</button>
+        </div></div>
       <div class="i-pane">${pane}</div>
-      <details class="i-more"><summary>GitHub를 쓴다면: 저장소째 연결하기</summary>
-        <p>Claude Code에서 <code>/plugin marketplace add ${esc((s.url || "").split("/tree/")[0].replace("https://github.com/", ""))}</code> 로 이 저장소를 통째로 연결하면, 원본이 업데이트될 때 같이 받아요. (저장소가 플러그인 형식일 때만)</p>
-      </details>
+      ${g ? `<details class="i-more"><summary>GitHub를 쓴다면: 저장소째 연결하기</summary>
+        <p>Claude Code에서 <code>/plugin marketplace add ${esc(g.owner + "/" + g.repo)}</code> 로 저장소를 통째로 연결하면, 원본이 업데이트될 때 같이 받아요. (저장소가 플러그인 형식일 때만)</p>
+      </details>` : ""}
     </section>`;
+  }
+  // ZIP 만들기: 파일을 raw 주소에서 받아 브라우저에서 묶는다 (fflate)
+  async function downloadZip(id, btn) {
+    const s = state.byId.get(id); if (!s) return;
+    const old = btn.textContent; btn.disabled = true; btn.textContent = "파일 모으는 중…";
+    try {
+      const files = await listSkillFiles(s);
+      if (!files || !files.length) throw new Error("list");
+      const { zipSync } = await import(new URL("vendor/fflate.js", document.baseURI).href);
+      const entries = {};
+      await Promise.all(files.map(async (f) => {
+        const r = await fetch(f.url); if (!r.ok) throw new Error("file");
+        entries[`${s.name}/${f.path}`] = new Uint8Array(await r.arrayBuffer());
+      }));
+      const blob = new Blob([zipSync(entries)], { type: "application/zip" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob); a.download = `${s.name}.zip`; a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+      toast(`${s.name}.zip 받음 (파일 ${files.length}개)`);
+    } catch (e) {
+      console.warn(e);
+      toast("ZIP을 만들지 못했어요. GitHub 원본에서 직접 받아 주세요.");
+    } finally { btn.disabled = false; btn.textContent = old; }
   }
   async function openDetail(id) {
     const s = state.byId.get(id); if (!s) return;
@@ -735,7 +796,7 @@
           : d === null ? `<p class="hint">불러오는 중…</p>`
           : `<p class="hint">이 스킬의 한글 상세 설명은 아직 준비 중이에요. 아래 원문 설명을 참고하세요.</p>`}
         <details class="d-en"${d ? "" : " open"}><summary>원문 설명 (영어)</summary><p>${esc(s.description)}</p></details>
-        ${installHtml(s, cmd)}
+        ${installHtml(s, cmd, files)}
         <div class="dlg-actions">
           <a class="ghost btnlike" href="${esc(s.url)}" target="_blank" rel="noopener">GitHub 원본</a>
           ${s.skillsh_url ? `<a class="ghost btnlike" href="${esc(s.skillsh_url)}" target="_blank" rel="noopener">skills.sh</a>` : ""}
@@ -744,10 +805,14 @@
           <button data-close="1" class="ghost">닫기</button>
         </div>`;
     };
-    render(null);
+    let files, det = null;
+    render(det);
     if (!dlg.open) dlg.showModal();
+    const fjob = listSkillFiles(s).then((f) => { files = f; if (dlg.dataset.id === id) render(det); });
     const all = await loadDetail(s.source);
-    render(all[s.id] || undefined);
+    det = all[s.id] || undefined;
+    if (dlg.dataset.id === id) render(det);
+    await fjob;
   }
 
   // ---------- 이번 주 ----------
@@ -879,6 +944,8 @@
       }
       if ((t.dataset.add || t.dataset.edit) && $("#detail-dlg").open) $("#detail-dlg").close();
       if (t.dataset.openBtn) { openDetail(t.dataset.openBtn); return; }
+      if (t.dataset.zip) { downloadZip(t.dataset.zip, t); return; }
+      if (t.dataset.stackcmds) { copyStackCmds(); return; }
       if (t.dataset.itab) { state.installTab = t.dataset.itab; const id = $("#detail-dlg").dataset.id; if (id) openDetail(id); return; }
       if (t.dataset.goto) { showTab(t.dataset.goto); }
       else if (t.dataset.copy) { navigator.clipboard?.writeText(t.dataset.copy).then(() => toast("프롬프트 복사됨")); }
