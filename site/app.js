@@ -680,9 +680,42 @@
     const src = state.catalog.sources.find((x) => x.id === s.source);
     return src ? `npx skills add https://github.com/${src.repo} --skill ${s.name}` : "";
   }
+  // 설치 방법 3가지: ① Claude Code 등(명령어) ② 웹 Claude 채팅(부탁 문장) ③ 직접 다운로드(ZIP 업로드)
+  function skillMdUrl(s) { return s.url ? s.url.replace("/tree/", "/blob/") + "/SKILL.md" : ""; }
+  function installHtml(s, cmd) {
+    const md = skillMdUrl(s);
+    const extra = (s.files || 1) > 1; // SKILL.md 말고 다른 파일(스크립트·참고자료)이 있는지
+    const ask = `이 스킬을 내 계정에 스킬로 추가해 줘: ${md}`;
+    const tab = state.installTab || "chat";
+    const pane = {
+      chat: `<p>claude.ai 채팅창에 아래 문장을 붙여 넣으면, Claude가 스킬 저장 카드를 보여줘요. <b>저장</b>을 누르면 끝.</p>
+        <div class="i-copy"><span class="i-ask">${esc(ask)}</span><button data-copy="${esc(ask)}" class="primary sm">복사</button></div>
+        ${extra ? `<p class="i-warn">⚠️ 이 스킬은 SKILL.md 외에 파일이 ${s.files - 1}개 더 있어요(스크립트·참고자료). 채팅으로는 SKILL.md만 저장되니, 제대로 쓰려면 <b>③ 파일로 올리기</b>를 추천해요.</p>` : `<p class="i-ok">✓ 이 스킬은 SKILL.md 한 파일이라 이 방법으로 충분해요.</p>`}`,
+      code: `<p>Claude Code · Codex · Cursor 같은 코딩 도구를 쓴다면 터미널에 붙여 넣으세요.</p>
+        <div class="i-copy"><code>${esc(cmd)}</code><button data-copy="${esc(cmd)}" class="primary sm">복사</button></div>
+        <p class="hint">설치 후에는 평소처럼 요청하면, 상황에 맞을 때 스킬이 자동으로 쓰여요.</p>`,
+      zip: `<p>스킬 폴더를 ZIP으로 받아서 Claude 앱에 올리는 방법이에요. 파일이 여러 개인 스킬도 그대로 들어가요.</p>
+        <ol class="i-steps"><li><button class="primary sm" data-zip="${esc(s.id)}">⬇ ${esc(s.name)}.zip 받기</button></li>
+          <li>claude.ai → <b>설정 → 기능</b> → Skills에서 <b>스킬 업로드</b></li>
+          <li>받은 ZIP 파일 선택 → 켜기</li></ol>`,
+    }[tab];
+    return `<section class="d-inst">
+      <h4>설치하기</h4>
+      <div class="i-tabs" role="tablist">
+        <button data-itab="chat" class="${tab === "chat" ? "on" : ""}">① 채팅으로 추가<small>웹·앱 Claude</small></button>
+        <button data-itab="code" class="${tab === "code" ? "on" : ""}">② 명령어로 설치<small>Claude Code 등</small></button>
+        <button data-itab="zip" class="${tab === "zip" ? "on" : ""}">③ 파일로 올리기<small>ZIP 다운로드</small></button>
+      </div>
+      <div class="i-pane">${pane}</div>
+      <details class="i-more"><summary>GitHub를 쓴다면: 저장소째 연결하기</summary>
+        <p>Claude Code에서 <code>/plugin marketplace add ${esc((s.url || "").split("/tree/")[0].replace("https://github.com/", ""))}</code> 로 이 저장소를 통째로 연결하면, 원본이 업데이트될 때 같이 받아요. (저장소가 플러그인 형식일 때만)</p>
+      </details>
+    </section>`;
+  }
   async function openDetail(id) {
     const s = state.byId.get(id); if (!s) return;
     const dlg = $("#detail-dlg"), box = $("#detail-body");
+    dlg.dataset.id = id;
     const c = catInfo(s.cat);
     const mine = stackIds().get(s.id);
     const cmd = installCmd(s);
@@ -702,8 +735,7 @@
           : d === null ? `<p class="hint">불러오는 중…</p>`
           : `<p class="hint">이 스킬의 한글 상세 설명은 아직 준비 중이에요. 아래 원문 설명을 참고하세요.</p>`}
         <details class="d-en"${d ? "" : " open"}><summary>원문 설명 (영어)</summary><p>${esc(s.description)}</p></details>
-        ${cmd ? `<div class="d-install"><span>설치</span><code>${esc(cmd)}</code><button data-copy="${esc(cmd)}" class="ghost sm">복사</button></div>
-          <p class="hint">Claude Code · Codex · Cursor 등에서 쓸 수 있어요. 설치 후 에이전트에게 평소처럼 요청하면 상황에 맞을 때 스킬이 자동으로 쓰입니다.</p>` : ""}
+        ${installHtml(s, cmd)}
         <div class="dlg-actions">
           <a class="ghost btnlike" href="${esc(s.url)}" target="_blank" rel="noopener">GitHub 원본</a>
           ${s.skillsh_url ? `<a class="ghost btnlike" href="${esc(s.skillsh_url)}" target="_blank" rel="noopener">skills.sh</a>` : ""}
@@ -847,6 +879,7 @@
       }
       if ((t.dataset.add || t.dataset.edit) && $("#detail-dlg").open) $("#detail-dlg").close();
       if (t.dataset.openBtn) { openDetail(t.dataset.openBtn); return; }
+      if (t.dataset.itab) { state.installTab = t.dataset.itab; const id = $("#detail-dlg").dataset.id; if (id) openDetail(id); return; }
       if (t.dataset.goto) { showTab(t.dataset.goto); }
       else if (t.dataset.copy) { navigator.clipboard?.writeText(t.dataset.copy).then(() => toast("프롬프트 복사됨")); }
       else if (t.dataset.edit) openEdit(t.dataset.edit);
