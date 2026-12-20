@@ -92,6 +92,9 @@ def parse_skill_md(text: str) -> dict:
     return {"name": str(meta.get("name") or "").strip(), "description": desc}
 
 
+NOT_SKILL_DIRS = {"test", "tests", "__tests__", "fixtures", "__fixtures__", "testdata"}
+
+
 def scan(src_dir: Path, excludes: list[str]) -> list[dict]:
     skills = []
     for p in sorted(src_dir.rglob("SKILL.md")):
@@ -100,8 +103,14 @@ def scan(src_dir: Path, excludes: list[str]) -> list[dict]:
             continue
         if any(fnmatch.fnmatch(rel, pat) for pat in excludes):
             continue
+        # 테스트용·예제 고정 데이터(fixtures)는 실제 스킬이 아니므로 제외
+        if NOT_SKILL_DIRS & set(rel.split("/")[:-1]):
+            continue
         text = p.read_text(encoding="utf-8", errors="replace")
         meta = parse_skill_md(text)
+        # 설명(description)은 스킬 규격의 필수 항목. 없으면 에이전트가 쓸 수 없는 스킬이라 제외
+        if not meta["description"].strip():
+            continue
         folder = p.parent.relative_to(src_dir).as_posix()
         name = meta["name"] or p.parent.name
         skills.append({

@@ -50,6 +50,10 @@ site/                      정적 프론트엔드 (빌드 도구 없음)
 - 한글 한 줄 요약과 상세 설명(어떤 스킬 · 언제 · 어떻게 · 예시 요청)은 `data/enrich/ko.json` 에 캐시되고, 상세 설명은 `data/detail/<소스>.json` 으로 나뉘어 카드를 누를 때만 불러옵니다. 저장소 Secret 에 `ANTHROPIC_API_KEY` 를 넣으면 주간 수집 때 Claude 가 새 스킬·바뀐 스킬의 설명을 자동으로 채웁니다 (없으면 영어 원문 표시). 처음 한 번에 전부 채우려면 Actions → weekly-crawl → Run workflow → `enrich`. 모델은 저장소 Variable `SKILL_BOARD_MODEL` 로 바꿀 수 있어요 (기본 `claude-opus-5-5`).
 - 검색은 이름 · 한글 요약 · 영어 설명을 함께 보고, 한글 ↔ 영어 동의어(예: 다이어그램 → diagram, mermaid, draw.io, excalidraw)를 자동으로 넓혀 찾습니다. 동의어 목록은 `site/app.js` 의 `SYN_GROUPS`.
 
+## 검색
+
+키워드(동의어·목적) 검색과 의미 검색(다국어 임베딩, 브라우저에서 실행, API 키 없음)을 합쳐 순위를 매깁니다. 구조와 다음 단계는 [docs/search-and-roadmap.md](docs/search-and-roadmap.md) 참고.
+
 ## 설치 수 (인기순)
 
 [skills.sh](https://skills.sh) 의 공개 저장소 페이지에 표시된 스킬별 설치 수를 매주 가져와 `catalog.json` 에 붙입니다 (`scripts/installs.py`). 카탈로그 기본 정렬이 인기순이고, 지난 수집 대비 증가량으로 다이제스트에 "🔥 설치 급상승" 섹션이 생깁니다. 값은 화면 표기(1.3M 등)라 반올림돼 있습니다.

@@ -289,14 +289,22 @@
     if (s.ko) q += 0.3;
     return (s._q = q);
   }
-  // 같은 이름의 스킬이 여러 저장소에 있으면 점수가 가장 높은 것 하나만
+  // 같은 스킬이 여러 저장소에 복사돼 있으면 점수가 가장 높은 것 하나만 보여준다.
+  // 같은 스킬로 보는 기준: ① 이름이 같음 (하이픈·대소문자 차이 무시: huggingface-papers = hugging-face-papers)
+  //                       ② 이름은 달라도 설명이 똑같음 (vercel-deploy = deploy-to-vercel)
+  const nameKey = (s) => s.name.toLowerCase().replace(/[^a-z0-9가-힣]/g, "");
+  const descKey = (s) => {
+    const d = (s.description || "").toLowerCase().replace(/[^a-z0-9가-힣]+/g, " ").trim();
+    return d.length >= 40 ? d.slice(0, 200) : null; // 너무 짧은 설명은 우연히 같을 수 있어 기준에서 뺀다
+  };
   function dedupe(list) {
-    const best = new Map();
-    for (const s of list) {
-      const k = s.name.toLowerCase(), b = best.get(k);
-      if (!b || quality(s) > quality(b)) best.set(k, s);
+    const seenN = new Set(), seenD = new Set(), keep = new Set();
+    for (const s of [...list].sort((a, b) => quality(b) - quality(a))) {
+      const n = nameKey(s), d = descKey(s);
+      if (seenN.has(n) || (d && seenD.has(d))) continue;
+      seenN.add(n); if (d) seenD.add(d); keep.add(s);
     }
-    return list.filter((s) => best.get(s.name.toLowerCase()) === s);
+    return list.filter((s) => keep.has(s));
   }
 
   // 검색 동의어: 한글 ↔ 영어, 도구 이름. 단어 하나가 이 중 무엇이든 맞으면 일치로 본다.
