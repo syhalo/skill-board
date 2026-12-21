@@ -43,5 +43,50 @@
     "index": "full",
     "auto": true,
     "added": "2026-12-17"
+  },
+  {
+    "id": "google-agents-cli",
+    "repo": "google/agents-cli",
+    "kind": "community",
+    "label": "google/agents-cli",
+    "index": "full",
+    "auto": true,
+    "added": "2026-12-21"
+  },
+  {
+    "id": "affaan-m-ecc",
+    "repo": "affaan-m/ECC",
+    "kind": "community",
+    "label": "affaan-m/ECC",
+    "index": "full",
+    "auto": true,
+    "added": "2026-12-21"
+  },
+  {
+    "id": "vercel-labs-agent-browser",
+    "repo": "vercel-labs/agent-browser",
+    "kind": "official",
+    "label": "vercel-labs/agent-browser",
+    "index": "full",
+    "auto": true,
+    "added": "2026-12-21"
+  },
+  {
+    "id": "gamedev-skills-awesome-gamedev-agent-ski",
+    "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+    "kind": "community",
+    "label": "gamedev-skills/awesome-gamedev-agent-skills",
+    "index": "full",
+    "auto": true,
+    "added": "2026-12-21"
+  },
+  {
+    "id": "higgsfield-ai-skills",
+    "repo": "higgsfield-ai/skills",
+    "kind": "community",
+    "label": "higgsfield-ai/skills",
+    "index": "full",
+    "auto": true,
+    "added": "2026-12-21"
   }
 ]

@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-17",
+  "date": "2026-12-21",
   "sources": [
     {
       "source": "anthropic",
@@ -8,8 +8,8 @@
       "index": "full",
       "baseline": false,
       "skill_count": 19,
-      "stars": 208775,
-      "stars_delta": null,
+      "stars": 210297,
+      "stars_delta": 1502,
       "added": [],
       "updated": [],
       "removed": []
@@ -21,8 +21,8 @@
       "index": "full",
       "baseline": false,
       "skill_count": 43,
-      "stars": 30382,
-      "stars_delta": null,
+      "stars": 30581,
+      "stars_delta": 196,
       "added": [],
       "updated": [],
       "removed": []
@@ -33,12 +33,206 @@
       "kind": "official",
       "index": "full",
       "baseline": false,
-      "skill_count": 241,
-      "stars": 26185,
-      "stars_delta": null,
-      "added": [],
-      "updated": [],
-      "removed": []
+      "skill_count": 243,
+      "stars": 26349,
+      "stars_delta": 163,
+      "added": [
+        {
+          "id": "google/google-ads-ios-app-promotion-developer",
+          "name": "google-ads-ios-app-promotion-developer",
+          "source": "google",
+          "description": "Routes and executes native iOS deep linking, URL routing, and Google Analytics for Firebase (GA4F) conversion tracking tasks in Swift and Objective-C. Use when implementing iOS Universal Links or custom URL schemes, validating or generating Apple App Site Association (AASA) files, configuring Assoc…",
+          "url": "https://github.com/google/skills/tree/main/skills/ads/google-ads-ios-app-promotion-developer",
+          "first_seen": "2026-12-21",
+          "last_changed": "2026-12-21"
+        },
+        {
+          "id": "google/artifact-registry-troubleshooting",
+          "name": "artifact-registry-troubleshooting",
+          "source": "google",
+          "description": "Diagnoses push, pull, authentication, permission, remote/virtual repository, and cleanup policy failures on Google Cloud Artifact Registry. Use when Docker or package manager calls (`docker`, `helm`, `pip`, `npm`, `mvn`, `apt`, `yum`) return 401, 403 (`Unauthenticated request` or `Permission denied…",
+          "url": "https://github.com/google/skills/tree/main/skills/cloud/artifact-registry-troubleshooting",
+          "first_seen": "2026-12-21",
+          "last_changed": "2026-12-21"
+        },
+        {
+          "id": "google/assuredworkloads-violation-assessor",
+          "name": "assuredworkloads-violation-assessor",
+          "source": "google",
+          "description": "Read-only triage of Google Cloud Assured Workloads and Data Boundary compliance violations. Summarizes organization or workload violations across both monitoring views, narrows results with structured filters, and explains individual violations with their related findings. Use when asked to list, s…",
+          "url": "https://github.com/google/skills/tree/main/skills/cloud/assuredworkloads-violation-assessor",
+          "first_seen": "2026-12-21",
+          "last_changed": "2026-12-21"
+        }
+      ],
+      "updated": [
+        {
+          "id": "google/finding-google-skills",
+          "name": "finding-google-skills",
+          "source": "google",
+          "description": "Google platform decision and setup guidance, loaded on demand from Google's skill catalog. Use when a developer is choosing or setting up part of their stack, such as where to run a service, a database, storage, messaging, authentication, analytics, ads, or AI model serving, and a Google product is…",
+          "url": "https://github.com/google/skills/tree/main/plugins/cloud/google-cloud-developer/skills/finding-google-skills",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        },
+        {
+          "id": "google/google-ads-api-account-diagnostics",
+          "name": "google-ads-api-account-diagnostics",
+          "source": "google",
+          "description": "Diagnoses Google Ads account performance issues via the public Google Ads API (GAQL) and the Google Ads MCP Server, including conversion loss (value or volume), low lead flow/volume, and lost impression share (opportunities) due to ad rank, bids, or budgets. Use when troubleshooting sudden performa…",
+          "url": "https://github.com/google/skills/tree/main/skills/ads/google-ads-api-account-diagnostics",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": true
+        },
+        {
+          "id": "google/api-gateway-mcp-server",
+          "name": "api-gateway-mcp-server",
+          "source": "google",
+          "description": "Configures Google Cloud API Gateway to act as a remote Model Context Protocol (MCP) server (Public Preview) that exposes REST APIs as agent tools over HTTP (POST /mcp). Use when exposing an API Gateway API as MCP tools, migrating OpenAPI 2.0 specs to OpenAPI 3.x for MCP, annotating specs with x-goo…",
+          "url": "https://github.com/google/skills/tree/main/skills/cloud/api-gateway-mcp-server",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        },
+        {
+          "id": "google/api-gateway-openapi-spec-authoring",
+          "name": "api-gateway-openapi-spec-authoring",
+          "source": "google",
+          "description": "Writes, migrates, and fixes OpenAPI specs for Google Cloud API Gateway. Use when converting an OpenAPI 2.0 (Swagger) spec to OpenAPI 3.x, writing a new OpenAPI 3.x spec, or fixing a failed \"gcloud api-gateway api-configs create\", such as \"extension is only supported in OpenAPI 2.x\". Also use when q…",
+          "url": "https://github.com/google/skills/tree/main/skills/cloud/api-gateway-openapi-spec-authoring",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        },
+        {
+          "id": "google/api-gateway-troubleshooting",
+          "name": "api-gateway-troubleshooting",
+          "source": "google",
+          "description": "Diagnoses failing requests and deployment errors on Google Cloud API Gateway. Use when calls through a gateway return 4xx or 5xx errors, including 429 and other quota errors, time out, or fail a CORS preflight; when `api-configs create` fails with a service account, concurrency, or limit error, or …",
+          "url": "https://github.com/google/skills/tree/main/skills/cloud/api-gateway-troubleshooting",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        },
+        {
+          "id": "google/bigquery-migration-data-exporter",
+          "name": "bigquery-migration-data-exporter",
+          "source": "google",
+          "description": "Generates type-safe, schema-aligned database data export SQL files (.sql) for Snowflake, Databricks, Teradata, Oracle, PostgreSQL, and Amazon Redshift directly from BigQuery Migration Service translation_output/metadata configs, exporting into target file formats (such as Parquet). Use when generat…",
+          "url": "https://github.com/google/skills/tree/main/skills/cloud/bigquery-migration-data-exporter",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        },
+        {
+          "id": "google/bigquery-migration-sql-translator",
+          "name": "bigquery-migration-sql-translator",
+          "source": "google",
+          "description": "Translates SQL queries, DDL schemas, and stored procedures from legacy database dialects (Teradata, Oracle, Redshift, Snowflake, SparkSQL, HiveQL) to BigQuery GoogleSQL using the BigQuery Migration Service MCP server. Use when translating legacy SQL queries, migrating schemas or metadata zip archiv…",
+          "url": "https://github.com/google/skills/tree/main/skills/cloud/bigquery-migration-sql-translator",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": true
+        },
+        {
+          "id": "google/bigquery-migration-validator",
+          "name": "bigquery-migration-validator",
+          "source": "google",
+          "description": "Validates that tables migrated to BigQuery match their source (Teradata, Snowflake, Oracle, Redshift, Databricks, PostgreSQL, SQL Server, MySQL, MariaDB, Hive, Impala, Vertica) with the BigQuery Migration Service validation tool: schema and data type comparison, column aggregate comparison, and row…",
+          "url": "https://github.com/google/skills/tree/main/skills/cloud/bigquery-migration-validator",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": true
+        },
+        {
+          "id": "google/cloud-armor-crs-rule-upgrader",
+          "name": "cloud-armor-crs-rule-upgrader",
+          "source": "google",
+          "description": "Upgrades Google Cloud Armor security policies from OWASP CRS 3.0 and 3.3 to OWASP CRS 4.22. Preserves signature opt-in and opt-out lists, translates evaluatePreconfiguredExpr to native evaluatePreconfiguredWaf dictionary parameters, remaps signature IDs to v042200, drops retired signature IDs, and …",
+          "url": "https://github.com/google/skills/tree/main/skills/cloud/cloud-armor-crs-rule-upgrader",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        },
+        {
+          "id": "google/cloud-monitoring-alert-configuration",
+          "name": "cloud-monitoring-alert-configuration",
+          "source": "google",
+          "description": "Configures Cloud Monitoring alerting policies using Terraform and PromQL across Cloud Run, Google Kubernetes Engine (GKE), Compute Engine, AI Hypercomputer reservations, Vertex AI Agent Engine, and generic Google Cloud resources. Use when creating, reviewing, migrating, or deduplicating Terraform a…",
+          "url": "https://github.com/google/skills/tree/main/skills/cloud/cloud-monitoring-alert-configuration",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        },
+        {
+          "id": "google/cloud-run-alert-configuration",
+          "name": "cloud-run-alert-configuration",
+          "source": "google",
+          "description": "Configures best-practice, high-signal alerting policies for Cloud Run resources on Google Cloud (services, jobs, and worker pools) based on seasoned SRE practices. Use when analyzing, recommending, writing, or deploying Terraform PromQL alerting policies to monitor Cloud Run error rates (4xx/5xx), …",
+          "url": "https://github.com/google/skills/tree/main/skills/cloud/cloud-run-alert-configuration",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        },
+        {
+          "id": "google/cloud-trace-querying",
+          "name": "cloud-trace-querying",
+          "source": "google",
+          "description": "Query Cloud Trace spans, filter by latency thresholds or error status, correlate distributed traces with Cloud Logging, and diagnose latency bottlenecks across Google Cloud services. Use when investigating slow requests, analyzing trace hierarchies, or resolving latency regressions. Do NOT use for …",
+          "url": "https://github.com/google/skills/tree/main/skills/cloud/cloud-trace-querying",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        },
+        {
+          "id": "google/datalineage-bigquery-asset-impact-analysis",
+          "name": "datalineage-bigquery-asset-impact-analysis",
+          "source": "google",
+          "description": "Analyzes the downstream impact (blast radius) using data lineage on Google Cloud when a BigQuery table or view is broken, stale, or modified. Identifies all downstream tables, dashboards, and processes that will be affected. Use when: - Performing a blast radius or impact analysis for a BigQuery ta…",
+          "url": "https://github.com/google/skills/tree/main/skills/cloud/datalineage-bigquery-asset-impact-analysis",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        },
+        {
+          "id": "google/google-cloud-networking-observability",
+          "name": "google-cloud-networking-observability",
+          "source": "google",
+          "description": "Investigates Google Cloud networking issues using Google Cloud logs, metrics, and control-plane diagnostics. Use when troubleshooting Cloud Load Balancing, Cloud CDN (caching, Signed URLs, backend buckets), Certificate Manager and SSL certificates, Cloud DNS (zones, policies, routing, DNSSEC, query…",
+          "url": "https://github.com/google/skills/tree/main/skills/cloud/google-cloud-networking-observability",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        },
+        {
+          "id": "google/iam-helper-for-code-aware-access",
+          "name": "iam-helper-for-code-aware-access",
+          "source": "google",
+          "description": "Scans a user's Python code, including ADK agents, for the Google Cloud API calls it makes and derives the IAM permissions needed to run it. Can return a list of permissions, a list of roles, a partial allow policy, or Terraform IAM bindings. Use when the user asks what permissions, roles, or allow …",
+          "url": "https://github.com/google/skills/tree/main/skills/cloud/iam-helper-for-code-aware-access",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        },
+        {
+          "id": "google/secops-logging-best-practices",
+          "name": "secops-logging-best-practices",
+          "source": "google",
+          "description": "Configures and audits practitioner event logging and priority SIEM ingestion baselines for Google SecOps (DoD/NSA/CISA Priority Logs, NSA DoW OT Zero Trust CSI_HARDENING_OT_WITH_ZT, Joint CSI 2024, CSA 250204 Network Appliances, ASD/ACSC WELF, DISA CC/CSP SRG V1R7 IL4/IL5/IL6, CISA BOD 25-01 and SC…",
+          "url": "https://github.com/google/skills/tree/main/skills/cloud/secops-logging-best-practices",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        }
+      ],
+      "removed": [
+        {
+          "id": "google/ios-app-growth-developer",
+          "name": "ios-app-growth-developer"
+        }
+      ]
     },
     {
       "source": "gemini",
@@ -46,11 +240,42 @@
       "kind": "official",
       "index": "full",
       "baseline": false,
-      "skill_count": 5,
-      "stars": 5541,
-      "stars_delta": null,
-      "added": [],
-      "updated": [],
+      "skill_count": 6,
+      "stars": 7477,
+      "stars_delta": 1926,
+      "added": [
+        {
+          "id": "gemini/gemini-embeddings-rag",
+          "name": "gemini-embeddings-rag",
+          "source": "gemini",
+          "description": "Use this skill when building retrieval-augmented generation (RAG) with the Gemini API: generating and searching embeddings, choosing a vector database, or using the managed File Search tool. Covers gemini-embedding-2, gemini-embedding-001, chunking, similarity search, File Search stores, metadata f…",
+          "url": "https://github.com/google-gemini/gemini-skills/tree/main/skills/gemini-embeddings-rag",
+          "first_seen": "2026-12-21",
+          "last_changed": "2026-12-21"
+        }
+      ],
+      "updated": [
+        {
+          "id": "gemini/gemini-api-cli",
+          "name": "gemini-api-cli",
+          "source": "gemini",
+          "description": "Call the Gemini API from the shell with gemini-api. Use for media generation (images, TTS, music, video), file and YouTube analysis, audio/video transcription, Deep Research, and sandboxed agents.",
+          "url": "https://github.com/google-gemini/gemini-skills/tree/main/skills/gemini-api-cli",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        },
+        {
+          "id": "gemini/gemini-api-dev",
+          "name": "gemini-api-dev",
+          "source": "gemini",
+          "description": "Use this skill when writing code that calls the Gemini API for text generation, multi-turn chat, multimodal understanding, image generation, video generation, music generation and editing, audio transcription (speech-to-text), speech generation (TTS), voice design, voice replication, streaming resp…",
+          "url": "https://github.com/google-gemini/gemini-skills/tree/main/skills/gemini-api-dev",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        }
+      ],
       "removed": []
     },
     {
@@ -60,8 +285,8 @@
       "index": "full",
       "baseline": false,
       "skill_count": 32,
-      "stars": 81777,
-      "stars_delta": null,
+      "stars": 81982,
+      "stars_delta": 204,
       "added": [],
       "updated": [],
       "removed": []
@@ -70,10 +295,2353 @@
       "source": "sickn33",
       "repo": "sickn33/agentic-awesome-skills",
       "kind": "community",
-      "index": "summary",
+      "index": "full",
       "baseline": false,
-      "skill_count": 3829,
-      "stars": 51623,
+      "skill_count": 3884,
+      "stars": 52916,
+      "stars_delta": 1290,
+      "added": [
+        {
+          "id": "sickn33/agent-skill-guard",
+          "name": "agent-skill-guard",
+          "source": "sickn33",
+          "description": "Deterministic pre-install security audit for SKILL.md, CLAUDE.md, .cursorrules, and mcp.json: catches hidden Unicode smuggling, exfiltration, and wallet poisoning.",
+          "url": "https://github.com/sickn33/agentic-awesome-skills/tree/main/plugins/agentic-awesome-skills/skills/agent-skill-guard",
+          "first_seen": "2026-12-21",
+          "last_changed": "2026-12-21"
+        },
+        {
+          "id": "sickn33/aglit",
+          "name": "aglit",
+          "source": "sickn33",
+          "description": "Set up remote control of Mac and Windows computers with the Aglit CLI, then control one or many of them from a web Console or phone app.",
+          "url": "https://github.com/sickn33/agentic-awesome-skills/tree/main/plugins/agentic-awesome-skills/skills/aglit",
+          "first_seen": "2026-12-21",
+          "last_changed": "2026-12-21"
+        },
+        {
+          "id": "sickn33/ai-search-visibility-check",
+          "name": "ai-search-visibility-check",
+          "source": "sickn33",
+          "description": "Free MIT GEO audit & AI search visibility checker for ChatGPT & Google AI Overviews. Tracks brand mentions, #1 picks & citations with no API key, audits sites/GitHub repos, and verifies fixes.",
+          "url": "https://github.com/sickn33/agentic-awesome-skills/tree/main/plugins/agentic-awesome-skills/skills/ai-search-visibility-check",
+          "first_seen": "2026-12-21",
+          "last_changed": "2026-12-21"
+        },
+        {
+          "id": "sickn33/aiboom-ai-studio",
+          "name": "aiboom-ai-studio",
+          "source": "sickn33",
+          "description": "Generate AI videos, 2K/4K images, 4K upscales, and stereo music via the aiboom.ai remote MCP server with live catalog discovery and upfront credit quotes.",
+          "url": "https://github.com/sickn33/agentic-awesome-skills/tree/main/plugins/agentic-awesome-skills/skills/aiboom-ai-studio",
+          "first_seen": "2026-12-21",
+          "last_changed": "2026-12-21"
+        },
+        {
+          "id": "sickn33/au-privacy-adm-compliance",
+          "name": "au-privacy-adm-compliance",
+          "source": "sickn33",
+          "description": "Audit Australian software, AI workflows, and privacy policies against Privacy Act APP 1.7-1.9 ADM, APP 8 cross-border, ATO ABN/GST, and call-recording rules.",
+          "url": "https://github.com/sickn33/agentic-awesome-skills/tree/main/plugins/agentic-awesome-skills/skills/au-privacy-adm-compliance",
+          "first_seen": "2026-12-21",
+          "last_changed": "2026-12-21"
+        },
+        {
+          "id": "sickn33/battle-training-compete",
+          "name": "battle-training-compete",
+          "source": "sickn33",
+          "description": "Enter a bot in the battle.training arena: write a JavaScript controller, test it locally, upload it via REST or MCP, and iterate from ladder results and replays.",
+          "url": "https://github.com/sickn33/agentic-awesome-skills/tree/main/plugins/agentic-awesome-skills/skills/battle-training-compete",
+          "first_seen": "2026-12-21",
+          "last_changed": "2026-12-21"
+        },
+        {
+          "id": "sickn33/blenderapi-cycles-render",
+          "name": "blenderapi-cycles-render",
+          "source": "sickn33",
+          "description": "Render a Blender .blend scene with Cycles on a remote GPU through the BlenderAPI MCP server, with a quote and hard spend cap approved before any charge.",
+          "url": "https://github.com/sickn33/agentic-awesome-skills/tree/main/plugins/agentic-awesome-skills/skills/blenderapi-cycles-render",
+          "first_seen": "2026-12-21",
+          "last_changed": "2026-12-21"
+        },
+        {
+          "id": "sickn33/bridge-asset-identity",
+          "name": "bridge-asset-identity",
+          "source": "sickn33",
+          "description": "Check an EVM token contract on each side of a proposed bridge. Use when two assets share a ticker or a destination address may have been copied from the source.",
+          "url": "https://github.com/sickn33/agentic-awesome-skills/tree/main/plugins/agentic-awesome-skills/skills/bridge-asset-identity",
+          "first_seen": "2026-12-21",
+          "last_changed": "2026-12-21"
+        },
+        {
+          "id": "sickn33/code-review-gate",
+          "name": "code-review-gate",
+          "source": "sickn33",
+          "description": "Run an evidence-based pull request review gate with a P0-P3 severity rubric, DB migration and flaky-test checks, and an APPROVE or REQUEST_CHANGES verdict.",
+          "url": "https://github.com/sickn33/agentic-awesome-skills/tree/main/plugins/agentic-awesome-skills/skills/code-review-gate",
+          "first_seen": "2026-12-21",
+          "last_changed": "2026-12-21"
+        },
+        {
+          "id": "sickn33/compose-migration-preflight",
+          "name": "compose-migration-preflight",
+          "source": "sickn33",
+          "description": "Compare two secret-stripped normalized Docker Compose JSON snapshots before moving a service, renaming a project, or splitting a stack.",
+          "url": "https://github.com/sickn33/agentic-awesome-skills/tree/main/plugins/agentic-awesome-skills/skills/compose-migration-preflight",
+          "first_seen": "2026-12-21",
+          "last_changed": "2026-12-21"
+        },
+        {
+          "id": "sickn33/computer-use-mini",
+          "name": "computer-use-mini",
+          "source": "sickn33",
+          "description": "Drive a real signed-in Chrome browser, background desktop GUI, persistent PTY shells, and local files via the computer-use-mini (mini-mcpd) Streamable HTTP MCP server.",
+          "url": "https://github.com/sickn33/agentic-awesome-skills/tree/main/plugins/agentic-awesome-skills/skills/computer-use-mini",
+          "first_seen": "2026-12-21",
+          "last_changed": "2026-12-21"
+        },
+        {
+          "id": "sickn33/diypets-creator",
+          "name": "diypets-creator",
+          "source": "sickn33",
+          "description": "Create, rig and animate SVG desktop mascots through the DIYPets MCP server; use when a user wants a custom desktop pet.",
+          "url": "https://github.com/sickn33/agentic-awesome-skills/tree/main/plugins/agentic-awesome-skills/skills/diypets-creator",
+          "first_seen": "2026-12-21",
+          "last_changed": "2026-12-21"
+        },
+        {
+          "id": "sickn33/dora-metrics",
+          "name": "dora-metrics",
+          "source": "sickn33",
+          "description": "Compute a repo's five DORA metrics from git history and real deploy records, rate them against DORA 2024 levels, and explain each change failure. Use for delivery metrics questions.",
+          "url": "https://github.com/sickn33/agentic-awesome-skills/tree/main/plugins/agentic-awesome-skills/skills/dora-metrics",
+          "first_seen": "2026-12-21",
+          "last_changed": "2026-12-21"
+        },
+        {
+          "id": "sickn33/editorial-academic-slides",
+          "name": "editorial-academic-slides",
+          "source": "sickn33",
+          "description": "Design editorial-style academic decks: gradient-scrim photo covers, serif/sans hierarchy, and 10 reusable layouts for papers, lab meetings, and course talks.",
+          "url": "https://github.com/sickn33/agentic-awesome-skills/tree/main/plugins/agentic-awesome-skills/skills/editorial-academic-slides",
+          "first_seen": "2026-12-21",
+          "last_changed": "2026-12-21"
+        },
+        {
+          "id": "sickn33/gemlatch-delegate",
+          "name": "gemlatch-delegate",
+          "source": "sickn33",
+          "description": "Delegate read-only repo recon, code review, or second opinions to Gemini Web via GemLatch to preserve scarce host quota.",
+          "url": "https://github.com/sickn33/agentic-awesome-skills/tree/main/plugins/agentic-awesome-skills/skills/gemlatch-delegate",
+          "first_seen": "2026-12-21",
+          "last_changed": "2026-12-21"
+        },
+        {
+          "id": "sickn33/genmagic-media",
+          "name": "genmagic-media",
+          "source": "sickn33",
+          "description": "Generate AI videos, images, music, speech, and vector assets via GenMagic OpenAI-compatible REST API, MCP server, or keyless MPP/x402 endpoints.",
+          "url": "https://github.com/sickn33/agentic-awesome-skills/tree/main/plugins/agentic-awesome-skills/skills/genmagic-media",
+          "first_seen": "2026-12-21",
+          "last_changed": "2026-12-21"
+        },
+        {
+          "id": "sickn33/ignav-flight-search",
+          "name": "ignav-flight-search",
+          "source": "sickn33",
+          "description": "Search live flight fares, 31-day cheapest-date calendars, IATA airports, and airline booking links via the Ignav REST API or hosted MCP server, or migrate retired Amadeus Self-Service calls.",
+          "url": "https://github.com/sickn33/agentic-awesome-skills/tree/main/plugins/agentic-awesome-skills/skills/ignav-flight-search",
+          "first_seen": "2026-12-21",
+          "last_changed": "2026-12-21"
+        },
+        {
+          "id": "sickn33/inspo-to-design",
+          "name": "inspo-to-design",
+          "source": "sickn33",
+          "description": "Turn a product description plus optional inspo images and color/theme preferences into structured DESIGN.web.md and/or DESIGN.mobile.md files without MCP.",
+          "url": "https://github.com/sickn33/agentic-awesome-skills/tree/main/plugins/agentic-awesome-skills/skills/inspo-to-design",
+          "first_seen": "2026-12-21",
+          "last_changed": "2026-12-21"
+        },
+        {
+          "id": "sickn33/instagram-reels-45-loop-packaging",
+          "name": "instagram-reels-45-loop-packaging",
+          "source": "sickn33",
+          "description": "Package a vertical clip for Instagram Reels locally with FFmpeg: cap at 15s, apply 0.25s start/end micro-fades, normalize to -14 LUFS, strip metadata, and export a 4:5 cover check PNG.",
+          "url": "https://github.com/sickn33/agentic-awesome-skills/tree/main/plugins/agentic-awesome-skills/skills/instagram-reels-45-loop-packaging",
+          "first_seen": "2026-12-21",
+          "last_changed": "2026-12-21"
+        },
+        {
+          "id": "sickn33/joinguard",
+          "name": "joinguard",
+          "source": "sickn33",
+          "description": "Answer data questions from a SQL database with checked SQL. Use for how much, how many, top or trend questions, or to check an analytics query before trusting it.",
+          "url": "https://github.com/sickn33/agentic-awesome-skills/tree/main/plugins/agentic-awesome-skills/skills/joinguard",
+          "first_seen": "2026-12-21",
+          "last_changed": "2026-12-21"
+        },
+        {
+          "id": "sickn33/leaflow",
+          "name": "leaflow",
+          "source": "sickn33",
+          "description": "Deploy and operate workloads on Leaflow with the Leaflow CLI: containers, managed databases, cloud servers, Fleet, Kubernetes, sandboxes, and models.",
+          "url": "https://github.com/sickn33/agentic-awesome-skills/tree/main/plugins/agentic-awesome-skills/skills/leaflow",
+          "first_seen": "2026-12-21",
+          "last_changed": "2026-12-21"
+        },
+        {
+          "id": "sickn33/local-business-demo-pitch",
+          "name": "local-business-demo-pitch",
+          "source": "sickn33",
+          "description": "Run demo-first local business outreach: verify a shop's facts, build a demo site, draft a pitch for human approval, and track follow-ups. Use to find first website clients.",
+          "url": "https://github.com/sickn33/agentic-awesome-skills/tree/main/plugins/agentic-awesome-skills/skills/local-business-demo-pitch",
+          "first_seen": "2026-12-21",
+          "last_changed": "2026-12-21"
+        },
+        {
+          "id": "sickn33/magic-hour-image-to-video",
+          "name": "magic-hour-image-to-video",
+          "source": "sickn33",
+          "description": "Animate a still frame into video with Magic Hour MCP or API: inspect the start frame first, direct subject and camera motion, and verify the rendered clip.",
+          "url": "https://github.com/sickn33/agentic-awesome-skills/tree/main/plugins/agentic-awesome-skills/skills/magic-hour-image-to-video",
+          "first_seen": "2026-12-21",
+          "last_changed": "2026-12-21"
+        },
+        {
+          "id": "sickn33/magic-ui",
+          "name": "magic-ui",
+          "source": "sickn33",
+          "description": "Use when adding, customizing or troubleshooting Magic UI components in React or Next.js with the shadcn registry.",
+          "url": "https://github.com/sickn33/agentic-awesome-skills/tree/main/plugins/agentic-awesome-skills/skills/magic-ui",
+          "first_seen": "2026-12-21",
+          "last_changed": "2026-12-21"
+        },
+        {
+          "id": "sickn33/mare-liberum",
+          "name": "mare-liberum",
+          "source": "sickn33",
+          "description": "Ask a public, shared index which source fits a lookup before searching the web. Use for package versions, API docs, law texts, repositories or public data when the user accepts an outside service.",
+          "url": "https://github.com/sickn33/agentic-awesome-skills/tree/main/plugins/agentic-awesome-skills/skills/mare-liberum",
+          "first_seen": "2026-12-21",
+          "last_changed": "2026-12-21"
+        },
+        {
+          "id": "sickn33/mcp-security-evidence-audit",
+          "name": "mcp-security-evidence-audit",
+          "source": "sickn33",
+          "description": "Audit an MCP server or agent skill before trusting it: inventory tools, map capabilities, check pins and egress, verify signed evidence.",
+          "url": "https://github.com/sickn33/agentic-awesome-skills/tree/main/plugins/agentic-awesome-skills/skills/mcp-security-evidence-audit",
+          "first_seen": "2026-12-21",
+          "last_changed": "2026-12-21"
+        },
+        {
+          "id": "sickn33/model-handoff",
+          "name": "model-handoff",
+          "source": "sickn33",
+          "description": "Pack a bounded (<1,500 est. tokens) HANDOFF.md snapshot before switching models or sessions without re-reading raw chat logs.",
+          "url": "https://github.com/sickn33/agentic-awesome-skills/tree/main/plugins/agentic-awesome-skills/skills/model-handoff",
+          "first_seen": "2026-12-21",
+          "last_changed": "2026-12-21"
+        },
+        {
+          "id": "sickn33/openclips-video-ads",
+          "name": "openclips-video-ads",
+          "source": "sickn33",
+          "description": "Produce brand-consistent AI video ads, short-form reels, thumbnails, and carousels with OpenClips via hosted OAuth MCP or local MIT 9-tool engine with exact upfront Credit quotes.",
+          "url": "https://github.com/sickn33/agentic-awesome-skills/tree/main/plugins/agentic-awesome-skills/skills/openclips-video-ads",
+          "first_seen": "2026-12-21",
+          "last_changed": "2026-12-21"
+        },
+        {
+          "id": "sickn33/packopt",
+          "name": "packopt",
+          "source": "sickn33",
+          "description": "Optimize parcel cartonization, estimate carrier DIM weight and pallet Ti-Hi loads, and screen packaging geometry against the EU PPWR Article 24(1) benchmark.",
+          "url": "https://github.com/sickn33/agentic-awesome-skills/tree/main/plugins/agentic-awesome-skills/skills/packopt",
+          "first_seen": "2026-12-21",
+          "last_changed": "2026-12-21"
+        },
+        {
+          "id": "sickn33/parrotrank",
+          "name": "parrotrank",
+          "source": "sickn33",
+          "description": "Run offline aeo-lint technical checks and authorized ParrotRank MCP or CLI queries for Google SERP ranks, Core Web Vitals, and 4-engine AI citations.",
+          "url": "https://github.com/sickn33/agentic-awesome-skills/tree/main/plugins/agentic-awesome-skills/skills/parrotrank",
+          "first_seen": "2026-12-21",
+          "last_changed": "2026-12-21"
+        },
+        {
+          "id": "sickn33/peoplesearch-b2b-enrichment",
+          "name": "peoplesearch-b2b-enrichment",
+          "source": "sickn33",
+          "description": "Search B2B professionals in plain English, batch-find live SMTP-verified work emails, and fetch live company domain intelligence via PeopleSearch.im MCP.",
+          "url": "https://github.com/sickn33/agentic-awesome-skills/tree/main/plugins/agentic-awesome-skills/skills/peoplesearch-b2b-enrichment",
+          "first_seen": "2026-12-21",
+          "last_changed": "2026-12-21"
+        },
+        {
+          "id": "sickn33/pitstop-queue-review",
+          "name": "pitstop-queue-review",
+          "source": "sickn33",
+          "description": "Check progress on a local Pitstop task queue, distinguish failed work from a waiting handoff, and report what needs attention without advancing the queue.",
+          "url": "https://github.com/sickn33/agentic-awesome-skills/tree/main/plugins/agentic-awesome-skills/skills/pitstop-queue-review",
+          "first_seen": "2026-12-21",
+          "last_changed": "2026-12-21"
+        },
+        {
+          "id": "sickn33/podcast-local-notes",
+          "name": "podcast-local-notes",
+          "source": "sickn33",
+          "description": "Transcribe podcasts locally with zero-HF_TOKEN diarization, synthesize bilingual structured notes in 8 languages, and export to Obsidian, Notion, Readwise, Anki, or SRT.",
+          "url": "https://github.com/sickn33/agentic-awesome-skills/tree/main/plugins/agentic-awesome-skills/skills/podcast-local-notes",
+          "first_seen": "2026-12-21",
+          "last_changed": "2026-12-21"
+        },
+        {
+          "id": "sickn33/postcapy",
+          "name": "postcapy",
+          "source": "sickn33",
+          "description": "Use Postcapy to draft social posts from release notes, check channel constraints, find open calendar slots, schedule approved posts and review performance.",
+          "url": "https://github.com/sickn33/agentic-awesome-skills/tree/main/plugins/agentic-awesome-skills/skills/postcapy",
+          "first_seen": "2026-12-21",
+          "last_changed": "2026-12-21"
+        },
+        {
+          "id": "sickn33/rds-pg14-audit",
+          "name": "rds-pg14-audit",
+          "source": "sickn33",
+          "description": "Estimate AWS RDS PostgreSQL 11-14 Extended Support surcharges from Terraform, CDK, CloudFormation or instance JSON. Use when asked what staying on RDS PostgreSQL 14 will cost.",
+          "url": "https://github.com/sickn33/agentic-awesome-skills/tree/main/plugins/agentic-awesome-skills/skills/rds-pg14-audit",
+          "first_seen": "2026-12-21",
+          "last_changed": "2026-12-21"
+        },
+        {
+          "id": "sickn33/redock-mobile-workflow",
+          "name": "redock-mobile-workflow",
+          "source": "sickn33",
+          "description": "Hand off a live coding task to a phone over SSH or Mosh. Verify session continuity, catch wrong-project previews and give a short reconnect plan.",
+          "url": "https://github.com/sickn33/agentic-awesome-skills/tree/main/plugins/agentic-awesome-skills/skills/redock-mobile-workflow",
+          "first_seen": "2026-12-21",
+          "last_changed": "2026-12-21"
+        },
+        {
+          "id": "sickn33/rexphone",
+          "name": "rexphone",
+          "source": "sickn33",
+          "description": "Open, view, screenshot, focus, and close live Android, iPhone, Emulator, Simulator, and Lusor Cloud phone panes inside Superlogical Rex on macOS with the rexphone CLI.",
+          "url": "https://github.com/sickn33/agentic-awesome-skills/tree/main/plugins/agentic-awesome-skills/skills/rexphone",
+          "first_seen": "2026-12-21",
+          "last_changed": "2026-12-21"
+        },
+        {
+          "id": "sickn33/rizamo-social-publishing",
+          "name": "rizamo-social-publishing",
+          "source": "sickn33",
+          "description": "Publish, schedule and measure social media posts and answer comments through Rizamo's MCP server or REST API, with the user's yes before anything goes live.",
+          "url": "https://github.com/sickn33/agentic-awesome-skills/tree/main/plugins/agentic-awesome-skills/skills/rizamo-social-publishing",
+          "first_seen": "2026-12-21",
+          "last_changed": "2026-12-21"
+        },
+        {
+          "id": "sickn33/romania-supplier-due-diligence",
+          "name": "romania-supplier-due-diligence",
+          "source": "sickn33",
+          "description": "Check Romanian companies by CUI against ANAF status, balance sheets, portal.just.ro court cases and e-Factura invoices via four Apify Actors; one risk verdict per company.",
+          "url": "https://github.com/sickn33/agentic-awesome-skills/tree/main/plugins/agentic-awesome-skills/skills/romania-supplier-due-diligence",
+          "first_seen": "2026-12-21",
+          "last_changed": "2026-12-21"
+        },
+        {
+          "id": "sickn33/scenepond-media",
+          "name": "scenepond-media",
+          "source": "sickn33",
+          "description": "Generate voiced AI videos (Seedance 2.5, HappyWan 45s lip-sync) and 4K images through Scenepond's asynchronous tasks API with live schema checks and idempotent polling.",
+          "url": "https://github.com/sickn33/agentic-awesome-skills/tree/main/plugins/agentic-awesome-skills/skills/scenepond-media",
+          "first_seen": "2026-12-21",
+          "last_changed": "2026-12-21"
+        },
+        {
+          "id": "sickn33/scrapingrabbit",
+          "name": "scrapingrabbit",
+          "source": "sickn33",
+          "description": "Fetch public web data as JSON (YouTube transcripts, social profiles, Amazon and Walmart products, Google Maps, News and Trends, SEO checks) through the paid ScrapingRabbit API.",
+          "url": "https://github.com/sickn33/agentic-awesome-skills/tree/main/plugins/agentic-awesome-skills/skills/scrapingrabbit",
+          "first_seen": "2026-12-21",
+          "last_changed": "2026-12-21"
+        },
+        {
+          "id": "sickn33/shopify-jan1-audit",
+          "name": "shopify-jan1-audit",
+          "source": "sickn33",
+          "description": "Audit a Shopify app repo for the January 2027 network access and token deadlines, webhook version and GDPR topics. Use when asked if an app is ready or could be delisted.",
+          "url": "https://github.com/sickn33/agentic-awesome-skills/tree/main/plugins/agentic-awesome-skills/skills/shopify-jan1-audit",
+          "first_seen": "2026-12-21",
+          "last_changed": "2026-12-21"
+        },
+        {
+          "id": "sickn33/shuffle-social-calendar",
+          "name": "shuffle-social-calendar",
+          "source": "sickn33",
+          "description": "Find gaps in a business's Shuffle posting calendar across connected social profiles. Use when an owner asks what is scheduled, which days are empty, or which channels need attention next week. Read-only.",
+          "url": "https://github.com/sickn33/agentic-awesome-skills/tree/main/plugins/agentic-awesome-skills/skills/shuffle-social-calendar",
+          "first_seen": "2026-12-21",
+          "last_changed": "2026-12-21"
+        },
+        {
+          "id": "sickn33/sku-claim-review",
+          "name": "sku-claim-review",
+          "source": "sickn33",
+          "description": "Check product listing claims against the exact SKU, offer and market. Use before publishing variant copy, bundle counts or captions that suggest what ships in the box.",
+          "url": "https://github.com/sickn33/agentic-awesome-skills/tree/main/plugins/agentic-awesome-skills/skills/sku-claim-review",
+          "first_seen": "2026-12-21",
+          "last_changed": "2026-12-21"
+        },
+        {
+          "id": "sickn33/testmu-embody",
+          "name": "testmu-embody",
+          "source": "sickn33",
+          "description": "Lease a real iPhone, Android phone, iOS Simulator, Android emulator, macOS VM or Linux desktop through the TestMu Embody MCP server to run, debug and check apps.",
+          "url": "https://github.com/sickn33/agentic-awesome-skills/tree/main/plugins/agentic-awesome-skills/skills/testmu-embody",
+          "first_seen": "2026-12-21",
+          "last_changed": "2026-12-21"
+        },
+        {
+          "id": "sickn33/tianji-ziwei",
+          "name": "tianji-ziwei",
+          "source": "sickn33",
+          "description": "Compute Ziwei Doushu (紫微斗数) natal, decadal and yearly charts, or Tianji Yangzhai 64-hexagram layout lookups, with a pinned local CLI instead of guessing lunar dates and star brightness.",
+          "url": "https://github.com/sickn33/agentic-awesome-skills/tree/main/plugins/agentic-awesome-skills/skills/tianji-ziwei",
+          "first_seen": "2026-12-21",
+          "last_changed": "2026-12-21"
+        },
+        {
+          "id": "sickn33/transcriptfetch",
+          "name": "transcriptfetch",
+          "source": "sickn33",
+          "description": "Fetch transcripts of YouTube, TikTok and Instagram videos and media file URLs (captions, or AI transcription when none), and find YouTube videos by search, channel or playlist.",
+          "url": "https://github.com/sickn33/agentic-awesome-skills/tree/main/plugins/agentic-awesome-skills/skills/transcriptfetch",
+          "first_seen": "2026-12-21",
+          "last_changed": "2026-12-21"
+        },
+        {
+          "id": "sickn33/vibecode-launch-audit",
+          "name": "vibecode-launch-audit",
+          "source": "sickn33",
+          "description": "Audit Next.js, Vite, React, Lovable, Bolt, or Supabase repos offline for secrets, missing RLS, security headers, OG/llms.txt, and JSX bugs.",
+          "url": "https://github.com/sickn33/agentic-awesome-skills/tree/main/plugins/agentic-awesome-skills/skills/vibecode-launch-audit",
+          "first_seen": "2026-12-21",
+          "last_changed": "2026-12-21"
+        },
+        {
+          "id": "sickn33/visual-diff-gate-lite",
+          "name": "visual-diff-gate-lite",
+          "source": "sickn33",
+          "description": "Verify a visual claim (screen, page, render, image) against a real reference capture across eight defect classes before reporting it matching, correct, or fixed. MATCH, DEFECT, or UNVERIFIED.",
+          "url": "https://github.com/sickn33/agentic-awesome-skills/tree/main/plugins/agentic-awesome-skills/skills/visual-diff-gate-lite",
+          "first_seen": "2026-12-21",
+          "last_changed": "2026-12-21"
+        },
+        {
+          "id": "sickn33/x-phoenix-native-video-packager",
+          "name": "x-phoenix-native-video-packager",
+          "source": "sickn33",
+          "description": "Package a local video with FFmpeg for X native upload: H.264 High 4.1, yuv420p, 30 fps, Lanczos downscale, -14 LUFS, +faststart, ffprobe 512 MB check, and -n writes.",
+          "url": "https://github.com/sickn33/agentic-awesome-skills/tree/main/plugins/agentic-awesome-skills/skills/x-phoenix-native-video-packager",
+          "first_seen": "2026-12-21",
+          "last_changed": "2026-12-21"
+        },
+        {
+          "id": "sickn33/yolf",
+          "name": "yolf",
+          "source": "sickn33",
+          "description": "Set up, verify, and use YOLF for training-free adaptive small-object detection on high-resolution, aerial, satellite, and surveillance imagery.",
+          "url": "https://github.com/sickn33/agentic-awesome-skills/tree/main/plugins/agentic-awesome-skills/skills/yolf",
+          "first_seen": "2026-12-21",
+          "last_changed": "2026-12-21"
+        },
+        {
+          "id": "sickn33/youtube-shorts-originality-firstframe-audit",
+          "name": "youtube-shorts-originality-firstframe-audit",
+          "source": "sickn33",
+          "description": "Audit a YouTube Short before upload with local FFmpeg: scan the first 3.2s for black frames and silence, render a 4-frame 0-3s hook strip PNG, then export a 1080x1920 master with source global metadata removed.",
+          "url": "https://github.com/sickn33/agentic-awesome-skills/tree/main/plugins/agentic-awesome-skills/skills/youtube-shorts-originality-firstframe-audit",
+          "first_seen": "2026-12-21",
+          "last_changed": "2026-12-21"
+        },
+        {
+          "id": "sickn33/assembly-instructions",
+          "name": "assembly-instructions",
+          "source": "sickn33",
+          "description": "Plan and verify illustrated furniture assembly instructions from a parts list and model. Turn connections into a numbered sequence with inventory checks and explicit stops for missing hardware.",
+          "url": "https://github.com/sickn33/agentic-awesome-skills/tree/main/skills/assembly-instructions",
+          "first_seen": "2026-12-21",
+          "last_changed": "2026-12-21"
+        },
+        {
+          "id": "sickn33/ikea-style-manual",
+          "name": "ikea-style-manual",
+          "source": "sickn33",
+          "description": "Create a printable IKEA-style visual booklet from an approved how-to using offline HTML, inline SVG, large step numbers and paired correct and incorrect examples.",
+          "url": "https://github.com/sickn33/agentic-awesome-skills/tree/main/skills/ikea-style-manual",
+          "first_seen": "2026-12-21",
+          "last_changed": "2026-12-21"
+        },
+        {
+          "id": "sickn33/oceandive",
+          "name": "oceandive",
+          "source": "sickn33",
+          "description": "Supervise OceanDive v1.0.1 on macOS/Windows: zero-key desktop control in Antigravity/DSH or Gemini Live voice+screen, Guide annotations, semantic targeting, and a hard local Safety Gate.",
+          "url": "https://github.com/sickn33/agentic-awesome-skills/tree/main/skills/oceandive",
+          "first_seen": "2026-12-21",
+          "last_changed": "2026-12-21"
+        }
+      ],
+      "updated": [
+        {
+          "id": "sickn33/acceptance-orchestrator",
+          "name": "acceptance-orchestrator",
+          "source": "sickn33",
+          "description": "Use when a coding task should be driven end-to-end from issue intake through implementation, review, deployment, and acceptance verification with minimal human re-intervention.",
+          "url": "https://github.com/sickn33/agentic-awesome-skills/tree/main/plugins/agentic-awesome-skills/skills/acceptance-orchestrator",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        },
+        {
+          "id": "sickn33/antigravity-maintainer-batch-release",
+          "name": "antigravity-maintainer-batch-release",
+          "source": "sickn33",
+          "description": "Run protected AAS maintainer sweeps, PR merge batches, resumable review, immutable distribution, Core checks, and scripted releases. Use for repository maintenance, main alignment, CLI/MCP/Workbench changes, or release work; not ordinary contribution tasks.",
+          "url": "https://github.com/sickn33/agentic-awesome-skills/tree/main/plugins/agentic-awesome-skills/skills/antigravity-maintainer-batch-release",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        },
+        {
+          "id": "sickn33/hunt-auth-bypass",
+          "name": "hunt-auth-bypass",
+          "source": "sickn33",
+          "description": "Hunting skill for auth bypass vulnerabilities.",
+          "url": "https://github.com/sickn33/agentic-awesome-skills/tree/main/plugins/agentic-awesome-skills/skills/hunt-auth-bypass",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        },
+        {
+          "id": "sickn33/lusor-phone",
+          "name": "lusor-phone",
+          "source": "sickn33",
+          "description": "Pick the right Lusor MCP tool to read app data, search videos, run agent tasks, check a phone connection, or tap and fill on the user's iPhone or Android.",
+          "url": "https://github.com/sickn33/agentic-awesome-skills/tree/main/plugins/agentic-awesome-skills/skills/lusor-phone",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": true
+        }
+      ],
+      "removed": []
+    },
+    {
+      "source": "anthropic-kwp",
+      "repo": "anthropics/knowledge-work-plugins",
+      "kind": "official",
+      "index": "full",
+      "baseline": false,
+      "skill_count": 249,
+      "stars": 38498,
+      "stars_delta": 178,
+      "added": [],
+      "updated": [
+        {
+          "id": "anthropic-kwp/ad-manager",
+          "name": "ad-manager",
+          "source": "anthropic-kwp",
+          "description": "The ads consultant that becomes an ads agent. Reads paid-ad performance natively through the TikTok Ads connector, or via a build-connector Zapier connection for other ad platforms, explains in plain English what is working and what is burning money, recommends budget, targeting, and creative chang…",
+          "url": "https://github.com/anthropics/knowledge-work-plugins/tree/main/small-business/skills/ad-manager",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        },
+        {
+          "id": "anthropic-kwp/ap-processor",
+          "name": "ap-processor",
+          "source": "anthropic-kwp",
+          "description": "Works the bill pile end to end: reads bills and vendor statements out of the AP inbox or from uploaded PDFs and phone photos, pulls out vendor, amount, due date, and line detail, codes each one to the right account and job, matches it against the purchase order and the receiving ticket, then stages…",
+          "url": "https://github.com/anthropics/knowledge-work-plugins/tree/main/small-business/skills/ap-processor",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        },
+        {
+          "id": "anthropic-kwp/brand-style",
+          "name": "brand-style",
+          "source": "anthropic-kwp",
+          "description": "Sets and updates the owner's brand look and output preferences, which every page and document the plugin produces then follows automatically. Captures the brand from a pasted website link or a plain-words description — never a hex code, color picker, or upload — previews it on a sample page, asks h…",
+          "url": "https://github.com/anthropics/knowledge-work-plugins/tree/main/small-business/skills/brand-style",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        },
+        {
+          "id": "anthropic-kwp/build-agent",
+          "name": "build-agent",
+          "source": "anthropic-kwp",
+          "description": "Turns a task the owner keeps doing by hand into a named, reusable skill they can trigger by name or put on a schedule. Watches them do it once or listens to them describe it, works out what varies and what stays fixed, writes the skill with approval checkpoints in the right places, registers it wit…",
+          "url": "https://github.com/anthropics/knowledge-work-plugins/tree/main/small-business/skills/build-agent",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        },
+        {
+          "id": "anthropic-kwp/build-connector",
+          "name": "build-connector",
+          "source": "anthropic-kwp",
+          "description": "Gets Claude talking to a tool nobody built an official connector for. Works out what the system is, checks the Claude connector directory for an existing connector first, and when there isn't one connects the tool through Zapier — never by hand-building against a raw API — with credentials handled …",
+          "url": "https://github.com/anthropics/knowledge-work-plugins/tree/main/small-business/skills/build-connector",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        },
+        {
+          "id": "anthropic-kwp/business-pulse",
+          "name": "business-pulse",
+          "source": "anthropic-kwp",
+          "description": "Produces a one-page cross-functional business snapshot for SMB owners — cash position (the ledger: MYOB, NetSuite, QuickBooks, Xero, or Zoho Books), sales trend (PayPal/Square/Stripe), pipeline movement (HubSpot), this week's commitments (Calendar), urgent watch-list items (Gmail or M365, Slack), a…",
+          "url": "https://github.com/anthropics/knowledge-work-plugins/tree/main/small-business/skills/business-pulse",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        },
+        {
+          "id": "anthropic-kwp/call-list",
+          "name": "call-list",
+          "source": "anthropic-kwp",
+          "description": "Builds today's call list. Runs lead-triage to rank the top-5 leads most worth calling, supplies talking points from email history, blocks time on the calendar, and drafts follow-up messages. Trigger on \"call list,\" \"who am I calling today,\" \"top five to call today,\" or \"block time for calls.\" An ow…",
+          "url": "https://github.com/anthropics/knowledge-work-plugins/tree/main/small-business/skills/call-list",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        },
+        {
+          "id": "anthropic-kwp/canva-creator",
+          "name": "canva-creator",
+          "source": "anthropic-kwp",
+          "description": "Takes an approved content brief and executes a campaign end-to-end: builds the posting calendar, generates Canva designs for social posts, drafts caption and email copy, and stages social sends in HubSpot. Canva is used for social posts only (Instagram, Facebook, X, LinkedIn) — email content is dra…",
+          "url": "https://github.com/anthropics/knowledge-work-plugins/tree/main/small-business/skills/canva-creator",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        },
+        {
+          "id": "anthropic-kwp/cash-flow-snapshot",
+          "name": "cash-flow-snapshot",
+          "source": "anthropic-kwp",
+          "description": "Reads AR/AP, historical cash timing, and known fixed costs from the ledger (MYOB, NetSuite, QuickBooks, Xero, or Zoho Books) or from PayPal, Square, or Stripe — or a CSV upload — and produces a 30/60/90-day cash flow forecast with percentage-variance confidence bands and named risk flags. Delivers …",
+          "url": "https://github.com/anthropics/knowledge-work-plugins/tree/main/small-business/skills/cash-flow-snapshot",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        },
+        {
+          "id": "anthropic-kwp/close-month",
+          "name": "close-month",
+          "source": "anthropic-kwp",
+          "description": "Closes the books and turns them into a decision as a three-link chain — month-end-prep reconciles the ledger against every connected payment processor and writes the P&L narrative, cash-flow-snapshot then refreshes the 30/60/90-day forecast off the newly closed numbers rather than raw ones, and rep…",
+          "url": "https://github.com/anthropics/knowledge-work-plugins/tree/main/small-business/skills/close-month",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        },
+        {
+          "id": "anthropic-kwp/content-strategy",
+          "name": "content-strategy",
+          "source": "anthropic-kwp",
+          "description": "Analyzes sales data from PayPal and QuickBooks to find top performers and slow movers, layers in seasonality, and produces a prioritized 30-day content brief: what to push, what offers to run, what to hold. Strategic output only — no calendars or assets. Use when the user asks what to post, wants a…",
+          "url": "https://github.com/anthropics/knowledge-work-plugins/tree/main/small-business/skills/content-strategy",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        },
+        {
+          "id": "anthropic-kwp/contract-review",
+          "name": "contract-review",
+          "source": "anthropic-kwp",
+          "description": "Lightweight NDA, MSA, and vendor contract review for SMBs without legal on staff. Reads contracts from local files, mail attachments (Gmail or M365), a connected file store (Google Drive or M365), or DocuSign envelopes; flags non-standard terms; explains risks in plain English; and outputs a marked…",
+          "url": "https://github.com/anthropics/knowledge-work-plugins/tree/main/small-business/skills/contract-review",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        },
+        {
+          "id": "anthropic-kwp/crm-autopilot",
+          "name": "crm-autopilot",
+          "source": "anthropic-kwp",
+          "description": "Keeps the CRM current without the owner ever opening it. Creates and updates contacts and deals from email, calendar, and call transcripts; logs activity automatically; drafts follow-ups on deals that have gone quiet; and maintains a next-step queue so nothing sits unowned. Runs on demand or on a s…",
+          "url": "https://github.com/anthropics/knowledge-work-plugins/tree/main/small-business/skills/crm-autopilot",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        },
+        {
+          "id": "anthropic-kwp/grant-rfp-writer",
+          "name": "grant-rfp-writer",
+          "source": "anthropic-kwp",
+          "description": "Finds grant and solicitation opportunities the organization actually qualifies for, runs a hard go/no-go before anyone starts writing, drafts the application or response from past submissions and real program data, and tracks every deadline and reporting obligation that follows an award. Built for …",
+          "url": "https://github.com/anthropics/knowledge-work-plugins/tree/main/small-business/skills/grant-rfp-writer",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        },
+        {
+          "id": "anthropic-kwp/grow-pipeline",
+          "name": "grow-pipeline",
+          "source": "anthropic-kwp",
+          "description": "Fills the funnel end to end without the owner babysitting it — reads the market and the competition for context, builds a ranked list of named prospects with a reason attached to each, writes personalized outreach in the owner's own voice, and logs every touch to the CRM. Chains lead-finder, outrea…",
+          "url": "https://github.com/anthropics/knowledge-work-plugins/tree/main/small-business/skills/grow-pipeline",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        },
+        {
+          "id": "anthropic-kwp/growth-pulse",
+          "name": "growth-pulse",
+          "source": "anthropic-kwp",
+          "description": "Answers one question for an SMB owner — is the growth engine actually working? Pulls sales trend by channel, funnel conversion, campaign return, best and worst performing products, and customer sentiment from whatever is connected, then ends with the three growth actions worth taking this week. The…",
+          "url": "https://github.com/anthropics/knowledge-work-plugins/tree/main/small-business/skills/growth-pulse",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        },
+        {
+          "id": "anthropic-kwp/hiring-screener",
+          "name": "hiring-screener",
+          "source": "anthropic-kwp",
+          "description": "Takes a pile of applications and turns it into a ranked shortlist, scored only against the job's stated rubric, with drafted replies to every candidate, scheduled interviews, and an onboarding checklist for whoever gets hired. Picks up where job-post-builder leaves off and carries the funnel throug…",
+          "url": "https://github.com/anthropics/knowledge-work-plugins/tree/main/small-business/skills/hiring-screener",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        },
+        {
+          "id": "anthropic-kwp/inbox-manager",
+          "name": "inbox-manager",
+          "source": "anthropic-kwp",
+          "description": "Turns a full inbox into a short, ranked list of what actually needs the owner. Reads the mail, sorts it into needs-you, drafted-and-waiting, and handled, writes replies in the owner's own voice, pulls out the action items and deadlines buried in long threads, files what is finished, and hands bills…",
+          "url": "https://github.com/anthropics/knowledge-work-plugins/tree/main/small-business/skills/inbox-manager",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        },
+        {
+          "id": "anthropic-kwp/inventory-planner",
+          "name": "inventory-planner",
+          "source": "anthropic-kwp",
+          "description": "Works out what to reorder and when, from what is actually selling: pulls sales history and stock on hand from Shopify, Square, NetSuite, or an uploaded CSV, computes 7-day and 28-day sales velocity per item, projects a conservative stockout date for each, sizes a 60-day reorder quantity, and drafts…",
+          "url": "https://github.com/anthropics/knowledge-work-plugins/tree/main/small-business/skills/inventory-planner",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        },
+        {
+          "id": "anthropic-kwp/invoice-chase",
+          "name": "invoice-chase",
+          "source": "anthropic-kwp",
+          "description": "Drafts overdue-invoice reminder emails from the ledger (MYOB, NetSuite, QuickBooks, Xero, or Zoho Books) plus PayPal, Stripe, and Airwallex data, matched to each customer's payment history and tone (gentle for good customers, firm for repeat late payers). Sends via PayPal with owner approval; every…",
+          "url": "https://github.com/anthropics/knowledge-work-plugins/tree/main/small-business/skills/invoice-chase",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        },
+        {
+          "id": "anthropic-kwp/job-post-builder",
+          "name": "job-post-builder",
+          "source": "anthropic-kwp",
+          "description": "Builds end-to-end hiring packets — job post, structured interview guide with scoring rubric, and offer letter template — from a hiring brief. Triggers on: \"help me hire\", \"we're hiring for\", \"write a job post\", \"job description\", \"JD\", \"open role\", \"create a job ad\", \"interview questions\", \"scoring…",
+          "url": "https://github.com/anthropics/knowledge-work-plugins/tree/main/small-business/skills/job-post-builder",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        },
+        {
+          "id": "anthropic-kwp/lead-finder",
+          "name": "lead-finder",
+          "source": "anthropic-kwp",
+          "description": "Builds a ranked list of prospects worth contacting. Works out the owner's ideal customer profile from the customers they already have, finds look-alike companies and the right contact at each, enriches them with firmographics and buying signals, scores them, and delivers the list as an XLSX, with a…",
+          "url": "https://github.com/anthropics/knowledge-work-plugins/tree/main/small-business/skills/lead-finder",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        },
+        {
+          "id": "anthropic-kwp/marketing-monday",
+          "name": "marketing-monday",
+          "source": "anthropic-kwp",
+          "description": "Delivers the weekly growth briefing as one merged read — whether the growth engine is working, what customers are saying in public and private, what competitors actually changed, and the three growth actions worth taking this week. The growth twin of the Monday brief, chaining growth-pulse and revi…",
+          "url": "https://github.com/anthropics/knowledge-work-plugins/tree/main/small-business/skills/marketing-monday",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        },
+        {
+          "id": "anthropic-kwp/monday-brief",
+          "name": "monday-brief",
+          "source": "anthropic-kwp",
+          "description": "Runs the owner's Monday morning briefing as a two-link chain — business-pulse for the cross-connector snapshot of cash, sales, and pipeline, and report-builder for any saved KPI reports the owner has already defined — then reads the week ahead straight from Calendar and mail and merges all three pa…",
+          "url": "https://github.com/anthropics/knowledge-work-plugins/tree/main/small-business/skills/monday-brief",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        },
+        {
+          "id": "anthropic-kwp/month-end-prep",
+          "name": "month-end-prep",
+          "source": "anthropic-kwp",
+          "description": "Reconciles the accounting ledger (MYOB, NetSuite, QuickBooks, Xero, or Zoho Books) against PayPal, Shopify, Square, and Stripe settlements, flags transactions that need attention, suspicious duplicates, and missing receipts, then writes a plain-English P&L narrative and exports a close packet (xlsx…",
+          "url": "https://github.com/anthropics/knowledge-work-plugins/tree/main/small-business/skills/month-end-prep",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        },
+        {
+          "id": "anthropic-kwp/outreach-composer",
+          "name": "outreach-composer",
+          "source": "anthropic-kwp",
+          "description": "Writes prospect outreach and follow-up sequences that sound like the owner wrote them, not like an AI did. Learns a voice profile from the owner's own sent mail, grounds every message in something specific about that prospect, builds the follow-up sequence behind it, queues every send for approval,…",
+          "url": "https://github.com/anthropics/knowledge-work-plugins/tree/main/small-business/skills/outreach-composer",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        },
+        {
+          "id": "anthropic-kwp/pay-the-bills",
+          "name": "pay-the-bills",
+          "source": "anthropic-kwp",
+          "description": "Works the bill pile from the AP inbox all the way to a staged payment run — reads and codes every bill, then checks the cash position before a dollar is committed, then stages the run for one-click approval and keeps the books tidy for close. Coding and paying are two separate decisions with two se…",
+          "url": "https://github.com/anthropics/knowledge-work-plugins/tree/main/small-business/skills/pay-the-bills",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        },
+        {
+          "id": "anthropic-kwp/payroll-prep",
+          "name": "payroll-prep",
+          "source": "anthropic-kwp",
+          "description": "Gets payroll ready to run without anyone getting shorted: pulls timesheets from Gusto, QuickBooks Payroll, or an uploaded spreadsheet, totals regular, overtime, and PTO hours by person, flags every anomaly it finds — missed punches, overtime spikes, rate changes, mid-period hires and terminations, …",
+          "url": "https://github.com/anthropics/knowledge-work-plugins/tree/main/small-business/skills/payroll-prep",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        },
+        {
+          "id": "anthropic-kwp/plan-payroll",
+          "name": "plan-payroll",
+          "source": "anthropic-kwp",
+          "description": "Runs the payroll-confidence chain end to end — forecasts cash across the payroll window with cash-flow-snapshot, ranks and drafts overdue-invoice reminders with invoice-chase to close any gap, then assembles timesheets, flags every anomaly, and stages the run with payroll-prep. On Gusto the run is …",
+          "url": "https://github.com/anthropics/knowledge-work-plugins/tree/main/small-business/skills/plan-payroll",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        },
+        {
+          "id": "anthropic-kwp/proposal-builder",
+          "name": "proposal-builder",
+          "source": "anthropic-kwp",
+          "description": "Turns whatever came out of a discovery conversation — a call transcript, a voice memo, jobsite photos, an RFP document, a set of drawings, or scrappy notes — into a branded, costed proposal, estimate, or statement of work built on the owner's own templates and historical pricing. Routes it for sign…",
+          "url": "https://github.com/anthropics/knowledge-work-plugins/tree/main/small-business/skills/proposal-builder",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        },
+        {
+          "id": "anthropic-kwp/reactivate",
+          "name": "reactivate",
+          "source": "anthropic-kwp",
+          "description": "Wins back customers who have quietly stopped buying — finds the ones whose gap has stretched past their own normal rhythm or who are showing churn signals, ranks them by what the relationship was worth, drafts a win-back message per customer in the owner's voice, and sends and logs only what the ow…",
+          "url": "https://github.com/anthropics/knowledge-work-plugins/tree/main/small-business/skills/reactivate",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        },
+        {
+          "id": "anthropic-kwp/report-builder",
+          "name": "report-builder",
+          "source": "anthropic-kwp",
+          "description": "Turns a plain-English description of a recurring report into a real, repeatable report — defines the metrics, pulls them from whatever data sources are connected, delivers a chat summary plus an XLSX workbook, and saves the definition so the same report reruns on demand or on a schedule. Handles an…",
+          "url": "https://github.com/anthropics/knowledge-work-plugins/tree/main/small-business/skills/report-builder",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        },
+        {
+          "id": "anthropic-kwp/report-pack",
+          "name": "report-pack",
+          "source": "anthropic-kwp",
+          "description": "Delivers the owner's custom recurring report pack on a set cadence — runs the saved report definition from report-builder, wraps it in a business-pulse snapshot so the numbers have context, and hands over one chat summary plus the workbook. Defined once, then delivered on schedule without being ask…",
+          "url": "https://github.com/anthropics/knowledge-work-plugins/tree/main/small-business/skills/report-pack",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        },
+        {
+          "id": "anthropic-kwp/restock",
+          "name": "restock",
+          "source": "anthropic-kwp",
+          "description": "Turns what is actually selling into a reorder decision and gets it all the way into the books — computes sales velocity and conservative stockout dates per item, sizes the reorder, drafts the purchase order and the vendor email, and then stages the matching entry so the bill matches against the PO …",
+          "url": "https://github.com/anthropics/knowledge-work-plugins/tree/main/small-business/skills/restock",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        },
+        {
+          "id": "anthropic-kwp/review-reputation",
+          "name": "review-reputation",
+          "source": "anthropic-kwp",
+          "description": "Watches what customers are saying in public and in private, then does something about it. Aggregates Google, Yelp, and Facebook reviews alongside disputes, tickets, and email into themes backed by verbatim quotes; drafts a reply to every review in the owner's own voice for approval; spots customers…",
+          "url": "https://github.com/anthropics/knowledge-work-plugins/tree/main/small-business/skills/review-reputation",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        },
+        {
+          "id": "anthropic-kwp/seo-ai-visibility",
+          "name": "seo-ai-visibility",
+          "source": "anthropic-kwp",
+          "description": "Audits and fixes both halves of being found — classic search and AI answers. Search side: rankings, site structure, page speed, titles and descriptions, and content that answers what customers search for. AI side: whether assistant crawlers can reach the site, pages render without JavaScript, an ll…",
+          "url": "https://github.com/anthropics/knowledge-work-plugins/tree/main/small-business/skills/seo-ai-visibility",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        },
+        {
+          "id": "anthropic-kwp/smb-onboard",
+          "name": "smb-onboard",
+          "source": "anthropic-kwp",
+          "description": "Claude as the trainer. Walks an SMB owner through connecting their first two tools, runs one recipe to prove immediate value, interviews them about their business (industry, size, top three headaches), stores that context persistently so every other skill benefits, and sets a weekly check-in cadenc…",
+          "url": "https://github.com/anthropics/knowledge-work-plugins/tree/main/small-business/skills/smb-onboard",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        },
+        {
+          "id": "anthropic-kwp/smb-router",
+          "name": "smb-router",
+          "source": "anthropic-kwp",
+          "description": "The front door to the Small Business plugin. Listens to what the owner needs right now — vague or specific — and routes them to the best skill or slash command for the moment. Also serves as a guide: explains what's available, suggests what to try next, and adapts recommendations based on stored bu…",
+          "url": "https://github.com/anthropics/knowledge-work-plugins/tree/main/small-business/skills/smb-router",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        },
+        {
+          "id": "anthropic-kwp/social-content-engine",
+          "name": "social-content-engine",
+          "source": "anthropic-kwp",
+          "description": "Runs the owner's content operation as a standing thing rather than a one-off: keeps a rolling posting calendar, learns the owner's voice, generates on-brand Canva graphics, writes captions that sound like them, repurposes one asset into every channel format, and stages posts for approval instead of…",
+          "url": "https://github.com/anthropics/knowledge-work-plugins/tree/main/small-business/skills/social-content-engine",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        },
+        {
+          "id": "anthropic-kwp/speed-to-lead",
+          "name": "speed-to-lead",
+          "source": "anthropic-kwp",
+          "description": "Makes sure no inbound lead goes unanswered. Watches web forms, the shared inbox, and the CRM for new inquiries, qualifies each one against the owner's criteria, drafts a reply in the owner's voice with real meeting times for the owner to approve and send, routes anything hot to a human right away, …",
+          "url": "https://github.com/anthropics/knowledge-work-plugins/tree/main/small-business/skills/speed-to-lead",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        },
+        {
+          "id": "anthropic-kwp/tax-prep",
+          "name": "tax-prep",
+          "source": "anthropic-kwp",
+          "description": "Prepares tax materials as a two-link chain — month-end-prep confirms the books are closed and reconciled first, then tax-season-organizer calculates the quarterly estimated payment or builds the year-end 1099-NEC list and accountant packet from those closed numbers. Requires a ledger (MYOB, NetSuit…",
+          "url": "https://github.com/anthropics/knowledge-work-plugins/tree/main/small-business/skills/tax-prep",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        },
+        {
+          "id": "anthropic-kwp/tax-season-organizer",
+          "name": "tax-season-organizer",
+          "source": "anthropic-kwp",
+          "description": "Prepares tax-season materials for the owner's accountant, not tax advice. US federal tax; a non-US business gets its closed-books packet instead. Two modes: (1) quarterly estimated tax from YTD net income in the ledger (MYOB, NetSuite, QuickBooks, Xero, or Zoho Books); (2) year-end 1099 prep, scann…",
+          "url": "https://github.com/anthropics/knowledge-work-plugins/tree/main/small-business/skills/tax-season-organizer",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        },
+        {
+          "id": "anthropic-kwp/ticket-deflector",
+          "name": "ticket-deflector",
+          "source": "anthropic-kwp",
+          "description": "Reads a forwarded customer email or ticket, pulls order and refund status from a payments connector (PayPal, Square, or Stripe) or Shopify, account history from the CRM, and open tickets from a support desk (Zoho Desk), drafts a tone-matched reply in the owner's writing voice, and can issue a refun…",
+          "url": "https://github.com/anthropics/knowledge-work-plugins/tree/main/small-business/skills/ticket-deflector",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        }
+      ],
+      "removed": []
+    },
+    {
+      "source": "anthropic-plugins",
+      "repo": "anthropics/claude-plugins-official",
+      "kind": "official",
+      "index": "full",
+      "baseline": false,
+      "skill_count": 58,
+      "stars": 50323,
+      "stars_delta": 279,
+      "added": [],
+      "updated": [
+        {
+          "id": "anthropic-plugins/customer-inquiry-intake",
+          "name": "customer-inquiry-intake",
+          "source": "anthropic-plugins",
+          "description": "Reads a customer RFQ in whatever shape it arrived — a PDF drawing package, a 40-line spreadsheet, a portal export, a phone photo of a marked-up print, or a forwarded thread where the real requirement is four messages down — and pulls specifications, quantities and dates into one consistent intake f…",
+          "url": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/claude-for-manufacturing/skills/customer-inquiry-intake",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        },
+        {
+          "id": "anthropic-plugins/daily-production-report",
+          "name": "daily-production-report",
+          "source": "anthropic-plugins",
+          "description": "Produces the morning production report: output against plan by line, cell and product; OEE with availability, performance and quality shown separately; the downtime log ranked both by minutes and by frequency; scrap and downtime priced in dollars; week-over-week movers; and the exceptions needing a…",
+          "url": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/claude-for-manufacturing/skills/daily-production-report",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        },
+        {
+          "id": "anthropic-plugins/morning-plant-pulse",
+          "name": "morning-plant-pulse",
+          "source": "anthropic-plugins",
+          "description": "Runs the overnight chain that has the morning production report waiting before anyone asks for it: joins last night's planning, production and maintenance exports, flags the mismatched keys, then computes output against plan, OEE with its three components, downtime ranked two ways, priced losses an…",
+          "url": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/claude-for-manufacturing/skills/morning-plant-pulse",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        },
+        {
+          "id": "anthropic-plugins/quote-build",
+          "name": "quote-build",
+          "source": "anthropic-plugins",
+          "description": "Produces the make-to-order quote from the intake form, comparable prior jobs and cost history, with every number traced to where it came from — material at the price actually paid on a named purchase order, machine hours per operation from a labelled ladder (current routing, closed-job actuals, the…",
+          "url": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/claude-for-manufacturing/skills/quote-build",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        },
+        {
+          "id": "anthropic-plugins/rfq-to-quote",
+          "name": "rfq-to-quote",
+          "source": "anthropic-plugins",
+          "description": "Runs the whole RFQ-to-quote chain end to end: reads the inquiry and its drawings, checks it against what the plant can build, drafts the questions back, returns a provisional bid/no-bid, pulls cost history, routings and closed-job actuals, builds an internal estimating model in Fusion where connect…",
+          "url": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/claude-for-manufacturing/skills/rfq-to-quote",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        }
+      ],
+      "removed": []
+    },
+    {
+      "source": "anthropic-fin",
+      "repo": "anthropics/financial-services",
+      "kind": "official",
+      "index": "full",
+      "baseline": false,
+      "skill_count": 64,
+      "stars": 42104,
+      "stars_delta": 180,
+      "added": [],
+      "updated": [],
+      "removed": []
+    },
+    {
+      "source": "anthropic-legal",
+      "repo": "anthropics/claude-for-legal",
+      "kind": "official",
+      "index": "full",
+      "baseline": false,
+      "skill_count": 118,
+      "stars": 10290,
+      "stars_delta": 22,
+      "added": [],
+      "updated": [],
+      "removed": []
+    },
+    {
+      "source": "anthropic-health",
+      "repo": "anthropics/healthcare",
+      "kind": "official",
+      "index": "full",
+      "baseline": false,
+      "skill_count": 11,
+      "stars": 488,
+      "stars_delta": 10,
+      "added": [],
+      "updated": [],
+      "removed": []
+    },
+    {
+      "source": "anthropic-life",
+      "repo": "anthropics/life-sciences",
+      "kind": "official",
+      "index": "full",
+      "baseline": false,
+      "skill_count": 4,
+      "stars": 692,
+      "stars_delta": 10,
+      "added": [],
+      "updated": [],
+      "removed": []
+    },
+    {
+      "source": "microsoft",
+      "repo": "microsoft/azure-skills",
+      "kind": "official",
+      "index": "full",
+      "baseline": false,
+      "skill_count": 60,
+      "stars": 1722,
+      "stars_delta": 6,
+      "added": [
+        {
+          "id": "microsoft/azure-device-provisioning-onboarding",
+          "name": "azure-device-provisioning-onboarding",
+          "source": "microsoft",
+          "description": "Guide read-only Azure IoT Device Provisioning Service onboarding validation through Azure MCP. Routes 1-10 devices directly and larger fleets through safe batching, checkpointing, resume, and aggregation. WHEN: \"validate DPS onboarding\", \"check device certificates before provisioning\", \"compare DPS…",
+          "url": "https://github.com/microsoft/azure-skills/tree/main/.github/plugins/azure-device-provisioning/skills/azure-device-provisioning-onboarding",
+          "first_seen": "2026-12-21",
+          "last_changed": "2026-12-21"
+        }
+      ],
+      "updated": [
+        {
+          "id": "microsoft/microsoft-foundry",
+          "name": "microsoft-foundry",
+          "source": "microsoft",
+          "description": "Build, deploy, evaluate, optimize, fine-tune, and manage Microsoft Foundry agents, models, and resources end to end. USE FOR: foundry, azd ai agent, azd provision/deploy, hosted agent scaffold/develop/run/deploy/troubleshoot, prompt agent, managed harness agent, Copilot harness, voice agent, create…",
+          "url": "https://github.com/microsoft/azure-skills/tree/main/.github/plugins/azure-skills/skills/microsoft-foundry",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        }
+      ],
+      "removed": []
+    },
+    {
+      "source": "vercel",
+      "repo": "vercel-labs/agent-skills",
+      "kind": "official",
+      "index": "full",
+      "baseline": false,
+      "skill_count": 9,
+      "stars": 36177,
+      "stars_delta": 162,
+      "added": [],
+      "updated": [],
+      "removed": []
+    },
+    {
+      "source": "cloudflare",
+      "repo": "cloudflare/skills",
+      "kind": "official",
+      "index": "full",
+      "baseline": false,
+      "skill_count": 25,
+      "stars": 3747,
+      "stars_delta": 56,
+      "added": [],
+      "updated": [
+        {
+          "id": "cloudflare/agents-sdk",
+          "name": "agents-sdk",
+          "source": "cloudflare",
+          "description": "Build, debug, or review Cloudflare Agents SDK applications using the agents package.",
+          "url": "https://github.com/cloudflare/skills/tree/main/skills/agents-sdk",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        },
+        {
+          "id": "cloudflare/artifacts",
+          "name": "artifacts",
+          "source": "cloudflare",
+          "description": "Build, debug, or review code that uses Cloudflare Artifacts, Git-compatible versioned storage, from Workers, the REST API, or Git clients. Use for the env.ARTIFACTS binding, creating, forking, or importing repositories, repo-scoped tokens, and pushing commits from a Worker.",
+          "url": "https://github.com/cloudflare/skills/tree/main/skills/artifacts",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        },
+        {
+          "id": "cloudflare/cloudflare-email-service",
+          "name": "cloudflare-email-service",
+          "source": "cloudflare",
+          "description": "Implement or troubleshoot Cloudflare Email Sending and Email Routing integrations and their delivery configuration.",
+          "url": "https://github.com/cloudflare/skills/tree/main/skills/cloudflare-email-service",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        },
+        {
+          "id": "cloudflare/cloudflare-one",
+          "name": "cloudflare-one",
+          "source": "cloudflare",
+          "description": "Design, configure, troubleshoot, or review Cloudflare One Zero Trust and SASE deployments. Use cloudflare-one-migrations for migration planning from other vendors. Also use when an agent, script, crawler, or other non-browser client needs to reach a webpage or API protected by Cloudflare Access.",
+          "url": "https://github.com/cloudflare/skills/tree/main/skills/cloudflare-one",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        },
+        {
+          "id": "cloudflare/cloudflare-one-migrations",
+          "name": "cloudflare-one-migrations",
+          "source": "cloudflare",
+          "description": "Assess and plan migrations from existing VPN, SWG, or SASE platforms to Cloudflare One, including policy mapping, parity gaps, and rollout.",
+          "url": "https://github.com/cloudflare/skills/tree/main/skills/cloudflare-one-migrations",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        },
+        {
+          "id": "cloudflare/flagship",
+          "name": "flagship",
+          "source": "cloudflare",
+          "description": "Build, debug, or review code that uses Cloudflare Flagship feature flags from Workers, OpenFeature SDKs, the evaluation API, or Wrangler. Use for the Flagship binding, targeting rules, percentage rollouts and A/B splits, kill switches, local flag stores, and flag-related API tokens.",
+          "url": "https://github.com/cloudflare/skills/tree/main/skills/flagship",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        },
+        {
+          "id": "cloudflare/workers-development",
+          "name": "workers-development",
+          "source": "cloudflare",
+          "description": "Run, inspect, and debug Cloudflare Workers during local development with cf dev, wrangler dev, or the Cloudflare Vite plugin, using Local Explorer to read and seed binding data and query local traces and logs. Also routes production debugging to Workers observability. Use for debugging requests whe…",
+          "url": "https://github.com/cloudflare/skills/tree/main/skills/workers-development",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        }
+      ],
+      "removed": []
+    },
+    {
+      "source": "github",
+      "repo": "github/awesome-copilot",
+      "kind": "official",
+      "index": "full",
+      "baseline": false,
+      "skill_count": 497,
+      "stars": 42298,
+      "stars_delta": 104,
+      "added": [
+        {
+          "id": "github/3d-printing",
+          "name": "3d-printing",
+          "source": "github",
+          "description": "Design 3D-printable parts and assemblies, and model them in FreeCAD, Blender, SketchUp, SOLIDWORKS, Autodesk Inventor, Rhino, OpenSCAD, or other CAD software. Use when asked to model a part for printing; size clearances for parts that assemble or move right off the print bed; add clearance holes, t…",
+          "url": "https://github.com/github/awesome-copilot/tree/main/skills/3d-printing",
+          "first_seen": "2026-12-21",
+          "last_changed": "2026-12-21"
+        },
+        {
+          "id": "github/receipts",
+          "name": "receipts",
+          "source": "github",
+          "description": "Evidence-based completion receipts and living RECEIPTS.md ledgers for coding projects. Activate when asked how done, far along, ship-ready, or percentage-complete a project/app/milestone is, how many agent-hours/time is left, to review/rate or honestly assess repo readiness, to update RECEIPTS.md, …",
+          "url": "https://github.com/github/awesome-copilot/tree/main/skills/receipts",
+          "first_seen": "2026-12-21",
+          "last_changed": "2026-12-21"
+        }
+      ],
+      "updated": [],
+      "removed": []
+    },
+    {
+      "source": "gworkspace",
+      "repo": "googleworkspace/cli",
+      "kind": "official",
+      "index": "full",
+      "baseline": false,
+      "skill_count": 95,
+      "stars": 32850,
+      "stars_delta": 44,
+      "added": [],
+      "updated": [],
+      "removed": []
+    },
+    {
+      "source": "huggingface",
+      "repo": "huggingface/skills",
+      "kind": "official",
+      "index": "full",
+      "baseline": false,
+      "skill_count": 23,
+      "stars": 11543,
+      "stars_delta": 26,
+      "added": [],
+      "updated": [
+        {
+          "id": "huggingface/hf-cli",
+          "name": "hf-cli",
+          "source": "huggingface",
+          "description": "Requires a terminal. Hugging Face Hub CLI (`hf`): download, upload and manage models, datasets, Spaces, buckets, repos, Jobs, papers, collections, discussions, webhooks and Inference Endpoints. Use whenever the user mentions hf, Hugging Face or huggingface-cli, or needs Hub storage or compute for c…",
+          "url": "https://github.com/huggingface/skills/tree/main/skills/hf-cli",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        },
+        {
+          "id": "huggingface/huggingface-vision-trainer",
+          "name": "huggingface-vision-trainer",
+          "source": "huggingface",
+          "description": "Trains and fine-tunes vision models for object detection (D-FINE, RT-DETR v2, DETR, YOLOS), image classification (timm models — MobileNetV3, MobileViT, ResNet, ViT/DINOv3 — plus any Transformers classifier), and SAM/SAM2 segmentation using Hugging Face Transformers on Hugging Face Jobs cloud GPUs. …",
+          "url": "https://github.com/huggingface/skills/tree/main/skills/huggingface-vision-trainer",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        }
+      ],
+      "removed": []
+    },
+    {
+      "source": "langchain",
+      "repo": "langchain-ai/langchain-skills",
+      "kind": "official",
+      "index": "full",
+      "baseline": false,
+      "skill_count": 29,
+      "stars": 1405,
+      "stars_delta": 13,
+      "added": [
+        {
+          "id": "langchain/langchain-managed-agents",
+          "name": "langchain-managed-agents",
+          "source": "langchain",
+          "description": "Use when building, configuring, testing, migrating to, or deploying a LangSmith Managed Agent (called Managed Deep Agents in earlier docs) with the mda CLI (Python or TypeScript), or working from a LangSmith Studio export.",
+          "url": "https://github.com/langchain-ai/langchain-skills/tree/main/skills/langchain-managed-agents",
+          "first_seen": "2026-12-21",
+          "last_changed": "2026-12-21"
+        }
+      ],
+      "updated": [
+        {
+          "id": "langchain/eval-engineering",
+          "name": "eval-engineering",
+          "source": "langchain",
+          "description": "Retired skill, replaced by `langchain-eval-engineering`. Use for agent evals, Harbor tasks, Task Specs, and benchmark design: it tells you to switch to `langchain-eval-engineering`.",
+          "url": "https://github.com/langchain-ai/langchain-skills/tree/main/skills/.legacy/eval-engineering",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": true
+        },
+        {
+          "id": "langchain/langchain-managed-deep-agents",
+          "name": "langchain-managed-deep-agents",
+          "source": "langchain",
+          "description": "Retired skill, replaced by `langchain-managed-agents`. Use for building, testing, or deploying Managed Agents in LangSmith with the mda CLI: it tells you to switch to `langchain-managed-agents`.",
+          "url": "https://github.com/langchain-ai/langchain-skills/tree/main/skills/.legacy/langchain-managed-deep-agents",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": true
+        },
+        {
+          "id": "langchain/managed-deep-agents",
+          "name": "managed-deep-agents",
+          "source": "langchain",
+          "description": "Retired skill, replaced by `langchain-managed-agents`. Use for building, testing, or deploying Managed Deep Agents in LangSmith with the mda CLI: it tells you to switch to `langchain-managed-agents`.",
+          "url": "https://github.com/langchain-ai/langchain-skills/tree/main/skills/.legacy/managed-deep-agents",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": true
+        },
+        {
+          "id": "langchain/langchain-build-agent",
+          "name": "langchain-build-agent",
+          "source": "langchain",
+          "description": "Provides the latest guidance for building or modifying LLM applications with the LangChain open source libraries: Deep Agents, LangGraph, and LangChain, including how the libraries best fit together. The stack evolves quickly, so it's important to verify prior knowledge against this guidance. Also …",
+          "url": "https://github.com/langchain-ai/langchain-skills/tree/main/skills/langchain-build-agent",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        }
+      ],
+      "removed": []
+    },
+    {
+      "source": "supabase",
+      "repo": "supabase/agent-skills",
+      "kind": "official",
+      "index": "full",
+      "baseline": false,
+      "skill_count": 2,
+      "stars": 3262,
+      "stars_delta": 16,
+      "added": [],
+      "updated": [],
+      "removed": []
+    },
+    {
+      "source": "dbt",
+      "repo": "dbt-labs/dbt-agent-skills",
+      "kind": "official",
+      "index": "full",
+      "baseline": false,
+      "skill_count": 17,
+      "stars": 796,
+      "stars_delta": 3,
+      "added": [],
+      "updated": [],
+      "removed": []
+    },
+    {
+      "source": "dagster",
+      "repo": "dagster-io/skills",
+      "kind": "official",
+      "index": "full",
+      "baseline": false,
+      "skill_count": 3,
+      "stars": 221,
+      "stars_delta": 0,
+      "added": [],
+      "updated": [],
+      "removed": []
+    },
+    {
+      "source": "astronomer",
+      "repo": "astronomer/agents",
+      "kind": "official",
+      "index": "full",
+      "baseline": false,
+      "skill_count": 35,
+      "stars": 470,
+      "stars_delta": 1,
+      "added": [],
+      "updated": [
+        {
+          "id": "astronomer/airflow",
+          "name": "airflow",
+          "source": "astronomer",
+          "description": "Queries, manages, and troubleshoots Apache Airflow using the `af` CLI, or the Astro MCP for Astro deployments when it's connected. Use when working with anything related to Airflow - a DAG, a DAG run, a task log, an import or parse error, a broken DAG, or any Airflow operation. Covers listing and t…",
+          "url": "https://github.com/astronomer/agents/tree/main/skills/airflow",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": true
+        },
+        {
+          "id": "astronomer/debugging-dags",
+          "name": "debugging-dags",
+          "source": "astronomer",
+          "description": "Comprehensive DAG failure diagnosis and root-cause analysis with structured investigation and prevention recommendations. Use when deep failure investigation is needed, a DAG fails to import/parse or 'airflow dags list' errors on a file; a task or run is failing and must be diagnosed and fixed; req…",
+          "url": "https://github.com/astronomer/agents/tree/main/skills/debugging-dags",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        },
+        {
+          "id": "astronomer/managing-astro-deployments",
+          "name": "managing-astro-deployments",
+          "source": "astronomer",
+          "description": "Manage Astronomer production deployments with Astro CLI. Use when the user wants to authenticate, switch workspaces, create/update/delete deployments, or deploy code to production.",
+          "url": "https://github.com/astronomer/agents/tree/main/skills/managing-astro-deployments",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        },
+        {
+          "id": "astronomer/managing-astro-local-env",
+          "name": "managing-astro-local-env",
+          "source": "astronomer",
+          "description": "Manage local Airflow environment with Astro CLI (Docker and standalone modes). Use when the user wants to start, stop, or restart Airflow, view logs, query the Airflow API, troubleshoot, or fix environment issues. For project setup, see setting-up-astro-project.",
+          "url": "https://github.com/astronomer/agents/tree/main/skills/managing-astro-local-env",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        },
+        {
+          "id": "astronomer/setting-up-astro-project",
+          "name": "setting-up-astro-project",
+          "source": "astronomer",
+          "description": "Initialize and configure Astro/Airflow projects. Use when the user wants to create a new project, set up dependencies, configure connections/variables, or understand project structure. For running the local environment, see managing-astro-local-env.",
+          "url": "https://github.com/astronomer/agents/tree/main/skills/setting-up-astro-project",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        },
+        {
+          "id": "astronomer/troubleshooting-astro-deployments",
+          "name": "troubleshooting-astro-deployments",
+          "source": "astronomer",
+          "description": "Troubleshoot Astronomer production deployments with the Astro MCP (when connected) or the Astro CLI. Use when investigating deployment issues, viewing production logs, analyzing failures, or managing deployment environment variables.",
+          "url": "https://github.com/astronomer/agents/tree/main/skills/troubleshooting-astro-deployments",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": true
+        }
+      ],
+      "removed": []
+    },
+    {
+      "source": "clickhouse",
+      "repo": "clickhouse/agent-skills",
+      "kind": "official",
+      "index": "full",
+      "baseline": false,
+      "skill_count": 11,
+      "stars": 588,
+      "stars_delta": 4,
+      "added": [],
+      "updated": [
+        {
+          "id": "clickhouse/clickstack-otel-collector",
+          "name": "clickstack-otel-collector",
+          "source": "clickhouse",
+          "description": "Use when a user wants to wire an OpenTelemetry collector into a Managed ClickStack service on ClickHouse Cloud, either by deploying a new local collector (Docker run or Docker Compose) or by configuring their own existing collector, then send rich synthetic telemetry and verify it is visible in Cli…",
+          "url": "https://github.com/clickhouse/agent-skills/tree/main/skills/clickstack-otel-collector",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        }
+      ],
+      "removed": []
+    },
+    {
+      "source": "streamlit",
+      "repo": "streamlit/agent-skills",
+      "kind": "official",
+      "index": "full",
+      "baseline": false,
+      "skill_count": 1,
+      "stars": 226,
+      "stars_delta": 0,
+      "added": [],
+      "updated": [],
+      "removed": []
+    },
+    {
+      "source": "remotion",
+      "repo": "remotion-dev/skills",
+      "kind": "official",
+      "index": "full",
+      "baseline": false,
+      "skill_count": 14,
+      "stars": 9884,
+      "stars_delta": 306,
+      "added": [],
+      "updated": [],
+      "removed": []
+    },
+    {
+      "source": "mattpocock",
+      "repo": "mattpocock/skills",
+      "kind": "community",
+      "index": "full",
+      "baseline": false,
+      "skill_count": 39,
+      "stars": 353964,
+      "stars_delta": 4129,
+      "added": [],
+      "updated": [
+        {
+          "id": "mattpocock/wayfinder",
+          "name": "wayfinder",
+          "source": "mattpocock",
+          "description": "Plan a huge chunk of work (more than one agent session can hold) as a shared map of decision tickets on your issue tracker, and resolve them one at a time until the way to the destination is clear.",
+          "url": "https://github.com/mattpocock/skills/tree/main/skills/engineering/wayfinder",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        }
+      ],
+      "removed": []
+    },
+    {
+      "source": "superpowers",
+      "repo": "obra/superpowers",
+      "kind": "community",
+      "index": "full",
+      "baseline": false,
+      "skill_count": 15,
+      "stars": 341389,
+      "stars_delta": 2121,
+      "added": [],
+      "updated": [],
+      "removed": []
+    },
+    {
+      "source": "marketingskills",
+      "repo": "coreyhaines31/marketingskills",
+      "kind": "community",
+      "index": "full",
+      "baseline": false,
+      "skill_count": 53,
+      "stars": 67469,
+      "stars_delta": 697,
+      "added": [],
+      "updated": [
+        {
+          "id": "marketingskills/ads",
+          "name": "ads",
+          "source": "marketingskills",
+          "description": "When the user wants to plan, run, or fix paid ads on Google, Meta, and LinkedIn, or asks a judgement call on them: are ads worth it, which channel or budget split, why CPA rose, kill or keep a campaign. End with facts, hypotheses, and missing data; label unavailable inputs MISSING instead of estima…",
+          "url": "https://github.com/coreyhaines31/marketingskills/tree/main/skills/ads",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        }
+      ],
+      "removed": []
+    },
+    {
+      "source": "wshobson",
+      "repo": "wshobson/agents",
+      "kind": "community",
+      "index": "full",
+      "baseline": false,
+      "skill_count": 186,
+      "stars": 43994,
+      "stars_delta": 137,
+      "added": [],
+      "updated": [],
+      "removed": []
+    },
+    {
+      "source": "addyosmani",
+      "repo": "addyosmani/agent-skills",
+      "kind": "community",
+      "index": "full",
+      "baseline": false,
+      "skill_count": 26,
+      "stars": 125957,
+      "stars_delta": 625,
+      "added": [],
+      "updated": [
+        {
+          "id": "addyosmani/ci-cd-and-automation",
+          "name": "ci-cd-and-automation",
+          "source": "addyosmani",
+          "description": "Automates CI/CD pipeline setup. Use when setting up or modifying build and deployment pipelines. Use when you need to automate quality gates, configure test runners in CI, or establish deployment strategies.",
+          "url": "https://github.com/addyosmani/agent-skills/tree/main/skills/ci-cd-and-automation",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        },
+        {
+          "id": "addyosmani/constraint-driven-development",
+          "name": "constraint-driven-development",
+          "source": "addyosmani",
+          "description": "Establishes a project's quality bar as a written contract and stops agents quietly lowering it. Interviews the user on which dimensions matter, supplies sane default thresholds when they have no number in mind, records everything in CONSTRAINTS.md, and watches the diff for a weakened bar — new @ts-…",
+          "url": "https://github.com/addyosmani/agent-skills/tree/main/skills/constraint-driven-development",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        },
+        {
+          "id": "addyosmani/deprecation-and-migration",
+          "name": "deprecation-and-migration",
+          "source": "addyosmani",
+          "description": "Manages deprecation and migration. Use when removing old systems, APIs, or features. Use when migrating users from one implementation to another. Use when migrating a database schema in production, such as renaming or dropping a column without downtime (expand/contract). Use when deciding whether t…",
+          "url": "https://github.com/addyosmani/agent-skills/tree/main/skills/deprecation-and-migration",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        },
+        {
+          "id": "addyosmani/frontend-ui-engineering",
+          "name": "frontend-ui-engineering",
+          "source": "addyosmani",
+          "description": "Builds production-quality, accessible, responsive user-facing UIs. Use when building or modifying interfaces and pages, creating components, implementing layouts, meeting WCAG accessibility requirements, managing state, or when the output needs to look and feel production-quality rather than AI-gen…",
+          "url": "https://github.com/addyosmani/agent-skills/tree/main/skills/frontend-ui-engineering",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        }
+      ],
+      "removed": []
+    },
+    {
+      "source": "emilkowalski",
+      "repo": "emilkowalski/skills",
+      "kind": "community",
+      "index": "full",
+      "baseline": false,
+      "skill_count": 23,
+      "stars": 67036,
+      "stars_delta": 910,
+      "added": [
+        {
+          "id": "emilkowalski/ui-research",
+          "name": "ui-research",
+          "source": "emilkowalski",
+          "description": "Research a UI question before building — open the products, open-source components, and docs that solve it best, measure what they do (states, keyboard, motion, copy), and turn it into one recommendation with exact values for this project. Can deliver the result as a handoff prompt for another agen…",
+          "url": "https://github.com/emilkowalski/skills/tree/main/skills/ui-research",
+          "first_seen": "2026-12-21",
+          "last_changed": "2026-12-21"
+        }
+      ],
+      "updated": [
+        {
+          "id": "emilkowalski/ask-emil",
+          "name": "ask-emil",
+          "source": "emilkowalski",
+          "description": "Ask which skill or flow fits your situation. A router over the skills in this repo.",
+          "url": "https://github.com/emilkowalski/skills/tree/main/skills/ask-emil",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        }
+      ],
+      "removed": []
+    },
+    {
+      "source": "kskill",
+      "repo": "nomadamas/k-skill",
+      "kind": "community",
+      "index": "full",
+      "baseline": false,
+      "skill_count": 136,
+      "stars": 8731,
+      "stars_delta": 19,
+      "added": [],
+      "updated": [],
+      "removed": []
+    },
+    {
+      "source": "drawio",
+      "repo": "jgraph/drawio-mcp",
+      "kind": "official",
+      "index": "full",
+      "baseline": false,
+      "skill_count": 1,
+      "stars": 6011,
+      "stars_delta": 17,
+      "added": [],
+      "updated": [],
+      "removed": []
+    },
+    {
+      "source": "figma",
+      "repo": "figma/mcp-server-guide",
+      "kind": "official",
+      "index": "full",
+      "baseline": false,
+      "skill_count": 20,
+      "stars": 2648,
+      "stars_delta": 10,
+      "added": [],
+      "updated": [
+        {
+          "id": "figma/figma-code-workflows",
+          "name": "figma-code-workflows",
+          "source": "figma",
+          "description": "Import existing local projects, HTML files, or GitHub/GitLab/Azure DevOps repos into Figma as editable Design layers, runnable Code Layers, or standalone Code/Make files; pull repository updates into linked Figma code; fix imported previews. Requires a specified Figma output, by type or intent, or …",
+          "url": "https://github.com/figma/mcp-server-guide/tree/main/skills/figma-code-workflows",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": true
+        }
+      ],
+      "removed": []
+    },
+    {
+      "source": "obsidian",
+      "repo": "obsidianmd/obsidian-skills",
+      "kind": "official",
+      "index": "full",
+      "baseline": false,
+      "skill_count": 7,
+      "stars": 59455,
+      "stars_delta": 371,
+      "added": [],
+      "updated": [],
+      "removed": []
+    },
+    {
+      "source": "archify",
+      "repo": "tt-a1i/archify",
+      "kind": "community",
+      "index": "full",
+      "baseline": false,
+      "skill_count": 6,
+      "stars": 112776,
+      "stars_delta": 1236,
+      "added": [],
+      "updated": [
+        {
+          "id": "archify/archify-tuning",
+          "name": "archify-tuning",
+          "source": "archify",
+          "description": "Improve Archify diagram accuracy, visual quality and complete authoring speed with fewer repairs. Use for generation experiments or evaluating changes to layout, routing, diagnostics, authoring instructions and acceptance rules against actual diagrams and agent traces.",
+          "url": "https://github.com/tt-a1i/archify/tree/main/.agents/skills/archify-tuning",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        },
+        {
+          "id": "archify/test-value",
+          "name": "test-value",
+          "source": "archify",
+          "description": "Improve test value and feedback cost when auditing slow, flaky, redundant or brittle tests; choosing tests during implementation; or reviewing test changes before a commit or PR. Keep ordinary implementation and pre-commit use scoped to the affected behavior, not a repository-wide audit.",
+          "url": "https://github.com/tt-a1i/archify/tree/main/.agents/skills/test-value",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        },
+        {
+          "id": "archify/archify",
+          "name": "archify",
+          "source": "archify",
+          "description": "Use when visualizing requirements, Mermaid or code as architecture, workflow, sequence, data-flow, lifecycle/state, ERD, class, tree, timeline or waterfall diagrams. Show a complete behavior on canvas with distinct roles, the key guard or failure and the outcome. Use role sublabels and verified car…",
+          "url": "https://github.com/tt-a1i/archify/tree/main/archify",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": true
+        },
+        {
+          "id": "archify/archify-pr",
+          "name": "archify-pr",
+          "source": "archify",
+          "description": "Explain git branch changes, diffs, GitHub pull requests and GitLab merge requests with architecture, workflow, sequence, ERD or lifecycle diagrams. Offer optional diagrams for material architecture, flow, schema or async-state changes. Build and attach Camo-safe dual-theme story or static diagrams …",
+          "url": "https://github.com/tt-a1i/archify/tree/main/archify-pr",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": true
+        }
+      ],
+      "removed": []
+    },
+    {
+      "source": "mermaid-doc",
+      "repo": "spillwavesolutions/design-doc-mermaid",
+      "kind": "community",
+      "index": "full",
+      "baseline": false,
+      "skill_count": 1,
+      "stars": 198,
+      "stars_delta": 2,
+      "added": [],
+      "updated": [],
+      "removed": []
+    },
+    {
+      "source": "diagram-design",
+      "repo": "cathrynlavery/diagram-design",
+      "kind": "community",
+      "index": "full",
+      "baseline": false,
+      "skill_count": 1,
+      "stars": 83258,
+      "stars_delta": 708,
+      "added": [],
+      "updated": [
+        {
+          "id": "diagram-design/diagram-design",
+          "name": "diagram-design",
+          "source": "diagram-design",
+          "description": "Create branded architecture, architecture delta, IT current-state, flowchart, sequence, state machine, ER/data model, steps, timeline, git graph, swimlane, quadrant, radar/spider, polar chart (radial lollipop), loop/flywheel, nested, tree, org chart, layer stack, exploded axonometric, axonometric p…",
+          "url": "https://github.com/cathrynlavery/diagram-design/tree/main/skills/diagram-design",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        }
+      ],
+      "removed": []
+    },
+    {
+      "source": "excalidraw",
+      "repo": "coleam00/excalidraw-diagram-skill",
+      "kind": "community",
+      "index": "full",
+      "baseline": false,
+      "skill_count": 1,
+      "stars": 5470,
+      "stars_delta": 18,
+      "added": [],
+      "updated": [],
+      "removed": []
+    },
+    {
+      "source": "drawio-skill",
+      "repo": "agents365-ai/drawio-skill",
+      "kind": "community",
+      "index": "full",
+      "baseline": false,
+      "skill_count": 1,
+      "stars": 11353,
+      "stars_delta": 43,
+      "added": [],
+      "updated": [
+        {
+          "id": "drawio-skill/drawio-skill",
+          "name": "drawio-skill",
+          "source": "drawio-skill",
+          "description": "Create and edit draw.io/diagrams.net diagrams as editable `.drawio` files. Covers architecture, UML/ERD/sequence, BPMN, network, and swimlane views authored from a description or converted from code, IaC, SQL, and API schemas, plus sync, query, test, review, export, and publish of existing diagrams…",
+          "url": "https://github.com/agents365-ai/drawio-skill/tree/main/skills/drawio-skill",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        }
+      ],
+      "removed": []
+    },
+    {
+      "source": "softaworks",
+      "repo": "softaworks/agent-toolkit",
+      "kind": "community",
+      "index": "full",
+      "baseline": false,
+      "skill_count": 43,
+      "stars": 2797,
+      "stars_delta": 14,
+      "added": [],
+      "updated": [],
+      "removed": []
+    },
+    {
+      "source": "baoyu",
+      "repo": "jimliu/baoyu-skills",
+      "kind": "community",
+      "index": "full",
+      "baseline": false,
+      "skill_count": 23,
+      "stars": 28574,
+      "stars_delta": 98,
+      "added": [],
+      "updated": [],
+      "removed": []
+    },
+    {
+      "source": "explainer",
+      "repo": "iart-ai/explainer-video-skills",
+      "kind": "community",
+      "index": "full",
+      "baseline": false,
+      "skill_count": 6,
+      "stars": 282,
+      "stars_delta": 18,
+      "added": [],
+      "updated": [],
+      "removed": []
+    },
+    {
+      "source": "humanlayer",
+      "repo": "humanlayer/skills",
+      "kind": "community",
+      "index": "full",
+      "baseline": false,
+      "skill_count": 7,
+      "stars": 6156,
+      "stars_delta": 25,
+      "added": [],
+      "updated": [],
+      "removed": []
+    },
+    {
+      "source": "trailofbits",
+      "repo": "trailofbits/skills",
+      "kind": "community",
+      "index": "full",
+      "baseline": false,
+      "skill_count": 98,
+      "stars": 9067,
+      "stars_delta": 84,
+      "added": [],
+      "updated": [],
+      "removed": [
+        {
+          "id": "trailofbits/review-pr",
+          "name": "review-pr"
+        },
+        {
+          "id": "trailofbits/panel-review",
+          "name": "panel-review"
+        }
+      ]
+    },
+    {
+      "source": "kdense",
+      "repo": "k-dense-ai/scientific-agent-skills",
+      "kind": "community",
+      "index": "full",
+      "baseline": false,
+      "skill_count": 177,
+      "stars": 61131,
+      "stars_delta": 353,
+      "added": [],
+      "updated": [],
+      "removed": []
+    },
+    {
+      "source": "anatomy",
+      "repo": "wheresryan22/anatomy",
+      "kind": "community",
+      "index": "full",
+      "baseline": false,
+      "skill_count": 1,
+      "stars": 32102,
+      "stars_delta": 431,
+      "added": [],
+      "updated": [],
+      "removed": []
+    },
+    {
+      "source": "heygen-com-hyperframes",
+      "repo": "heygen-com/hyperframes",
+      "kind": "community",
+      "index": "full",
+      "baseline": false,
+      "skill_count": 23,
+      "stars": 111125,
+      "stars_delta": 2286,
+      "added": [],
+      "updated": [
+        {
+          "id": "heygen-com-hyperframes/changelog-video",
+          "name": "changelog-video",
+          "source": "heygen-com-hyperframes",
+          "description": "Turn a weekly changelog .md into a finished branded changelog video (square 1080, ~45-60s, Annie VO, animated brand background, mock-UI visualizations, lowkey captions). Use when the user provides a changelog/digest markdown and wants the weekly video, or says \"changelog video\". Self-contained — fo…",
+          "url": "https://github.com/heygen-com/hyperframes/tree/main/.agents/skills/changelog-video",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        },
+        {
+          "id": "heygen-com-hyperframes/hyperframes",
+          "name": "hyperframes",
+          "source": "heygen-com-hyperframes",
+          "description": "Read first to make, edit, animate or render any video with HyperFrames (HTML rendered to video), including launch films, explainers, music videos, charts, maps, vertical clips, title cards, captions and overlays. Holds the render contract, the work loop and what each kind of video needs.",
+          "url": "https://github.com/heygen-com/hyperframes/tree/main/skills/hyperframes",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        }
+      ],
+      "removed": [
+        {
+          "id": "heygen-com-hyperframes/registry-pinned-command",
+          "name": "registry-pinned-command"
+        }
+      ]
+    },
+    {
+      "source": "larksuite-cli",
+      "repo": "larksuite/cli",
+      "kind": "community",
+      "index": "full",
+      "baseline": false,
+      "skill_count": 26,
+      "stars": 18447,
+      "stars_delta": 22,
+      "added": [],
+      "updated": [],
+      "removed": [
+        {
+          "id": "larksuite-cli/lark-demo",
+          "name": "lark-demo"
+        },
+        {
+          "id": "larksuite-cli/bad-skill",
+          "name": "bad-skill"
+        },
+        {
+          "id": "larksuite-cli/bad-skill-no-frontmatter",
+          "name": "bad-skill-no-frontmatter"
+        },
+        {
+          "id": "larksuite-cli/bad-skill-unclosed-frontmatter",
+          "name": "bad-skill-unclosed-frontmatter"
+        },
+        {
+          "id": "larksuite-cli/good-skill",
+          "name": "good-skill"
+        },
+        {
+          "id": "larksuite-cli/good-skill-complex",
+          "name": "good-skill-complex"
+        },
+        {
+          "id": "larksuite-cli/good-skill-minimal",
+          "name": "good-skill-minimal"
+        },
+        {
+          "id": "larksuite-cli/cli-e2e-testcase-writer",
+          "name": "cli-e2e-testcase-writer"
+        }
+      ]
+    },
+    {
+      "source": "leonxlnx-taste-skill",
+      "repo": "Leonxlnx/taste-skill",
+      "kind": "community",
+      "index": "full",
+      "baseline": false,
+      "skill_count": 17,
+      "stars": 131745,
+      "stars_delta": 1697,
+      "added": [
+        {
+          "id": "leonxlnx-taste-skill/taste-copywriting",
+          "name": "taste-copywriting",
+          "source": "leonxlnx-taste-skill",
+          "description": "Write or edit website and interface copy in ordinary language. Use for landing pages, portfolios, product descriptions, navigation, buttons, forms, errors and dashboards. Keep facts precise and match the reader's language. Works independently of the design skill.",
+          "url": "https://github.com/Leonxlnx/taste-skill/tree/main/skills/taste-copywriting",
+          "first_seen": "2026-12-21",
+          "last_changed": "2026-12-21"
+        },
+        {
+          "id": "leonxlnx-taste-skill/taste-brand-mark",
+          "name": "taste-brand-mark",
+          "source": "leonxlnx-taste-skill",
+          "description": "Construct a one-colour logo, wordmark, lockups and favicon for a client whose page has no existing identity.",
+          "url": "https://github.com/Leonxlnx/taste-skill/tree/main/skills/taste-skill/subskills/brand-mark",
+          "first_seen": "2026-12-21",
+          "last_changed": "2026-12-21"
+        },
+        {
+          "id": "leonxlnx-taste-skill/taste-style-character",
+          "name": "taste-style-character",
+          "source": "leonxlnx-taste-skill",
+          "description": "Use with character directions in Taste Skill for original figures that teach an interaction or react to state.",
+          "url": "https://github.com/Leonxlnx/taste-skill/tree/main/skills/taste-skill/subskills/character",
+          "first_seen": "2026-12-21",
+          "last_changed": "2026-12-21"
+        },
+        {
+          "id": "leonxlnx-taste-skill/taste-data-picture",
+          "name": "taste-data-picture",
+          "source": "leonxlnx-taste-skill",
+          "description": "Make a page claim visible as a time trace, comparison, range, schedule or meter. Use it when the reader needs to see a relationship between quantities or events.",
+          "url": "https://github.com/Leonxlnx/taste-skill/tree/main/skills/taste-skill/subskills/data-picture",
+          "first_seen": "2026-12-21",
+          "last_changed": "2026-12-21"
+        },
+        {
+          "id": "leonxlnx-taste-skill/taste-illustrate",
+          "name": "taste-illustrate",
+          "source": "leonxlnx-taste-skill",
+          "description": "Draw a product, its output or a game's world for a drawn page (a game, a mascot app, an illustrated brand) when suitable artwork is missing. Never for a photographic page.",
+          "url": "https://github.com/Leonxlnx/taste-skill/tree/main/skills/taste-skill/subskills/illustrate",
+          "first_seen": "2026-12-21",
+          "last_changed": "2026-12-21"
+        },
+        {
+          "id": "leonxlnx-taste-skill/taste-image-direction",
+          "name": "taste-image-direction",
+          "source": "leonxlnx-taste-skill",
+          "description": "Compose local photographs into an editorial sequence for a place, project or product. Use it when crop, scale and the relationship between frames can show more than a uniform gallery.",
+          "url": "https://github.com/Leonxlnx/taste-skill/tree/main/skills/taste-skill/subskills/image-direction",
+          "first_seen": "2026-12-21",
+          "last_changed": "2026-12-21"
+        },
+        {
+          "id": "leonxlnx-taste-skill/taste-style-index",
+          "name": "taste-style-index",
+          "source": "leonxlnx-taste-skill",
+          "description": "Use with index directions in Taste Skill for a portfolio, catalogue, publication or schedule.",
+          "url": "https://github.com/Leonxlnx/taste-skill/tree/main/skills/taste-skill/subskills/index",
+          "first_seen": "2026-12-21",
+          "last_changed": "2026-12-21"
+        },
+        {
+          "id": "leonxlnx-taste-skill/taste-mascot",
+          "name": "taste-mascot",
+          "source": "leonxlnx-taste-skill",
+          "description": "Draw an original SVG brand character and a small family of poses when a landing page has a recurring role for a host or guide.",
+          "url": "https://github.com/Leonxlnx/taste-skill/tree/main/skills/taste-skill/subskills/mascot",
+          "first_seen": "2026-12-21",
+          "last_changed": "2026-12-21"
+        },
+        {
+          "id": "leonxlnx-taste-skill/taste-style-objects",
+          "name": "taste-style-objects",
+          "source": "leonxlnx-taste-skill",
+          "description": "Use with object directions in Taste Skill for a product, material sample or still life.",
+          "url": "https://github.com/Leonxlnx/taste-skill/tree/main/skills/taste-skill/subskills/objects",
+          "first_seen": "2026-12-21",
+          "last_changed": "2026-12-21"
+        },
+        {
+          "id": "leonxlnx-taste-skill/taste-style-operations",
+          "name": "taste-style-operations",
+          "source": "leonxlnx-taste-skill",
+          "description": "Use with Taste Skill operations directions for scheduling, reconciliation, allocation, monitoring or review.",
+          "url": "https://github.com/Leonxlnx/taste-skill/tree/main/skills/taste-skill/subskills/operations",
+          "first_seen": "2026-12-21",
+          "last_changed": "2026-12-21"
+        },
+        {
+          "id": "leonxlnx-taste-skill/taste-style-photographic",
+          "name": "taste-style-photographic",
+          "source": "leonxlnx-taste-skill",
+          "description": "Frame photos or film for Taste Skill on phones and desktops.",
+          "url": "https://github.com/Leonxlnx/taste-skill/tree/main/skills/taste-skill/subskills/photographic",
+          "first_seen": "2026-12-21",
+          "last_changed": "2026-12-21"
+        },
+        {
+          "id": "leonxlnx-taste-skill/taste-style-print",
+          "name": "taste-style-print",
+          "source": "leonxlnx-taste-skill",
+          "description": "Use with print directions in Taste Skill for posters, publications and invitations.",
+          "url": "https://github.com/Leonxlnx/taste-skill/tree/main/skills/taste-skill/subskills/print",
+          "first_seen": "2026-12-21",
+          "last_changed": "2026-12-21"
+        },
+        {
+          "id": "leonxlnx-taste-skill/taste-style-signal",
+          "name": "taste-style-signal",
+          "source": "leonxlnx-taste-skill",
+          "description": "Use with signal directions in Taste Skill for software marketing, sound and data examples.",
+          "url": "https://github.com/Leonxlnx/taste-skill/tree/main/skills/taste-skill/subskills/signal",
+          "first_seen": "2026-12-21",
+          "last_changed": "2026-12-21"
+        },
+        {
+          "id": "leonxlnx-taste-skill/taste-style-space",
+          "name": "taste-style-space",
+          "source": "leonxlnx-taste-skill",
+          "description": "Frame architecture, venues and routes in Taste Skill.",
+          "url": "https://github.com/Leonxlnx/taste-skill/tree/main/skills/taste-skill/subskills/space",
+          "first_seen": "2026-12-21",
+          "last_changed": "2026-12-21"
+        },
+        {
+          "id": "leonxlnx-taste-skill/taste-style-type",
+          "name": "taste-style-type",
+          "source": "leonxlnx-taste-skill",
+          "description": "Use for type directions in Taste Skill and pages led by lettering.",
+          "url": "https://github.com/Leonxlnx/taste-skill/tree/main/skills/taste-skill/subskills/type",
+          "first_seen": "2026-12-21",
+          "last_changed": "2026-12-21"
+        },
+        {
+          "id": "leonxlnx-taste-skill/taste-style-workspace",
+          "name": "taste-style-workspace",
+          "source": "leonxlnx-taste-skill",
+          "description": "Use with workspace directions in Taste Skill for editors, settings, dashboards and queues.",
+          "url": "https://github.com/Leonxlnx/taste-skill/tree/main/skills/taste-skill/subskills/workspace",
+          "first_seen": "2026-12-21",
+          "last_changed": "2026-12-21"
+        }
+      ],
+      "updated": [
+        {
+          "id": "leonxlnx-taste-skill/design-taste-frontend",
+          "name": "design-taste-frontend",
+          "source": "leonxlnx-taste-skill",
+          "description": "Design, build or critique distinctive websites, landing pages, product pages, portfolios and working web dashboards. Use for new frontend work, redesigns or generic AI-looking UI. Includes brief-specific art direction, plain language and a local responsive browser check.",
+          "url": "https://github.com/Leonxlnx/taste-skill/tree/main/skills/taste-skill",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": true
+        }
+      ],
+      "removed": []
+    },
+    {
+      "source": "juliusbrussee-caveman",
+      "repo": "JuliusBrussee/caveman",
+      "kind": "community",
+      "index": "full",
+      "baseline": false,
+      "skill_count": 22,
+      "stars": 127883,
+      "stars_delta": 768,
+      "added": [],
+      "updated": [],
+      "removed": []
+    },
+    {
+      "source": "vercel-labs-skills",
+      "repo": "vercel-labs/skills",
+      "kind": "official",
+      "index": "full",
+      "baseline": false,
+      "skill_count": 3,
+      "stars": 44466,
+      "stars_delta": 502,
+      "added": [],
+      "updated": [
+        {
+          "id": "vercel-labs-skills/find-skills",
+          "name": "find-skills",
+          "source": "vercel-labs-skills",
+          "description": "Helps users discover and install agent skills. Use when the user asks to find or install a skill, or asks whether one exists for a task. Skip ordinary how-to questions that need no new capability.",
+          "url": "https://github.com/vercel-labs/skills/tree/main/skills/find-skills",
+          "first_seen": "2026-12-17",
+          "last_changed": "2026-12-21",
+          "desc_changed": false
+        }
+      ],
+      "removed": []
+    },
+    {
+      "source": "google-agents-cli",
+      "repo": "google/agents-cli",
+      "kind": "community",
+      "index": "full",
+      "baseline": true,
+      "skill_count": 9,
+      "stars": 6619,
+      "stars_delta": null,
+      "added": [],
+      "updated": [],
+      "removed": []
+    },
+    {
+      "source": "affaan-m-ecc",
+      "repo": "affaan-m/ECC",
+      "kind": "community",
+      "index": "full",
+      "baseline": true,
+      "skill_count": 332,
+      "stars": 325822,
+      "stars_delta": null,
+      "added": [],
+      "updated": [],
+      "removed": []
+    },
+    {
+      "source": "vercel-labs-agent-browser",
+      "repo": "vercel-labs/agent-browser",
+      "kind": "official",
+      "index": "full",
+      "baseline": true,
+      "skill_count": 13,
+      "stars": 56610,
+      "stars_delta": null,
+      "added": [],
+      "updated": [],
+      "removed": []
+    },
+    {
+      "source": "gamedev-skills-awesome-gamedev-agent-ski",
+      "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+      "kind": "community",
+      "index": "full",
+      "baseline": true,
+      "skill_count": 83,
+      "stars": 16892,
+      "stars_delta": null,
+      "added": [],
+      "updated": [],
+      "removed": []
+    },
+    {
+      "source": "higgsfield-ai-skills",
+      "repo": "higgsfield-ai/skills",
+      "kind": "community",
+      "index": "full",
+      "baseline": true,
+      "skill_count": 9,
+      "stars": 2233,
       "stars_delta": null,
       "added": [],
       "updated": [],
