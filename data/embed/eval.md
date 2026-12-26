@@ -3,14 +3,14 @@
 ## 손으로 그린 화면 그림을 보고 실제 앱 화면으로 개발해 주는 거
 - 0.870 sickn33/mobile-developer — 모바일 앱 개발자
 - 0.868 openai/figma-generate-design — 앱 화면·페이지를 Figma 디자인으로 변환
+- 0.868 backnotprop-pstack/create-verification-skill — 프로젝트 검증 스킬 생성
 - 0.868 openai/render-deploy — 코드 분석 후 render.yaml 만들어 Render에 배포
 - 0.866 sickn33/tastegate — AI 티 안 나는 프론트엔드 만들고 브라우저로 증명
+- 0.864 sickn33/ios-build-and-test — 맥에서 iOS 빌드·테스트·스크린샷
 - 0.863 sickn33/electron-drive-skill — Electron 앱을 띄워 직접 조작·확인
 - 0.863 excalidraw/excalidraw-diagram — 손그림 느낌의 Excalidraw 다이어그램 생성
 - 0.863 sickn33/appium-skill — Appium 모바일 자동화 스크립트 생성
 - 0.862 sickn33/screenshots — 마케팅용 앱 스크린샷 생성
-- 0.862 sickn33/makepad-skills — Makepad UI 개발(Rust)
-- 0.862 figma/figma-generate-design — Figma 공식: 코드·페이지를 Figma 디자인으로
 
 ## 영상에 넣을 다이어그램 애니메이션 만들고 싶어
 - 0.895 sickn33/diagram-animation — 다이어그램 애니메이션
@@ -76,13 +76,13 @@
 - 0.909 github/security-review — 보안 연구자처럼 코드 보안 점검
 - 0.909 sickn33/sast-scanning — 정적 애플리케이션 보안 테스트
 - 0.903 sickn33/hunt-cicd — CI/CD 파이프라인 취약점 찾기(승인된 테스트용, 설명이 간략함)
+- 0.899 affaan-m-ecc/security-scan — Claude Code 설정 보안 검사
 - 0.898 sickn33/code-audit — 소스코드 보안 리뷰(승인된 범위)
 - 0.897 sickn33/hunt-nextjs — Next.js 특화 취약점 찾기(승인된 테스트용, 설명이 간략함)
 - 0.895 addyosmani/security-and-hardening — 보안 강화
 - 0.893 sickn33/hunt-ssrf — SSRF 취약점 찾기(승인된 테스트용)
 - 0.892 sickn33/security-scanning-security-sast — SAST 정적 보안 분석
 - 0.891 trailofbits/codeql — CodeQL 보안 취약점 스캔
-- 0.889 sickn33/vulnerability-scanning — 시스템·의존성 CVE 취약점 스캔
 
 ## 유튜브 쇼츠 대본 쓰기
 - 0.856 sickn33/youtube-shorts-originality-firstframe-audit — 유튜브 쇼츠 업로드 전 첫 프레임 점검
@@ -104,9 +104,9 @@
 - 0.867 github/roundup — 맞춤 현황 브리핑
 - 0.865 composio/skill-share — 새 스킬을 만들고 Slack으로 팀에 자동 공유
 - 0.863 sickn33/sendgrid-automation — SendGrid 이메일 발송 자동화(Composio)
+- 0.862 backnotprop-pstack/bro — 쉬운 말로 다시 설명
 - 0.862 softaworks/writing-clearly-and-concisely — 명확하고 간결한 글쓰기
 - 0.861 github/boost-prompt — 프롬프트를 질문하며 다듬기
-- 0.860 mattpocock/wait-what — 방금 설명 다시 하기
 
 ## 데이터 파이프라인 만들고 매일 자동으로 돌리기
 - 0.869 sickn33/data-engineer — 데이터 엔지니어
@@ -129,8 +129,8 @@
 - 0.859 sickn33/ii-commons — arXiv·PubMed·미국 정책 문서 검색
 - 0.858 sickn33/boring-marketing-keyword-research — 키워드 리서치·콘텐츠 브리프
 - 0.857 anthropic-kwp/synthesize-research — 사용자 리서치 종합
-- 0.856 affaan-m-ecc/scientific-thinking-literature-review — 체계적 문헌 고찰
 - 0.855 sickn33/infinite-gratitude — 여러 갈래 조사를 조율해 하나의 보고서로
+- 0.855 kdense/literature-review — 체계적 문헌 고찰 수행
 
 ## 웹사이트 느린 원인 찾기
 - 0.873 sickn33/optimize-react — 느린 React·Next.js 화면 측정·개선
@@ -140,33 +140,33 @@
 - 0.868 sickn33/why-did-this-post-flop — SNS 게시물 부진 원인 진단
 - 0.867 sickn33/nextjs-seo-indexing — Next.js 색인·크롤링 문제 해결
 - 0.867 sickn33/seo-forensic-incident-response — 검색 유입 급락 원인 조사와 복구 계획
+- 0.867 sickn33/pg-incident — PostgreSQL 장애 진단
 - 0.867 sickn33/hunt-brute-force — 요청 횟수 제한 누락 찾기(승인된 테스트용, 설명이 간략함)
 - 0.866 google/bigquery-troubleshooting — BigQuery 오류·성능 문제 원인 분석
-- 0.865 sickn33/hunt-html-injection — HTML 인젝션 찾기(승인된 테스트용, 설명이 간략함)
 
 ## PPT 발표 자료 예쁘게 만들기
 - 0.886 sickn33/impress — LibreOffice Impress 발표 자료 작업
 - 0.877 sickn33/nanobanana-ppt-skills — AI로 PPT 자동 생성
 - 0.875 sickn33/python-pptx-generator — python-pptx로 파워포인트 생성 스크립트 작성
+- 0.875 nextlevelbuilder-ui-ux-pro-max-skill/slides — 전략적 HTML 발표 자료
 - 0.874 sickn33/frontend-slides — 애니메이션 HTML 발표자료
 - 0.869 gworkspace/recipe-create-presentation — 새 구글 슬라이드 발표 자료 만들기
 - 0.869 composio/pptx — PowerPoint 프레젠테이션 생성·편집·분석
 - 0.868 sickn33/2slides-ppt-generator — 2slides API로 AI 발표 자료 생성
 - 0.867 softaworks/marp-slide — Marp로 발표 슬라이드 만들기
 - 0.867 anthropic-fin/pptx-author — PPT 파일 직접 생성
-- 0.866 sickn33/onboard — 프로젝트 자료로 개요와 목표 계획 만들기
 
 ## 고객 문의 답변 자동화
 - 0.879 sickn33/ask-human-expert — 실제 전문가에게 질문하기
 - 0.879 sickn33/zendesk-automation — Zendesk 고객지원 자동화(Composio MCP)
 - 0.867 sickn33/trtc-ai-service — TRTC AI 고객상담 만들기
+- 0.866 sickn33/skipcalls-receptionist — AI 전화 응대 설정(유료 서비스)
 - 0.866 sickn33/intercom-automation — Intercom 고객 대화 자동화(Composio MCP)
 - 0.864 anthropic-kwp/draft-response — 고객 응대 답변 작성
 - 0.862 sickn33/helpdesk-automation — HelpDesk 고객지원 자동화(Composio MCP)
 - 0.862 sickn33/freshdesk-automation — Freshdesk 헬프데스크 자동화(Composio MCP)
 - 0.861 anthropic-kwp/customer-voice — 고객 목소리 모으기
 - 0.860 anthropic-kwp/ticket-deflector — 고객 문의 자동 답변
-- 0.860 sickn33/faq-generator — 실제 질문과 답변 사실로 FAQ 만들기
 
 ## 주식 차트 분석
 - 0.870 kskill/government-bond-analysis — 한·미 국채 금리 분석
@@ -187,22 +187,22 @@
 - 0.852 sickn33/screenshots — 마케팅용 앱 스크린샷 생성
 - 0.852 sickn33/landing-page-design — 전환 중심 랜딩 페이지 기획·제작
 - 0.850 sickn33/landing-page-generator — 전환율 높은 랜딩 페이지 생성(Next.js+Tailwind)
-- 0.848 wshobson/brand-landingpage — 브랜드 중심 랜딩 페이지
 - 0.844 github/latchshot-page-capture — 웹페이지 캡처
 - 0.842 github/landing-page-conversion-audit — 랜딩 페이지 전환율 점검
 - 0.839 sickn33/ui-from-screenshot — 스크린샷·목업을 실제 UI로
+- 0.838 github/ui-screenshots — 웹앱 스크린샷 캡처
 
 ## 카카오톡 대화 내보내기 분석
 - 0.852 kskill/korean-humanizer — AI 티 나는 한국어 글을 자연스럽게 고쳐쓰기
 - 0.851 sickn33/boring-marketing-speed-to-lead — 부재중 전화·응답 속도 분석
 - 0.847 sickn33/dopamine-talk — AI 답변의 군더더기 줄이기
 - 0.847 softaworks/difficult-workplace-conversations — 어려운 직장 대화 준비
+- 0.847 backnotprop-pstack/ketchup — 그동안 바뀐 것 따라잡기
 - 0.846 sickn33/boring-marketing-audience-research — 공개 대화로 고객 세그먼트·언어 조사
+- 0.846 sickn33/smart-voice — 음성으로 들을 답변 다듬기
 - 0.843 sickn33/cc-skill-strategic-compact — 대화 압축 전 체크포인트 만들기
 - 0.843 kskill/multi-asset-morning-briefing — 멀티에셋 모닝 시황 브리핑
 - 0.842 mattpocock/wait-what — 방금 설명 다시 하기
-- 0.841 sickn33/developer-listening — 개발자 여론 모니터링
-- 0.841 humanlayer/show-me — 지금 주제를 간단한 그림·HTML로 시각적으로 설명
 
 ## 노션에 회의록 정리
 - 0.888 sickn33/meeting-notes — 메모를 회의록으로
@@ -225,8 +225,8 @@
 - 0.872 sickn33/pytest-skill — pytest 운영급 테스트 생성
 - 0.871 sickn33/selenium-skill — Selenium WebDriver 자동화 테스트 생성
 - 0.870 sickn33/agentic-verify — 파이썬 변경이 테스트로 잡히는지 확인(뮤테이션)
-- 0.869 affaan-m-ecc/python-testing — pytest 테스트 모범 사례
 - 0.867 github/boost-prompt — 프롬프트를 질문하며 다듬기
+- 0.867 wshobson/temporal-python-testing — Temporal 워크플로 파이썬 테스트
 
 ## 아키텍처 그림 그려줘
 - 0.867 archify/archify — 아키텍처·흐름·ERD 등 다이어그램을 인터랙티브 HTML로 생성
