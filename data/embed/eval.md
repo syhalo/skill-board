@@ -15,13 +15,13 @@
 ## 영상에 넣을 다이어그램 애니메이션 만들고 싶어
 - 0.895 sickn33/diagram-animation — 다이어그램 애니메이션
 - 0.890 explainer/diagram-animation — 다이어그램·차트를 단계별로 움직이는 애니메이션으로
-- 0.873 archify/archify — 아키텍처·흐름·ERD 등 다이어그램을 인터랙티브 HTML로 생성
 - 0.872 explainer/whiteboard-animation — 손으로 그려지는 화이트보드 설명 영상 만들기
 - 0.868 github/drawio — draw.io 다이어그램 생성 후 PNG/SVG/PDF로 내보내기
 - 0.867 sickn33/whiteboard-animation — 화이트보드 애니메이션
 - 0.864 sickn33/chart-animation — 차트 애니메이션 영상 만들기
 - 0.864 sickn33/manim — Manim 수학 애니메이션
 - 0.863 sickn33/animated-infographic — 애니메이션 인포그래픽 만들기
+- 0.862 archify/archify — 아키텍처·흐름·ERD 등 다이어그램을 인터랙티브 HTML로 생성
 - 0.862 sickn33/audiogram — 팟캐스트를 오디오그램 영상으로
 
 ## 회의 녹음 파일을 글로 정리하고 할 일 뽑기
@@ -62,6 +62,7 @@
 
 ## PDF 계약서에서 중요한 조항 찾아 요약
 - 0.872 sickn33/verify-document — 문서(PDF·이미지) 위변조 흔적 확인
+- 0.872 affaan-m-ecc/master-agreement-generator — 기본 계약서 초안 생성
 - 0.865 anthropic-legal/vendor-agreement-review — 공급 계약 검토 참고
 - 0.864 anthropic-kwp/review-contract — 계약서 검토·레드라인 작성
 - 0.864 anthropic-legal/ip-clause-review — 계약서 지식재산 조항 검토
@@ -70,7 +71,6 @@
 - 0.859 sickn33/contract-document-renewal — 계약 갱신 등록부
 - 0.859 sickn33/csvw-metadata-contract-testing — CSVW 메타데이터 계약 테스트
 - 0.858 anthropic-kwp/vendor-check — 공급업체 계약 현황 확인
-- 0.857 openai/pdf — 레이아웃이 중요한 PDF 읽기·생성·검토
 
 ## 코드에 보안 취약점 있는지 검사
 - 0.909 github/security-review — 보안 연구자처럼 코드 보안 점검
@@ -80,25 +80,26 @@
 - 0.897 sickn33/hunt-nextjs — Next.js 특화 취약점 찾기(승인된 테스트용, 설명이 간략함)
 - 0.895 addyosmani/security-and-hardening — 보안 강화
 - 0.893 sickn33/hunt-ssrf — SSRF 취약점 찾기(승인된 테스트용)
+- 0.893 affaan-m-ecc/security-scan — Claude Code 설정 보안 검사(일본어)
 - 0.892 sickn33/security-scanning-security-sast — SAST 정적 보안 분석
 - 0.891 trailofbits/codeql — CodeQL 보안 취약점 스캔
-- 0.889 sickn33/vulnerability-scanning — 시스템·의존성 CVE 취약점 스캔
 
 ## 유튜브 쇼츠 대본 쓰기
+- 0.856 sickn33/youtube-shorts-originality-firstframe-audit — 유튜브 쇼츠 업로드 전 첫 프레임 점검
 - 0.853 sickn33/short-form-video — 숏폼 영상 제작
 - 0.849 sickn33/lanshu-create-ai-presenter-video — AI 발표자 설명 영상 만들기
+- 0.846 higgsfield-ai-skills/higgsfield-youtube-thumbnail — 유튜브 썸네일·세로 영상 커버 제작(유료 서비스)
 - 0.846 sickn33/youtube-seo — 유튜브 제목·챕터·홍보 글 작성
 - 0.842 explainer/repo-launch-video — 저장소로 출시 소개 영상 만들기
 - 0.841 sickn33/ldraw-write-plans — LDraw 모델 계획 파일 작성
 - 0.841 wshobson/shot-sheet-qc — 영상 계획 대비 결과물 품질 점검
 - 0.838 sickn33/content-creator — 대상별 콘텐츠 작성·검토
 - 0.837 sickn33/ldraw-recipes-and-python — 파이썬으로 LDraw 강조·검사
-- 0.837 sickn33/onboard — 프로젝트 자료로 개요와 목표 계획 만들기
-- 0.835 kskill/korean-humanizer — AI 티 나는 한국어 글을 자연스럽게 고쳐쓰기
 
 ## 슬랙 메시지 자동으로 요약해서 보내기
 - 0.887 anthropic-kwp/slack-messaging — 슬랙 메시지 잘 쓰기
 - 0.885 sickn33/slack-automation — 슬랙 워크스페이스 작업 자동화(Composio)
+- 0.873 vercel-labs-agent-browser/slack — 브라우저 자동화로 Slack 사용
 - 0.869 sickn33/telegram-automation — 텔레그램 자동화
 - 0.867 github/roundup — 맞춤 현황 브리핑
 - 0.865 composio/skill-share — 새 스킬을 만들고 Slack으로 팀에 자동 공유
@@ -106,7 +107,6 @@
 - 0.862 softaworks/writing-clearly-and-concisely — 명확하고 간결한 글쓰기
 - 0.861 github/boost-prompt — 프롬프트를 질문하며 다듬기
 - 0.860 mattpocock/wait-what — 방금 설명 다시 하기
-- 0.859 sickn33/mailtrap-sending-emails — Mailtrap으로 실제 이메일 발송 설정·문제 해결
 
 ## 데이터 파이프라인 만들고 매일 자동으로 돌리기
 - 0.869 sickn33/data-engineer — 데이터 엔지니어
@@ -129,8 +129,8 @@
 - 0.859 sickn33/ii-commons — arXiv·PubMed·미국 정책 문서 검색
 - 0.858 sickn33/boring-marketing-keyword-research — 키워드 리서치·콘텐츠 브리프
 - 0.857 anthropic-kwp/synthesize-research — 사용자 리서치 종합
+- 0.857 affaan-m-ecc/scientific-thinking-literature-review — 체계적 문헌 고찰(일본어)
 - 0.855 sickn33/infinite-gratitude — 여러 갈래 조사를 조율해 하나의 보고서로
-- 0.855 kdense/literature-review — 체계적 문헌 고찰 수행
 
 ## 웹사이트 느린 원인 찾기
 - 0.873 sickn33/optimize-react — 느린 React·Next.js 화면 측정·개선
@@ -225,11 +225,11 @@
 - 0.872 sickn33/pytest-skill — pytest 운영급 테스트 생성
 - 0.871 sickn33/selenium-skill — Selenium WebDriver 자동화 테스트 생성
 - 0.870 sickn33/agentic-verify — 파이썬 변경이 테스트로 잡히는지 확인(뮤테이션)
+- 0.869 affaan-m-ecc/python-testing — pytest 테스트 모범 사례
 - 0.867 github/boost-prompt — 프롬프트를 질문하며 다듬기
-- 0.867 wshobson/temporal-python-testing — Temporal 워크플로 파이썬 테스트
 
 ## 아키텍처 그림 그려줘
-- 0.873 archify/archify — 아키텍처·흐름·ERD 등 다이어그램을 인터랙티브 HTML로 생성
+- 0.867 archify/archify — 아키텍처·흐름·ERD 등 다이어그램을 인터랙티브 HTML로 생성
 - 0.865 github/architecture-blueprint-generator — 코드베이스를 분석해 아키텍처 설계 문서와 그림 생성
 - 0.865 excalidraw/excalidraw-diagram — 손그림 느낌의 Excalidraw 다이어그램 생성
 - 0.865 anatomy/anatomy — 기술 개념을 기계 도면 같은 아이소메트릭 SVG 그림으로 설명
