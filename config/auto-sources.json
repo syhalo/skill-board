@@ -88,5 +88,50 @@
     "index": "full",
     "auto": true,
     "added": "2026-12-21"
+  },
+  {
+    "id": "prisma-skills",
+    "repo": "prisma/skills",
+    "kind": "official",
+    "label": "prisma/skills",
+    "index": "full",
+    "auto": true,
+    "added": "2026-12-26"
+  },
+  {
+    "id": "pbakaus-impeccable",
+    "repo": "pbakaus/impeccable",
+    "kind": "community",
+    "label": "pbakaus/impeccable",
+    "index": "full",
+    "auto": true,
+    "added": "2026-12-26"
+  },
+  {
+    "id": "backnotprop-pstack",
+    "repo": "backnotprop/pstack",
+    "kind": "community",
+    "label": "backnotprop/pstack",
+    "index": "full",
+    "auto": true,
+    "added": "2026-12-26"
+  },
+  {
+    "id": "expo-skills",
+    "repo": "expo/skills",
+    "kind": "official",
+    "label": "expo/skills",
+    "index": "full",
+    "auto": true,
+    "added": "2026-12-26"
+  },
+  {
+    "id": "nextlevelbuilder-ui-ux-pro-max-skill",
+    "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+    "kind": "community",
+    "label": "nextlevelbuilder/ui-ux-pro-max-skill",
+    "index": "full",
+    "auto": true,
+    "added": "2026-12-26"
   }
 ]
