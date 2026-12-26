@@ -80,9 +80,9 @@
 - 0.897 sickn33/hunt-nextjs — Next.js 특화 취약점 찾기(승인된 테스트용, 설명이 간략함)
 - 0.895 addyosmani/security-and-hardening — 보안 강화
 - 0.893 sickn33/hunt-ssrf — SSRF 취약점 찾기(승인된 테스트용)
-- 0.893 affaan-m-ecc/security-scan — Claude Code 설정 보안 검사(일본어)
 - 0.892 sickn33/security-scanning-security-sast — SAST 정적 보안 분석
 - 0.891 trailofbits/codeql — CodeQL 보안 취약점 스캔
+- 0.889 sickn33/vulnerability-scanning — 시스템·의존성 CVE 취약점 스캔
 
 ## 유튜브 쇼츠 대본 쓰기
 - 0.856 sickn33/youtube-shorts-originality-firstframe-audit — 유튜브 쇼츠 업로드 전 첫 프레임 점검
@@ -129,7 +129,7 @@
 - 0.859 sickn33/ii-commons — arXiv·PubMed·미국 정책 문서 검색
 - 0.858 sickn33/boring-marketing-keyword-research — 키워드 리서치·콘텐츠 브리프
 - 0.857 anthropic-kwp/synthesize-research — 사용자 리서치 종합
-- 0.857 affaan-m-ecc/scientific-thinking-literature-review — 체계적 문헌 고찰(일본어)
+- 0.856 affaan-m-ecc/scientific-thinking-literature-review — 체계적 문헌 고찰
 - 0.855 sickn33/infinite-gratitude — 여러 갈래 조사를 조율해 하나의 보고서로
 
 ## 웹사이트 느린 원인 찾기
