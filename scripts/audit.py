@@ -2,8 +2,8 @@
 """skills.sh 보안 검사 결과(Gen Agent Trust Hub · Socket · Snyk)를 스킬마다 붙인다.
 
 `npx skills add` 가 설치 직전에 보여 주는 것과 같은 공개 결과를 쓴다 (참고용 · 검사 안 된 스킬은 표시 없음).
-  risk : 치명적(critical) 판정이 있거나, 두 기관 이상이 high 이상  → 사이트 기본 화면에서 숨김 + '보안 경고'
-  warn : 한 기관이라도 high 또는 medium                            → '보안 주의' 배지
+  risk : 두 기관 이상이 high/critical 로 일치  → 사이트 기본 화면에서 숨김 + '보안 경고'
+  warn : 한 기관만 high/critical                → '보안 주의' 배지
 출력: catalog.json 의 skills[].sec ("risk"|"warn"), sources[].sec = {checked, warn, risk}
 """
 from __future__ import annotations
@@ -55,17 +55,17 @@ def provider_level(a: dict) -> str:
 
 def classify(providers: dict | None) -> str | None:
     """None = 검사 결과 없음, "ok", "warn", "risk".
-    한 기관의 판정만으로 숨기면 공식 스킬도 절반이 걸릴 만큼 엄격해서(스크립트 실행·네트워크 접근만 있어도 high),
-    risk 는 '치명적(critical) 판정' 또는 '두 곳 이상이 high 이상' 일 때만. 나머지 high/medium 은 warn."""
+    기관마다 기준이 달라 한 곳만의 판정은 오탐이 많다 (Snyk 는 스크립트 실행만 있어도 critical 을 자주 준다).
+    그래서 risk = 두 곳 이상이 high/critical 로 의견이 일치할 때, warn = 한 곳만 high/critical. medium 이하는 표시 안 함."""
     if not providers:
         return None
     lv = [provider_level(a) for a in providers.values() if isinstance(a, dict)]
     if not lv:
         return None
     high = sum(x in ("high", "critical") for x in lv)
-    if "critical" in lv or high >= 2:
+    if high >= 2:
         return "risk"
-    if high or "medium" in lv:
+    if high == 1:
         return "warn"
     return "ok"
 
