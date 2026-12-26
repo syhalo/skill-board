@@ -79,7 +79,9 @@ jobs:
           git add data digest config/auto-sources.json
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
           git commit -m "chore: weekly update (${MODE}) $(TZ=Asia/Seoul date +%F)"
-          git push
+          # 다른 워크플로(검색 벡터 등)가 먼저 커밋했을 수 있으니 받아서 다시 시도
+          for i in 1 2 3 4; do git push && exit 0; git pull --rebase -X theirs origin "${GITHUB_REF_NAME}" || git rebase --abort; sleep $((i*5)); done
+          exit 1
       - name: Trigger Pages deploy
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

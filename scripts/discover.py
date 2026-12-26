@@ -13,7 +13,7 @@
   ⑤ 관리: 최근 푸시 ≤ 60일
   ⑥ 실사용: skills.sh 누적 설치 ≥ MIN_INSTALLS · 최근 주간 설치 ≥ MIN_WEEKLY
   ⑦ 이상 신호 없음: (공식 아님) 스타 1개당 설치 수 ≤ MAX_INSTALLS_PER_STAR — 설치 수만 비정상적으로 큰 복제 저장소 차단
-  ⑧ 보안: skills.sh 보안 검사(Gen·Socket·Snyk)에서 '위험' 스킬이 없음 (검사된 스킬 기준)
+  ⑧ 보안: skills.sh 보안 검사(Gen·Socket·Snyk)에서 '보안 경고' 스킬이 검사된 상위 스킬의 10% 이하
 자동 제외 규칙: 자동 추가된 저장소가 180일 넘게 푸시 없음, 아카이브, 또는 삭제됨
 수동 목록 저장소도 아카이브·삭제되면 crawl.py 가 카탈로그에서 뺀다 (sources.yaml 은 그대로).
 
@@ -46,6 +46,7 @@ MIN_INSTALLS = 200_000
 MIN_WEEKLY = 5_000
 MIN_AGE_DAYS = 30
 MAX_INSTALLS_PER_STAR = 5_000
+MAX_RISK_SHARE = 0.10   # 검사된 상위 스킬 중 '보안 경고' 비율이 10% 넘으면 보류 (개별 경고 스킬은 사이트에서 숨김)
 STALE_DAYS = 120      # 경고
 DROP_DAYS = 180       # 자동 추가분 제외
 MAX_AUTO_ADD = 5      # 한 주에 자동 추가 최대 개수 (폭주 방지)
@@ -169,7 +170,8 @@ def main():
                     sec["checked"] += 1
                     if lvl in ("warn", "risk"):
                         sec[lvl] += 1
-        ok = bool(pre and sec["risk"] == 0)
+        risky = sec["risk"] > MAX_RISK_SHARE * max(sec["checked"], 1)
+        ok = bool(pre and not risky)
         reasons = []
         if g.get("fork"):
             reasons.append("포크")
@@ -185,8 +187,8 @@ def main():
             reasons.append(f"주간설치 {b['weekly']}")
         if not official and per_star > MAX_INSTALLS_PER_STAR:
             reasons.append(f"스타 대비 설치 과다({int(per_star):,}/스타)")
-        if sec["risk"]:
-            reasons.append(f"보안 위험 스킬 {sec['risk']}개")
+        if risky:
+            reasons.append(f"보안 위험 스킬 {sec['risk']}/{sec['checked']}개")
         candidates.append({
             "repo": g.get("full_name") or src, "official": b["official"], "stars": g.get("stars"),
             "pushed_days": age, "skillsh_installs": b["installs"], "skillsh_weekly": b["weekly"],
