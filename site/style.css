@@ -34,7 +34,9 @@ h2 { font-size: 17px; margin: 26px 0 10px; }
 input[type=search], input:not([type]), select, textarea {
   font: inherit; color: var(--text); background: var(--panel); border: 1px solid var(--line);
   border-radius: 8px; padding: 7px 10px; }
-input[type=search] { min-width: 220px; flex: 1 1 220px; max-width: 420px; }
+select { max-width: 100%; min-width: 0; text-overflow: ellipsis; }
+html, body { overflow-x: clip; }
+input[type=search] { min-width: 0; width: 100%; flex: 1 1 220px; max-width: 420px; }
 button, .btnlike { font: inherit; font-size: 13.5px; cursor: pointer; border-radius: 8px; padding: 6px 12px;
   border: 1px solid var(--line); background: var(--panel); color: var(--text); display: inline-flex; align-items: center; gap: 4px; }
 button:hover, .btnlike:hover { border-color: var(--accent); text-decoration: none; }

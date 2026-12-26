@@ -1002,7 +1002,8 @@
         const rep = (await fromData("data/sources-report.json")).body;
         (rep.health || []).forEach((x) => state.health.set(x.repo, x));
       } catch { /* 점검 보고서가 없으면 푸시 날짜만으로 판단 */ }
-      $("#meta").innerHTML = `${cat.skills.length.toLocaleString()}개 스킬 · ${cat.sources.length}개 소스<br>마지막 수집 ${esc(cat.date || "")}` +
+      const uniq = dedupe(cat.skills.filter((s) => srcAlive(s.source))).length; // 카탈로그 기본 화면(관리 중 저장소 + 중복 숨김)과 같은 기준
+      $("#meta").innerHTML = `<span title="저장소별 항목 ${cat.skills.length.toLocaleString()}개 중 같은 스킬은 하나로, 관리가 멈춘 저장소는 빼고 센 수">${uniq.toLocaleString()}개 스킬</span> · ${cat.sources.length}개 소스<br>마지막 수집 ${esc(cat.date || "")}` +
         (cat.installs_source ? ` · 설치 수 <a href="https://skills.sh" target="_blank" rel="noopener">skills.sh</a>` : "");
       const sel = $("#cat-source");
       cat.sources.filter((s) => s.index !== "summary").forEach((s) => sel.insertAdjacentHTML("beforeend", `<option value="${esc(s.id)}">${esc(s.label)}</option>`));
