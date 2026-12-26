@@ -54,6 +54,10 @@ jobs:
       - name: Install counts (skills.sh)
         if: env.MODE != 'enrich'
         run: python scripts/installs.py
+      - name: Security audits (skills.sh · Gen/Socket/Snyk)
+        if: env.MODE != 'enrich'
+        continue-on-error: true
+        run: python scripts/audit.py
       - uses: actions/setup-node@v4
         with:
           node-version: "22"

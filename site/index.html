@@ -92,6 +92,7 @@
           <option value="100000">설치 10만+</option>
         </select>
         <label class="chk"><input type="checkbox" id="cat-alive" checked> 관리 중인 저장소만</label>
+        <label class="chk" title="skills.sh 보안 검사(Gen·Socket·Snyk)에서 위험 판정을 받은 스킬 숨기기"><input type="checkbox" id="cat-safe" checked> 보안 경고 숨기기</label>
         <label class="chk"><input type="checkbox" id="cat-dedup" checked> 중복 숨기기</label>
       </div>
       <p class="hint" id="cat-count"></p>
@@ -101,6 +102,27 @@
     <!-- 소스 -->
     <section id="tab-sources" class="tab" hidden>
       <h2>모니터링 중인 저장소</h2>
+      <details class="criteria"><summary>어떤 저장소·스킬을 모으나요? (수집 기준)</summary>
+        <p>"실무에 써도 되는가"를 기준으로 매주 자동으로 다시 평가해요.</p>
+        <b>새 저장소 자동 추가 — 아래를 모두 만족할 때</b>
+        <ol>
+          <li><b>출처</b>: GitHub 저장소이고, 복제(포크)나 보관 처리(아카이브)된 저장소가 아님</li>
+          <li><b>라이선스</b>: 오픈소스 라이선스가 적혀 있음 (회사 업무에 써도 되는지 판단 기준)</li>
+          <li><b>신뢰</b>: GitHub 스타 1,000개 이상, 또는 skills.sh에 <b>공식</b> 표시(회사가 직접 만든 저장소 → 스타 조건 면제)</li>
+          <li><b>이력</b>: 저장소가 만들어진 지 30일 이상 (공식은 면제)</li>
+          <li><b>관리</b>: 최근 60일 안에 업데이트됨</li>
+          <li><b>실사용</b>: skills.sh 누적 설치 20만 이상, 최근 주간 설치 5천 이상</li>
+          <li><b>이상 신호 없음</b>: 스타는 거의 없는데 설치 수만 비정상적으로 큰 저장소 제외 (스타 1개당 설치 5천 초과)</li>
+          <li><b>보안</b>: skills.sh 보안 검사(Gen Agent Trust Hub · Socket · Snyk)에서 위험 판정 스킬이 없음</li>
+        </ol>
+        <b>빠지는 경우</b>
+        <ul>
+          <li>저장소가 보관 처리(아카이브)되거나 삭제되면 카탈로그에서 빠져요.</li>
+          <li>180일 넘게 업데이트가 없으면 기본 화면에서 숨겨요 ("관리 중인 저장소만" 해제 시 보임).</li>
+          <li>스킬마다 보안 검사 결과를 표시해요. <span class="badge b-risk">⚠ 보안 경고</span>는 기본 화면에서 숨기고, <span class="badge b-warn">보안 주의</span>는 표시만 해요. 검사는 참고용이니 설치 전에 내용을 꼭 확인하세요.</li>
+          <li>테스트용 폴더의 예제, 설명이 없는 스킬, 번역본·도구별 복사본은 스킬로 세지 않아요 (원본 하나만).</li>
+        </ul>
+      </details>
       <div class="tablewrap"><table id="src-table"></table></div>
       <div id="mention-wrap" hidden>
         <h2>어디서 들었나 (mentions)</h2>

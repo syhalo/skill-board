@@ -267,6 +267,10 @@
     return min;
   }
   const fmtN = (n) => n == null ? "" : n >= 1e8 ? +(n / 1e8).toFixed(1) + "억" : n >= 1e4 ? +(n / 1e4).toFixed(n >= 1e5 ? 0 : 1) + "만" : n.toLocaleString();
+  const SEC_URL = (s) => `https://skills.sh/${srcInfo(s.source).repo || ""}/${encodeURIComponent(s.name)}`;
+  const secBadge = (s) => !s || !s.sec ? "" : s.sec === "risk"
+    ? `<a class="badge b-risk" href="${esc(SEC_URL(s))}" target="_blank" rel="noopener" title="skills.sh 보안 검사(Gen·Socket·Snyk)에서 위험 판정. 설치 전에 내용을 꼭 확인하세요">⚠ 보안 경고</a>`
+    : `<a class="badge b-warn" href="${esc(SEC_URL(s))}" target="_blank" rel="noopener" title="skills.sh 보안 검사에서 주의 판정 (외부 명령 실행·네트워크 접근 등). 내용을 확인하고 쓰세요">보안 주의</a>`;
   const instBadge = (s) => !s ? "" : s.installs != null
     ? `<span class="inst" title="skills.sh 누적 설치 ${s.installs.toLocaleString()}회${s.installs_delta ? ` · 지난 수집 대비 +${s.installs_delta.toLocaleString()}` : ""}">설치 ${fmtN(s.installs)}${s.installs_delta > 0 ? ` <b class="up">+${fmtN(s.installs_delta)}</b>` : ""}</span>`
     : `<span class="inst none" title="skills.sh에 이 스킬의 설치 집계가 없어요 (npx skills 로 설치된 기록이 없거나 skills.sh 목록에 아직 안 올라온 스킬)">설치 집계 없음</span>`;
@@ -555,11 +559,11 @@
     const words = q.replace(/[-_]/g, " ").split(/\s+/).filter(Boolean);
     const kept = words.filter((w) => !STOP.has(w));
     const terms = (kept.length ? kept : words).map(expand);
-    const minInst = +$("#cat-min").value || 0, alive = $("#cat-alive").checked;
+    const minInst = +$("#cat-min").value || 0, alive = $("#cat-alive").checked, safe = $("#cat-safe").checked;
     let base = state.catalog.skills.filter((s) =>
       (!src || s.source === src) && (!kind || srcKind(s.source) === kind) &&
       (ignoreCat || !state.catSel || s.cat === state.catSel) &&
-      (!minInst || (s.installs || 0) >= minInst) && (!alive || srcAlive(s.source)));
+      (!minInst || (s.installs || 0) >= minInst) && (!alive || srcAlive(s.source)) && (!safe || s.sec !== "risk"));
     if ($("#cat-dedup").checked) base = dedupe(base);
     if (q && !state.detailAll) loadAllDetails();
     state.partial = false;
@@ -622,7 +626,7 @@
     const mine = inStack.get(s.id);
     return `<article class="sk" data-open="${esc(s.id)}" tabindex="0" title="눌러서 자세히 보기" style="--c:${esc(c.color)}">
       <div class="top">${catBadge(s.cat)}${isNew ? '<span class="badge b-new">NEW</span>' : changed ? '<span class="badge b-changed">변경</span>' : ""}
-        <span class="badge b-${esc(srcKind(s.source))}">${srcKind(s.source) === "official" ? "공식" : "커뮤니티"}</span>${instBadge(s)}</div>
+        <span class="badge b-${esc(srcKind(s.source))}">${srcKind(s.source) === "official" ? "공식" : "커뮤니티"}</span>${instBadge(s)}${secBadge(s)}</div>
       <span class="nm">${esc(s.name)}</span>
       ${s.ko ? `<p class="ko">${esc(s.ko)}</p><p class="en">${esc(s.description)}</p>`
              : `<p class="ko en" style="-webkit-line-clamp:3">${esc(s.description)}</p>`}
@@ -783,7 +787,7 @@
     const render = (d) => {
       box.innerHTML = `
         <div class="d-top" style="--c:${esc(c.color)}">${catBadge(s.cat)}
-          <span class="badge b-${esc(srcKind(s.source))}">${srcKind(s.source) === "official" ? "공식" : "커뮤니티"}</span>${instBadge(s)}</div>
+          <span class="badge b-${esc(srcKind(s.source))}">${srcKind(s.source) === "official" ? "공식" : "커뮤니티"}</span>${instBadge(s)}${secBadge(s)}</div>
         <h3>${esc(s.name)}</h3>
         <p class="d-src">${esc(srcLabel(s.source))}</p>
         ${s.ko ? `<p class="d-ko">${esc(s.ko)}</p>` : ""}
@@ -902,8 +906,9 @@
       <td class="num">${(s.skill_count ?? 0).toLocaleString()}${s.index === "summary" ? '<br><span class="tag">개수만 추적</span>' : ""}</td>
       <td class="num">${s.stars != null ? "⭐ " + s.stars.toLocaleString() : "–"}</td>
       <td class="num">${s.installs_total != null ? `<a href="${esc(s.skillsh_url)}" target="_blank" rel="noopener">설치 ${fmtN(s.installs_total)}</a>` : "–"}</td>
-      <td>${s.pushed_at ? esc(s.pushed_at.slice(0, 10)) : "–"}</td></tr>`).join("");
-    $("#src-table").innerHTML = `<tr><th>저장소</th><th>종류</th><th class="num">스킬</th><th class="num">스타</th><th class="num">설치(skills.sh)</th><th>최근 푸시</th></tr>${rows}`;
+      <td>${s.pushed_at ? esc(s.pushed_at.slice(0, 10)) : "–"}</td>
+      <td class="num">${s.sec ? `${s.sec.checked}/${(s.skill_count ?? 0).toLocaleString()}${s.sec.risk ? `<br><span class="badge b-risk">경고 ${s.sec.risk}</span>` : ""}${s.sec.warn ? `<br><span class="badge b-warn">주의 ${s.sec.warn}</span>` : ""}` : "–"}</td></tr>`).join("");
+    $("#src-table").innerHTML = `<tr><th>저장소</th><th>종류</th><th class="num">스킬</th><th class="num">스타</th><th class="num">설치(skills.sh)</th><th>최근 푸시</th><th class="num" title="skills.sh 보안 검사된 스킬 수 / 전체">보안 검사</th></tr>${rows}`;
     $("#mention-wrap").hidden = !state.mentions.length;
     $("#mention-list").innerHTML = state.mentions.map((m) => `<div class="r">
       <div class="nm">${esc(m.source)}<small>${esc(m.channel)} · ${esc(m.date)}</small></div>
@@ -926,7 +931,7 @@
       renderStack();
     });
     $("#stack-q").addEventListener("input", renderStack);
-    ["#cat-q", "#cat-source", "#cat-kind", "#cat-sort", "#cat-min", "#cat-alive", "#cat-dedup"].forEach((s) =>
+    ["#cat-q", "#cat-source", "#cat-kind", "#cat-sort", "#cat-min", "#cat-alive", "#cat-safe", "#cat-dedup"].forEach((s) =>
       // 검색창은 입력할 때마다, 선택 상자·체크박스는 값이 바뀔 때 (일부 브라우저는 select 에서 input 이벤트를 안 보냄)
       $(s).addEventListener(s === "#cat-q" ? "input" : "change", () => { state.catLimit = 90; if (s === "#cat-q") semQuery(); renderCatalog(); }));
     document.addEventListener("click", (e) => {
@@ -1002,8 +1007,8 @@
         const rep = (await fromData("data/sources-report.json")).body;
         (rep.health || []).forEach((x) => state.health.set(x.repo, x));
       } catch { /* 점검 보고서가 없으면 푸시 날짜만으로 판단 */ }
-      const uniq = dedupe(cat.skills.filter((s) => srcAlive(s.source))).length; // 카탈로그 기본 화면(관리 중 저장소 + 중복 숨김)과 같은 기준
-      $("#meta").innerHTML = `<span title="저장소별 항목 ${cat.skills.length.toLocaleString()}개 중 같은 스킬은 하나로, 관리가 멈춘 저장소는 빼고 센 수">${uniq.toLocaleString()}개 스킬</span> · ${cat.sources.length}개 소스<br>마지막 수집 ${esc(cat.date || "")}` +
+      const uniq = dedupe(cat.skills.filter((s) => srcAlive(s.source) && s.sec !== "risk")).length; // 카탈로그 기본 화면(관리 중 저장소 + 보안 경고 숨김 + 중복 숨김)과 같은 기준
+      $("#meta").innerHTML = `<span title="저장소별 항목 ${cat.skills.length.toLocaleString()}개 중 같은 스킬은 하나로, 관리가 멈춘 저장소와 보안 경고 스킬은 빼고 센 수">${uniq.toLocaleString()}개 스킬</span> · ${cat.sources.length}개 소스<br>마지막 수집 ${esc(cat.date || "")}` +
         (cat.installs_source ? ` · 설치 수 <a href="https://skills.sh" target="_blank" rel="noopener">skills.sh</a>` : "");
       const sel = $("#cat-source");
       cat.sources.filter((s) => s.index !== "summary").forEach((s) => sel.insertAdjacentHTML("beforeend", `<option value="${esc(s.id)}">${esc(s.label)}</option>`));

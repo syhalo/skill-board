@@ -5,9 +5,17 @@
 2) 신규 후보 발굴: skills.sh 전체 순위 상위 스킬을 저장소 단위로 모아서, 아직 추적하지 않는 인기 저장소를 찾음
 3) 규칙에 맞으면 자동 추가/자동 제외 (config/auto-sources.json). 수동 목록(config/sources.yaml)은 건드리지 않고 경고만.
 
-자동 추가 규칙 (모두 만족):  GitHub 저장소 · 포크 아님 · 아카이브 아님 · 스타 ≥ MIN_STARS ·
-                             최근 푸시 ≤ 60일 · skills.sh 누적 설치 ≥ MIN_INSTALLS · 최근 주간 설치 ≥ MIN_WEEKLY
+자동 추가 규칙 (모두 만족) — "실무에 써도 되는가" 기준
+  ① 출처: GitHub 저장소 · 포크 아님 · 아카이브 아님
+  ② 라이선스: 오픈소스 라이선스가 명시돼 있음 (없으면 회사 업무에 쓰기 애매함)
+  ③ 신뢰: 스타 ≥ MIN_STARS, 또는 skills.sh '공식' 표시(회사가 직접 만든 저장소 → 스타 조건 면제)
+  ④ 이력: 저장소가 만들어진 지 MIN_AGE_DAYS 일 이상 (공식은 면제) — 급조된 저장소·설치 수 부풀리기 방지
+  ⑤ 관리: 최근 푸시 ≤ 60일
+  ⑥ 실사용: skills.sh 누적 설치 ≥ MIN_INSTALLS · 최근 주간 설치 ≥ MIN_WEEKLY
+  ⑦ 이상 신호 없음: (공식 아님) 스타 1개당 설치 수 ≤ MAX_INSTALLS_PER_STAR — 설치 수만 비정상적으로 큰 복제 저장소 차단
+  ⑧ 보안: skills.sh 보안 검사(Gen·Socket·Snyk)에서 '위험' 스킬이 없음 (검사된 스킬 기준)
 자동 제외 규칙: 자동 추가된 저장소가 180일 넘게 푸시 없음, 아카이브, 또는 삭제됨
+수동 목록 저장소도 아카이브·삭제되면 crawl.py 가 카탈로그에서 뺀다 (sources.yaml 은 그대로).
 
 출력: data/sources-report.json (사이트 '소스' 탭과 다이제스트에서 사용), config/auto-sources.json
 """
@@ -24,6 +32,9 @@ from pathlib import Path
 
 import yaml
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from audit import classify, fetch_audit  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 MANUAL = ROOT / "config" / "sources.yaml"
 AUTO = ROOT / "config" / "auto-sources.json"
@@ -33,6 +44,8 @@ PAGES = 25            # skills.sh 순위 상위 25쪽 (쪽당 200개 → 5,000�
 MIN_STARS = 1000
 MIN_INSTALLS = 200_000
 MIN_WEEKLY = 5_000
+MIN_AGE_DAYS = 30
+MAX_INSTALLS_PER_STAR = 5_000
 STALE_DAYS = 120      # 경고
 DROP_DAYS = 180       # 자동 추가분 제외
 MAX_AUTO_ADD = 5      # 한 주에 자동 추가 최대 개수 (폭주 방지)
@@ -58,7 +71,8 @@ def gh_repo(repo: str) -> dict | None:
     return {
         "full_name": d.get("full_name"), "stars": d.get("stargazers_count"), "fork": d.get("fork"),
         "archived": d.get("archived"), "pushed_at": d.get("pushed_at"), "description": d.get("description"),
-        "owner_type": (d.get("owner") or {}).get("type"),
+        "owner_type": (d.get("owner") or {}).get("type"), "created_at": d.get("created_at"),
+        "license": ((d.get("license") or {}).get("spdx_id") or None),
     }
 
 
@@ -80,11 +94,14 @@ def skills_sh_leaderboard() -> dict:
             break
         for s in j.get("skills", []):
             src = s.get("source") or ""
-            a = agg.setdefault(src, {"installs": 0, "weekly": 0, "count": 0, "official": False})
+            a = agg.setdefault(src, {"installs": 0, "weekly": 0, "count": 0, "official": False, "slugs": []})
             a["installs"] += s.get("installs") or 0
             a["weekly"] += (s.get("weeklyInstalls") or [0])[-1] or 0
             a["count"] += 1
             a["official"] = a["official"] or bool(s.get("isOfficial"))
+            slug = s.get("skillId") or s.get("name") or s.get("slug")
+            if slug and len(a["slugs"]) < 40:
+                a["slugs"].append(str(slug))
         if not j.get("hasMore", True):
             break
         time.sleep(0.5)
@@ -133,21 +150,48 @@ def main():
         if not g or g.get("missing"):
             continue
         age = days_since(g.get("pushed_at"))
-        ok = (not g.get("fork") and not g.get("archived") and (g.get("stars") or 0) >= MIN_STARS
-              and age is not None and age <= 60 and b["installs"] >= MIN_INSTALLS and b["weekly"] >= MIN_WEEKLY)
+        created = days_since(g.get("created_at"))
+        stars = g.get("stars") or 0
+        lic = g.get("license") if g.get("license") not in (None, "NOASSERTION") else None
+        official = b["official"]
+        per_star = b["installs"] / max(stars, 1)
+        # 보안 검사는 다른 조건을 다 통과한 후보만 (요청 수 절약)
+        pre = (not g.get("fork") and not g.get("archived") and lic and (stars >= MIN_STARS or official)
+               and (official or (created or 0) >= MIN_AGE_DAYS) and age is not None and age <= 60
+               and b["installs"] >= MIN_INSTALLS and b["weekly"] >= MIN_WEEKLY
+               and (official or per_star <= MAX_INSTALLS_PER_STAR))
+        sec = {"checked": 0, "warn": 0, "risk": 0}
+        if pre and b.get("slugs"):
+            res = fetch_audit(g.get("full_name") or src, b["slugs"])
+            for slug in b["slugs"]:
+                lvl = classify(res.get(slug))
+                if lvl:
+                    sec["checked"] += 1
+                    if lvl in ("warn", "risk"):
+                        sec[lvl] += 1
+        ok = bool(pre and sec["risk"] == 0)
         reasons = []
         if g.get("fork"):
             reasons.append("포크")
-        if (g.get("stars") or 0) < MIN_STARS:
+        if not lic:
+            reasons.append("라이선스 없음")
+        if stars < MIN_STARS and not official:
             reasons.append(f"스타 {g.get('stars')}")
+        if not official and (created or 0) < MIN_AGE_DAYS:
+            reasons.append(f"생긴 지 {created}일")
         if age is None or age > 60:
             reasons.append(f"{age}일 전 푸시")
         if b["weekly"] < MIN_WEEKLY:
             reasons.append(f"주간설치 {b['weekly']}")
+        if not official and per_star > MAX_INSTALLS_PER_STAR:
+            reasons.append(f"스타 대비 설치 과다({int(per_star):,}/스타)")
+        if sec["risk"]:
+            reasons.append(f"보안 위험 스킬 {sec['risk']}개")
         candidates.append({
             "repo": g.get("full_name") or src, "official": b["official"], "stars": g.get("stars"),
             "pushed_days": age, "skillsh_installs": b["installs"], "skillsh_weekly": b["weekly"],
             "skills_in_top": b["count"], "description": g.get("description"), "auto_ok": ok,
+            "license": lic, "created_days": created, "sec": sec,
             "why_not": ", ".join(reasons),
         })
         if len(candidates) >= 40:
@@ -174,6 +218,8 @@ def main():
     REPORT.parent.mkdir(parents=True, exist_ok=True)
     REPORT.write_text(json.dumps({
         "date": today, "rules": {"min_stars": MIN_STARS, "min_installs": MIN_INSTALLS, "min_weekly": MIN_WEEKLY,
+                                 "min_age_days": MIN_AGE_DAYS, "max_installs_per_star": MAX_INSTALLS_PER_STAR,
+                                 "license_required": True, "official_star_exempt": True, "security_check": True,
                                  "stale_days": STALE_DAYS, "drop_days": DROP_DAYS},
         "health": health, "candidates": candidates, "auto_added": added, "auto_dropped": dropped,
     }, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
