@@ -133,5 +133,50 @@
     "index": "full",
     "auto": true,
     "added": "2026-12-26"
+  },
+  {
+    "id": "firebase-agent-skills",
+    "repo": "firebase/agent-skills",
+    "kind": "official",
+    "label": "firebase/agent-skills",
+    "index": "full",
+    "auto": true,
+    "added": "2026-12-28"
+  },
+  {
+    "id": "samber-cc-skills-golang",
+    "repo": "samber/cc-skills-golang",
+    "kind": "community",
+    "label": "samber/cc-skills-golang",
+    "index": "full",
+    "auto": true,
+    "added": "2026-12-28"
+  },
+  {
+    "id": "neondatabase-agent-skills",
+    "repo": "neondatabase/agent-skills",
+    "kind": "official",
+    "label": "neondatabase/agent-skills",
+    "index": "full",
+    "auto": true,
+    "added": "2026-12-28"
+  },
+  {
+    "id": "lusor-ai-lusor",
+    "repo": "lusor-ai/lusor",
+    "kind": "community",
+    "label": "lusor-ai/lusor",
+    "index": "full",
+    "auto": true,
+    "added": "2026-12-28"
+  },
+  {
+    "id": "aws-agent-toolkit-for-aws",
+    "repo": "aws/agent-toolkit-for-aws",
+    "kind": "official",
+    "label": "aws/agent-toolkit-for-aws",
+    "index": "full",
+    "auto": true,
+    "added": "2026-12-28"
   }
 ]
