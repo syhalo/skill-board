@@ -178,5 +178,50 @@
     "index": "full",
     "auto": true,
     "added": "2026-12-28"
+  },
+  {
+    "id": "flutter-agent-plugins",
+    "repo": "flutter/agent-plugins",
+    "kind": "official",
+    "label": "flutter/agent-plugins",
+    "index": "full",
+    "auto": true,
+    "added": "2026-12-28"
+  },
+  {
+    "id": "dietrichgebert-ponytail",
+    "repo": "DietrichGebert/ponytail",
+    "kind": "community",
+    "label": "DietrichGebert/ponytail",
+    "index": "full",
+    "auto": true,
+    "added": "2026-12-28"
+  },
+  {
+    "id": "jakubkrehel-skills",
+    "repo": "jakubkrehel/skills",
+    "kind": "community",
+    "label": "jakubkrehel/skills",
+    "index": "full",
+    "auto": true,
+    "added": "2026-12-28"
+  },
+  {
+    "id": "google-labs-code-stitch-skills",
+    "repo": "google-labs-code/stitch-skills",
+    "kind": "official",
+    "label": "google-labs-code/stitch-skills",
+    "index": "full",
+    "auto": true,
+    "added": "2026-12-28"
+  },
+  {
+    "id": "cloudai-x-threejs-skills",
+    "repo": "CloudAI-X/threejs-skills",
+    "kind": "community",
+    "label": "CloudAI-X/threejs-skills",
+    "index": "full",
+    "auto": true,
+    "added": "2026-12-28"
   }
 ]
