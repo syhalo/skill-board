@@ -85,16 +85,16 @@
 - 0.891 trailofbits/codeql — CodeQL 보안 취약점 스캔
 
 ## 유튜브 쇼츠 대본 쓰기
+- 0.858 sickn33/awesome-video — 코드로 완성 영상 만들기
 - 0.856 sickn33/youtube-shorts-originality-firstframe-audit — 유튜브 쇼츠 업로드 전 첫 프레임 점검
 - 0.853 sickn33/short-form-video — 숏폼 영상 제작
 - 0.849 sickn33/lanshu-create-ai-presenter-video — AI 발표자 설명 영상 만들기
+- 0.848 sickn33/cn-shorts-studio — 중국어 테크 쇼츠 제작
 - 0.846 higgsfield-ai-skills/higgsfield-youtube-thumbnail — 유튜브 썸네일·세로 영상 커버 제작(유료 서비스)
 - 0.846 sickn33/youtube-seo — 유튜브 제목·챕터·홍보 글 작성
 - 0.842 explainer/repo-launch-video — 저장소로 출시 소개 영상 만들기
 - 0.841 sickn33/ldraw-write-plans — LDraw 모델 계획 파일 작성
 - 0.841 wshobson/shot-sheet-qc — 영상 계획 대비 결과물 품질 점검
-- 0.838 sickn33/content-creator — 대상별 콘텐츠 작성·검토
-- 0.837 sickn33/ldraw-recipes-and-python — 파이썬으로 LDraw 강조·검사
 
 ## 슬랙 메시지 자동으로 요약해서 보내기
 - 0.887 anthropic-kwp/slack-messaging — 슬랙 메시지 잘 쓰기
@@ -104,9 +104,9 @@
 - 0.867 github/roundup — 맞춤 현황 브리핑
 - 0.865 composio/skill-share — 새 스킬을 만들고 Slack으로 팀에 자동 공유
 - 0.863 sickn33/sendgrid-automation — SendGrid 이메일 발송 자동화(Composio)
+- 0.862 lusor-ai-lusor/slack — 슬랙 앱 열기
 - 0.862 backnotprop-pstack/bro — 쉬운 말로 다시 설명
 - 0.862 softaworks/writing-clearly-and-concisely — 명확하고 간결한 글쓰기
-- 0.861 github/boost-prompt — 프롬프트를 질문하며 다듬기
 
 ## 데이터 파이프라인 만들고 매일 자동으로 돌리기
 - 0.869 sickn33/data-engineer — 데이터 엔지니어
@@ -175,10 +175,10 @@
 - 0.854 anthropic-fin/equity-research — 주식 리서치 스냅샷
 - 0.853 sickn33/longbridge-quant — 과거 시세 퀀트 분석(투자 조언 아님)
 - 0.852 sickn33/traderspy-technical-analysis — 암호화폐 선물 기술적 분석(투자 조언 아님)
+- 0.850 kskill/macro-weekly-briefing — 주간 시장 브리핑(투자 조언 아님)
 - 0.850 anthropic-kwp/statistical-analysis — 통계 분석(기술통계·추세·이상치·가설검정)
 - 0.850 sickn33/quant-analyst — 퀀트 분석가
 - 0.849 sickn33/lightweight-charts-react-components — React 금융 차트 구현
-- 0.849 sickn33/longbridge-market-data — 실시간 시세·차트·호가·체결·자금 흐름 조회(투자 조언 아님)
 
 ## make a landing page from a screenshot
 - 0.859 sickn33/curlshot — CurlShot API로 스크린샷·PDF·스크롤 영상
@@ -193,16 +193,16 @@
 - 0.838 github/ui-screenshots — 웹앱 스크린샷 캡처
 
 ## 카카오톡 대화 내보내기 분석
+- 0.863 lusor-ai-lusor/kakaotalk — 카카오톡 채팅 읽기·초안(승인 후 발송)
 - 0.852 kskill/korean-humanizer — AI 티 나는 한국어 글을 자연스럽게 고쳐쓰기
 - 0.851 sickn33/boring-marketing-speed-to-lead — 부재중 전화·응답 속도 분석
+- 0.849 kskill/bootpay-alimtalk — 부트페이 카카오 알림톡 발송
 - 0.847 sickn33/dopamine-talk — AI 답변의 군더더기 줄이기
 - 0.847 softaworks/difficult-workplace-conversations — 어려운 직장 대화 준비
 - 0.847 backnotprop-pstack/ketchup — 그동안 바뀐 것 따라잡기
+- 0.847 kskill/macro-morning-briefing — 멀티에셋 모닝 브리핑(투자 조언 아님)
 - 0.846 sickn33/boring-marketing-audience-research — 공개 대화로 고객 세그먼트·언어 조사
 - 0.846 sickn33/smart-voice — 음성으로 들을 답변 다듬기
-- 0.843 sickn33/cc-skill-strategic-compact — 대화 압축 전 체크포인트 만들기
-- 0.843 kskill/multi-asset-morning-briefing — 멀티에셋 모닝 시황 브리핑
-- 0.842 mattpocock/wait-what — 방금 설명 다시 하기
 
 ## 노션에 회의록 정리
 - 0.888 sickn33/meeting-notes — 메모를 회의록으로
