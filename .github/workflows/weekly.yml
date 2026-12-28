@@ -2,7 +2,11 @@ name: weekly-crawl
 
 on:
   schedule:
-    - cron: "0 0 * * 1"   # 매주 월요일 09:00 KST
+    # GitHub 정기 실행은 정각에 몰려 늦거나 빠질 수 있어 정각을 피하고, 예비 시각을 둠.
+    # 이미 그날 수집이 끝났으면 예비 실행은 건너뜀(gate).
+    - cron: "17 0 * * 1"   # 월요일 09:17 KST
+    - cron: "43 3 * * 1"   # 예비 12:43 KST
+    - cron: "29 7 * * 1"   # 예비 16:29 KST
   workflow_dispatch:
     inputs:
       mode:
@@ -20,9 +24,26 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  crawl:
+  gate:
     # 원본 저장소에서만 자동 실행. 포크에서 직접 크롤링하려면 저장소 변수 RUN_CRAWLER=true 설정
     if: github.repository == 'syhalo/skill-board' || vars.RUN_CRAWLER == 'true'
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.check.outputs.run }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: check
+        run: |
+          today="$(TZ=Asia/Seoul date +%F)"
+          if [ "${{ github.event_name }}" = "schedule" ] && [ -f "data/history/${today}.json" ]; then
+            echo "이미 ${today} 수집 완료 → 예비 실행 건너뜀"; echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  crawl:
+    needs: gate
+    if: needs.gate.outputs.run == 'true'
     runs-on: ubuntu-latest
     env:
       MODE: ${{ inputs.mode || 'full' }}
